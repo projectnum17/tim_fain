@@ -1,0 +1,39 @@
+@use 'media' as *;
+@use 'mixins' as *;
+
+$system-ff:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue',
+    Arial, sans-serif;
+$ff_base: 'Roboto', sans-serif;
+$ff_accent: 'Cormorant Garamond', sans-serif;
+
+$container_wdth: #{rem(1800px)};
+
+$c_white: #ffffff;
+$c_dark: #262a33;
+$c_gold: #c3a16f;
+$c_silent: #f6eee3;
+
+$accent_gradient: linear-gradient(
+    111.09deg,
+    #262a33 0%,
+    #252d2f 24.78%,
+    #2a292f 48.62%,
+    #282b32 73.4%,
+    #24292e 97.25%
+);
+
+:root {
+    --container_pdd: #{rem(20px)};
+    --header_h: #{rem(104px)};
+}
+
+@include media('tablet') {
+    :root {
+    }
+}
+
+@include media('mobile') {
+    :root {
+    }
+}

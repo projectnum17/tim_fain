@@ -1,0 +1,26 @@
+{
+    "menuHeader": [
+        { "title": "Про нас", "url": "#!" },
+        { "title": "Ательє", "url": "#!" },
+        { "title": "Прайс", "url": "#!" },
+        { "title": "Сервіс", "url": "#!" },
+        { "title": "Gift card", "url": "#!" },
+        { "title": "Trunk show", "url": "#!" },
+        { "title": "FAQ", "url": "#!" }
+    ],
+    "menuHeader_2": [
+        { "title": "Блог", "url": "#!" },
+        { "title": "Контакти", "url": "#!" }
+    ],
+    "menuFooter": [
+        { "title": "Про нас", "url": "#!" },
+        { "title": "Ательє", "url": "#!" },
+        { "title": "Прайс", "url": "#!" },
+        { "title": "Сервіс", "url": "#!" },
+        { "title": "Gift card", "url": "#!" },
+        { "title": "Trunk show", "url": "#!" },
+        { "title": "Блог", "url": "#!" },
+        { "title": "FAQ", "url": "#!" },
+        { "title": "Контакти", "url": "#!" }
+    ]
+}

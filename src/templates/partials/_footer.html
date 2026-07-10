@@ -1,0 +1,91 @@
+<footer class="footer">
+    <div class="container">
+        <div class="footer__head">
+            <ul class="nav-block">
+                {{#each menuInfo.menuFooter}}
+                <li>
+                    <a href="{{ url }}">
+                        <span>{{ title }}</span>
+                        <span>{{ title }}</span>
+                    </a>
+                </li>
+                {{/each}}
+            </ul>
+        </div>
+        <div class="footer__content">
+            <div class="footer__loc">
+                <div class="footer__address">
+                    <p class="footer__title">наші Адреси</p>
+                    <ul>
+                        <li>пров. Михайлівський, 24, Київ</li>
+                        <li>вул. Ириненская, 13, Київ</li>
+                    </ul>
+                </div>
+                <div class="footer__soc">
+                    <p class="footer__title">Ми у соціальних мережах</p>
+                    <ul>
+                        <li>
+                            <a target="_blank" href="javascript: void(0)">
+                                <svg>
+                                    <use href="./assets/images/icons/svg/sprite.svg#icoInst"></use>
+                                </svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a target="_blank" href="javascript: void(0)">
+                                <svg>
+                                    <use href="./assets/images/icons/svg/sprite.svg#icoTelegram"></use>
+                                </svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a target="_blank" href="javascript: void(0)">
+                                <svg>
+                                    <use href="./assets/images/icons/svg/sprite.svg#icoFacebook"></use>
+                                </svg>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer__logo">
+                <img loading="lazy" decoding="async" src="./assets/images/icons/logo-lg.svg" alt="Logo">
+            </div>
+            <div class="footer__connects">
+                <div class="footer__connect">
+                    <p class="footer__title">Телефони для консультації та запису</p>
+                    <a href="tel:+380669766042" class="footer__link footer__link--lg">
+                        +38 066 976 6042
+                    </a>
+                </div>
+                <div class="footer__connect">
+                    <p class="footer__title">Електронна пошта</p>
+                    <a href="mailto:sartoriafain@gmail.com" class="footer__link">
+                        sartoriafain@gmail.com
+                    </a>
+                </div>
+            </div>
+        </div>
+        {{> _ctaBlock}}
+        <div class="footer__legals">
+            <div class="footer__copy">
+                <p>© 2026 Sartoria Fain Bespoke gentlemen garments</p>
+            </div>
+            <div class="footer__terms">
+                <a target="_blank" href="javascript: void(0)">
+                    Політика конфіденційнності
+                </a>
+                <a target="_blank" href="javascript: void(0)">
+                    Умови користування
+                </a>
+                <a target="_blank" href="javascript: void(0)">
+                    Публічний договір оферта
+                </a>
+            </div>
+            <a target="_blank" href="javascript: void(0)" class="footer__by">
+                By
+                <img loading="lazy" decoding="async" src="./assets/images/icons/by.svg" alt="Esfitum">
+            </a>
+        </div>
+    </div>
+</footer>

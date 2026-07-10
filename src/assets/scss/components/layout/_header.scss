@@ -1,0 +1,281 @@
+@use '../../base/var' as *;
+@use '../../base/mixins' as *;
+@use '../../base/media' as *;
+
+.header {
+    --logo-size: #{rem(156px)};
+    z-index: 5;
+    position: fixed;
+    display: flex;
+    align-items: center;
+    top: 0;
+    width: 100%;
+    padding-block: rem(46px) rem(28px);
+    transition:
+        transform 0.5s cubic-bezier(0.768, 0.304, 0.496, 0.884),
+        padding 0.5s cubic-bezier(0.768, 0.304, 0.496, 0.884),
+        background-color 0.5s cubic-bezier(0.768, 0.304, 0.496, 0.884);
+
+    &--light {
+        color: $c_white;
+
+        &.is-mutate {
+            color: $c_dark;
+        }
+    }
+
+    &.is-transform {
+        transform: translateY(-100%);
+    }
+
+    &.is-mutate {
+        padding-block: rem(18px);
+        background: $c_white;
+
+        .header__panel {
+            transform: translate(0);
+        }
+
+        .header__logo {
+            top: 50%;
+            max-width: rem(50px);
+            img {
+                &:first-child {
+                    transform: translate(-50%, -80%);
+                    opacity: 0;
+                    visibility: hidden;
+                }
+
+                &:last-child {
+                    opacity: 1;
+                    transform: translate(-50%, -50%);
+                    visibility: visible;
+                }
+            }
+        }
+
+        .cta {
+            clip-path: inset(0 0 0 0);
+        }
+    }
+
+    .container {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: relative;
+        gap: var(--logo-size);
+    }
+
+    &__logo {
+        position: absolute;
+        left: 50%;
+        top: 100%;
+        transform: translate(-50%, -50%);
+        max-width: var(--logo-size);
+        width: 100%;
+        @include transitions(0.5s, cubic-bezier(0.768, 0.304, 0.496, 0.884));
+        img {
+            width: 100%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            @include transitions(
+                0.3s,
+                cubic-bezier(0.768, 0.304, 0.496, 0.884)
+            );
+
+            &:last-child {
+                transform: translate(-50%, -20%);
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+    }
+
+    &__nav {
+        max-width: rem(596px);
+        width: 100%;
+        .nav-block {
+            width: 100%;
+
+            li {
+                &:nth-child(n + 8) {
+                    display: none;
+                }
+            }
+        }
+    }
+
+    &__panel {
+        width: 50%;
+        justify-content: flex-end;
+        display: flex;
+        align-items: center;
+        gap: rem(20px);
+        transform: translateX(#{rem(120px)});
+        transition: transform 0.5s cubic-bezier(0.768, 0.304, 0.496, 0.884);
+
+        .nav-block {
+            gap: rem(20px);
+            justify-content: flex-start;
+            li {
+                &:nth-child(n + 3) {
+                    display: none;
+                }
+            }
+        }
+    }
+
+    &__phone {
+        font: 400 #{rem(16px)} / 120% $ff_base;
+        text-transform: uppercase;
+        display: flex;
+        align-items: center;
+        gap: rem(8px);
+        color: inherit;
+        @include transitions(0.3s, cubic-bezier(0.768, 0.304, 0.496, 0.884));
+        svg {
+            flex-shrink: 0;
+            width: rem(20px);
+            height: rem(20px);
+            color: inherit;
+            @include transitions(
+                0.3s,
+                cubic-bezier(0.768, 0.304, 0.496, 0.884)
+            );
+        }
+        @include hover {
+            color: $c_gold;
+        }
+    }
+
+    &__soc {
+        display: flex;
+        align-items: center;
+        gap: rem(8px);
+        @include transitions(0.3s, cubic-bezier(0.768, 0.304, 0.496, 0.884));
+
+        li {
+            display: flex;
+        }
+
+        a {
+            display: inline-flex;
+            width: rem(24px);
+            height: rem(24px);
+            color: inherit;
+            @include transitions(
+                0.3s,
+                cubic-bezier(0.768, 0.304, 0.496, 0.884)
+            );
+
+            @include hover {
+                color: $c_gold;
+            }
+
+            svg {
+                width: 100%;
+                height: 100%;
+            }
+        }
+    }
+
+    &__lang {
+        display: flex;
+        align-items: center;
+        gap: rem(8px);
+
+        li {
+            font: 400 #{rem(16px)} / 120% $ff_base;
+            text-transform: uppercase;
+
+            a {
+                overflow: hidden;
+                display: inline-flex;
+                flex-direction: column;
+                position: relative;
+                color: inherit;
+                font: inherit;
+
+                &.is-active {
+                    color: $c_gold;
+                }
+
+                @include hover {
+                    span {
+                        &:first-child {
+                            transform: translateY(0%);
+                        }
+                        &:last-child {
+                            transform: translateY(100%);
+                        }
+                    }
+                }
+
+                span {
+                    display: inline-flex;
+                    width: 100%;
+                    font: inherit;
+                    @include transitions(
+                        0.3s,
+                        cubic-bezier(0.768, 0.304, 0.496, 0.884)
+                    );
+
+                    &:first-child {
+                        position: absolute;
+                        top: 0;
+                        transform: translateY(-100%);
+                    }
+                }
+
+                @include transitions(
+                    0.3s,
+                    cubic-bezier(0.768, 0.304, 0.496, 0.884)
+                );
+            }
+        }
+    }
+
+    &__panel {
+        .nav-block,
+        .header__phone,
+        .header__lang {
+            position: relative;
+            padding-right: rem(20px);
+
+            &::after {
+                content: '';
+                position: absolute;
+                right: 0;
+                top: 50%;
+                transform: translateY(-50%);
+                width: 1px;
+                height: rem(9px);
+                background: rgba(255, 255, 255, 0.2);
+            }
+        }
+    }
+
+    .cta {
+        max-width: rem(120px);
+        width: 100%;
+        clip-path: inset(0 0 0 100%);
+        padding: rem(4px);
+        span {
+            padding: rem(12px) rem(14px);
+        }
+    }
+
+    .nav-block {
+        a {
+            color: inherit;
+            @include transitions(
+                0.3s,
+                cubic-bezier(0.768, 0.304, 0.496, 0.884)
+            );
+        }
+    }
+}

@@ -1,0 +1,51 @@
+@use '../../../base/var' as *;
+@use '../../../base/mixins' as *;
+@use '../../../base/media' as *;
+
+.nav-block {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: rem(12px);
+
+    li {
+        font: 400 #{rem(16px)} / 120% $ff_base;
+        text-transform: uppercase;
+
+        a {
+            width: 100%;
+            overflow: hidden;
+            display: inline-flex;
+            flex-direction: column;
+            position: relative;
+            font: inherit;
+
+            @include hover {
+                span {
+                    &:first-child {
+                        transform: translateY(0%);
+                    }
+                    &:last-child {
+                        transform: translateY(100%);
+                    }
+                }
+            }
+
+            span {
+                display: inline-flex;
+                width: 100%;
+                font: inherit;
+                @include transitions(
+                    0.3s,
+                    cubic-bezier(0.768, 0.304, 0.496, 0.884)
+                );
+
+                &:first-child {
+                    position: absolute;
+                    top: 0;
+                    transform: translateY(-100%);
+                }
+            }
+        }
+    }
+}

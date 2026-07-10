@@ -1,0 +1,76 @@
+<header class="header js-header{{#if headerLight}} header--light{{/if}}{{#if headerDark}} header--dark{{/if}}">
+    <div class="container">
+        <a href="index.html" class="header__logo">
+            <img src="./assets/images/icons/logo-header.svg" alt="Logo">
+            <img src="./assets/images/icons/logo-sm.svg" alt="Logo">
+        </a>
+        <nav class="header__nav">
+            <ul class="nav-block">
+                {{#each menuInfo.menuHeader}}
+                <li>
+                    <a href="{{ url }}">
+                        <span>{{ title }}</span>
+                        <span>{{ title }}</span>
+                    </a>
+                </li>
+                {{/each}}
+            </ul>
+        </nav>
+        <div class="header__panel">
+            <ul class="nav-block">
+                {{#each menuInfo.menuHeader_2}}
+                <li>
+                    <a href="{{ url }}">
+                        <span>{{ title }}</span>
+                        <span>{{ title }}</span>
+                    </a>
+                </li>
+                {{/each}}
+            </ul>
+            <a href="tel:+380669766042" class="header__phone">
+                <svg>
+                    <use href="./assets/images/icons/svg/sprite.svg#icoCall"></use>
+                </svg>
+                +38 066 976 6042
+            </a>
+            <ul class="header__lang">
+                <li>
+                    <a href="javascript: void(0)" class="is-active">
+                        <span>UA</span>
+                        <span>UA</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="javascript: void(0)">
+                        <span>EN</span>
+                        <span>EN</span>
+                    </a>
+                </li>
+            </ul>
+            <ul class="header__soc">
+                <li>
+                    <a target="_blank" href="javascript: void(0)">
+                        <svg>
+                            <use href="./assets/images/icons/svg/sprite.svg#icoInstW"></use>
+                        </svg>
+                    </a>
+                </li>
+                <li>
+                    <a target="_blank" href="javascript: void(0)">
+                        <svg>
+                            <use href="./assets/images/icons/svg/sprite.svg#icoTelegramW"></use>
+                        </svg>
+                    </a>
+                </li>
+                <li>
+                    <a target="_blank" href="javascript: void(0)">
+                        <svg>
+                            <use href="./assets/images/icons/svg/sprite.svg#icoFacebookW"></use>
+                        </svg>
+                    </a>
+                </li>
+            </ul>
+            {{> _cta text = 'Записатись'}}
+        </div>
+    </div>
+</header>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    {{> _head}}
+</head>
+
+<body>
+    {{> _header}}
+    {{#if backAttach}}
+        {{> _backAttach}}
+    {{/if}}
+    <main class="main">
+        {{> body}}
+    </main>
+    {{> _footer}}
+</body>
+
+</html>
