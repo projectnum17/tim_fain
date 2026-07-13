@@ -1,0 +1,25 @@
+@use '../../../base/var' as *;
+@use '../../../base/mixins' as *;
+@use '../../../base/media' as *;
+
+.news {
+    padding-block: var(--section_gap);
+
+    .section-title {
+        max-width: rem(411px);
+    }
+
+    &__head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: rem(24px);
+        margin-bottom: rem(48px);
+    }
+
+    &__collect {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: rem(25px);
+    }
+}

@@ -81,8 +81,129 @@ const initForms = () => {
     });
 };
 
+const initGallerySlider = () => {
+    if (typeof Swiper === 'undefined') return;
+
+    const sliderRoot = document.querySelectorAll('.js-gallery-slider');
+    if (!sliderRoot.length) return;
+
+    sliderRoot.forEach((el) => {
+        const slider = el.querySelector('.swiper');
+        const title = el.querySelector('.js-space-title');
+        const text = el.querySelector('.js-space-text');
+
+        function updateContent(swiper) {
+            const slide = swiper.slides[swiper.activeIndex];
+
+            title.textContent = slide.dataset.title;
+            text.textContent = slide.dataset.text;
+        }
+
+        new Swiper(slider, {
+            slidesPerView: 1,
+            loop: true,
+            speed: 900,
+            effect: 'fade',
+            navigation: {
+                prevEl: el.querySelector('.js-nav-prev'),
+                nextEl: el.querySelector('.js-nav-next'),
+            },
+            pagination: {
+                el: el.querySelector('.js-pag'),
+                type: 'custom',
+                renderCustom(swiper, current, total) {
+                    return `${current}\\${total}`;
+                },
+            },
+            on: {
+                init() {
+                    updateContent(this);
+                },
+                slideChange() {
+                    updateContent(this);
+                },
+            },
+        });
+    });
+};
+
+const initMarqueesSlider = () => {
+    if (typeof Swiper === 'undefined') return;
+
+    const marqueeLines = document.querySelectorAll('.js-marquee-slider');
+    if (!marqueeLines.length) return;
+
+    marqueeLines.forEach((line) => {
+        const isReverse = line.dataset.direction === 'left-to-right';
+
+        new Swiper(line, {
+            slidesPerView: 'auto',
+            spaceBetween: 18,
+            loop: true,
+            speed: 10000,
+            allowTouchMove: false,
+            observer: true,
+            observeParents: true,
+            autoplay: {
+                delay: 0,
+                disableOnInteraction: false,
+                reverseDirection: isReverse,
+            },
+        });
+    });
+};
+
+const initSimpleSliders = ({ root, slideCount, gap }) => {
+    if (typeof Swiper === 'undefined') return;
+
+    const sliderBlock = document.querySelector(root);
+    if (!sliderBlock) return;
+
+    const shows = sliderBlock.querySelector('.swiper');
+    if (!shows) return;
+
+    new Swiper(shows, {
+        grabCursor: 1,
+        slidesPerView: slideCount,
+        spaceBetween: gap,
+        speed: 900,
+        navigation: {
+            prevEl: sliderBlock.querySelector('.js-nav-prev'),
+            nextEl: sliderBlock.querySelector('.js-nav-next'),
+        },
+    });
+};
+
+const initFAQHandler = () => {
+    const faqBoxes = document.querySelectorAll('.js-faq-toggle');
+    if (!faqBoxes.length) return;
+
+    faqBoxes.forEach((box) => {
+        box.addEventListener('click', (e) => {
+            e.stopPropagation();
+
+            const isOpen = box.classList.contains('is-open');
+            faqBoxes.forEach((el) => el.classList.remove('is-open'));
+            if (!isOpen) box.classList.add('is-open');
+        });
+    });
+};
+
 document.addEventListener('DOMContentLoaded', () => {
     initVideoAutoplay();
     initHeader();
     initForms();
+    initGallerySlider();
+    window.addEventListener('load', initMarqueesSlider);
+    initSimpleSliders({
+        root: '.js-craft-slider',
+        slideCount: 3,
+        gap: 24,
+    });
+    initSimpleSliders({
+        root: '.js-clients-slider',
+        slideCount: 3,
+        gap: 0,
+    });
+    initFAQHandler();
 });

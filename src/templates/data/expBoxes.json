@@ -1,0 +1,44 @@
+{
+    "boxes": [
+        {
+            "picture": "./assets/images/exp_1.jpg",
+            "info": "Без компромісів. Саме так і має виглядати індивідуальний пошив",
+            "title": "Mr. Antony В."
+        },
+        {
+            "picture": "./assets/images/exp_2.jpg",
+            "info": "Без компромісів. Саме так і має виглядати індивідуальний пошив",
+            "title": "Mr. Antony В."
+        },
+        {
+            "picture": "./assets/images/exp_3.jpg",
+            "info": "Без компромісів. Саме так і має виглядати індивідуальний пошив",
+            "title": "Mr. Antony В."
+        },
+        {
+            "picture": "./assets/images/exp_4.jpg",
+            "info": "Без компромісів. Саме так і має виглядати індивідуальний пошив",
+            "title": "Mr. Antony В."
+        },
+        {
+            "picture": "./assets/images/exp_5.jpg",
+            "info": "Без компромісів. Саме так і має виглядати індивідуальний пошив",
+            "title": "Mr. Antony В."
+        },
+        {
+            "picture": "./assets/images/exp_6.jpg",
+            "info": "Без компромісів. Саме так і має виглядати індивідуальний пошив",
+            "title": "Mr. Antony В."
+        },
+        {
+            "picture": "./assets/images/exp_7.jpg",
+            "info": "Без компромісів. Саме так і має виглядати індивідуальний пошив",
+            "title": "Mr. Antony В."
+        },
+        {
+            "picture": "./assets/images/exp_8.jpg",
+            "info": "Без компромісів. Саме так і має виглядати індивідуальний пошив",
+            "title": "Mr. Antony В."
+        }
+    ]
+}

@@ -1,0 +1,11 @@
+{
+    "pictures": [
+        { "picture": "./assets/images/marquee_1.jpg" },
+        { "picture": "./assets/images/marquee_2.jpg" },
+        { "picture": "./assets/images/marquee_3.jpg" },
+        { "picture": "./assets/images/marquee_4.jpg" },
+        { "picture": "./assets/images/marquee_5.jpg" },
+        { "picture": "./assets/images/marquee_6.jpg" },
+        { "picture": "./assets/images/marquee_7.jpg" }
+    ]
+}

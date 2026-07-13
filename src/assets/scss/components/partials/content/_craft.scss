@@ -1,0 +1,13 @@
+@use '../../../base/var' as *;
+@use '../../../base/mixins' as *;
+@use '../../../base/media' as *;
+
+.craft {
+    padding-block: var(--section_gap);
+
+    .section-head {
+        .section-description {
+            max-width: rem(640px);
+        }
+    }
+}

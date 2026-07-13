@@ -1,0 +1,17 @@
+@use '../../../base/var' as *;
+@use '../../../base/mixins' as *;
+@use '../../../base/media' as *;
+
+.experience {
+    padding-block: var(--section_gap);
+
+    &:has(.section-subhead) {
+        .clients-preview {
+            margin-bottom: rem(120px);
+        }
+    }
+
+    .section-subtitle {
+        margin-bottom: rem(32px);
+    }
+}

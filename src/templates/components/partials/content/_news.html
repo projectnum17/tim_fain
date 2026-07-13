@@ -1,0 +1,17 @@
+<section class="news">
+    <div class="container">
+        <div class="news__head">
+            {{> _titleBuilder
+                tagWrapper = 'h2'
+                className = 'section-title'
+                label = 'Блог Sartoria'
+            }}
+            {{> _linkSecondary label = 'Дивитись Більше'}}
+        </div>
+        <div class="news__collect">
+            {{#each (sliceCollect blog.blog 0 3)}}
+                {{> _blogBox this}}
+            {{/each}}
+        </div>
+    </div>
+</section>

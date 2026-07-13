@@ -1,0 +1,9 @@
+@use '../../../base/var' as *;
+@use '../../../base/mixins' as *;
+@use '../../../base/media' as *;
+
+.section-subtitle {
+    font: 500 #{rem(33px)} / 100% $ff_accent;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}

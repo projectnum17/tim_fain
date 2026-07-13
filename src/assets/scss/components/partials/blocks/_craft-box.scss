@@ -1,0 +1,80 @@
+@use '../../../base/var' as *;
+@use '../../../base/mixins' as *;
+@use '../../../base/media' as *;
+
+.craft-box {
+    display: flex;
+    flex-direction: column;
+    aspect-ratio: 608 / 720;
+    overflow: hidden;
+    height: 100%;
+    position: relative;
+    color: $c_white;
+    @include hover {
+        img {
+            transform: scale(1.15);
+        }
+
+        .craft-box__more {
+            padding-block: rem(8px);
+            margin-top: rem(8px);
+            grid-template-rows: 1fr;
+        }
+    }
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: #00000033;
+    }
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        @include transitions(0.5s, cubic-bezier(0.768, 0.304, 0.496, 0.884));
+    }
+
+    &__content {
+        z-index: 2;
+        padding: rem(56px) rem(80px);
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+    }
+
+    &__title {
+        margin-bottom: rem(8px);
+        font: 500 #{rem(33px)} / 100% $ff_accent;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+    }
+
+    &__text {
+        font: 300 #{rem(16px)} / 160% $ff_base;
+    }
+
+    &__more {
+        display: grid;
+        grid-template-rows: 0fr;
+        @include transitions(0.5s, cubic-bezier(0.768, 0.304, 0.496, 0.884));
+        p {
+            overflow: hidden;
+            font: 600 #{rem(12px)} / 120% $ff_base;
+            text-transform: uppercase;
+            width: max-content;
+            position: relative;
+            &::after {
+                content: '';
+                position: absolute;
+                width: 100%;
+                height: 1px;
+                bottom: 0;
+                left: 0;
+                background: $c_white;
+            }
+        }
+    }
+}

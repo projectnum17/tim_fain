@@ -1,0 +1,7 @@
+@use '../../../base/var' as *;
+@use '../../../base/mixins' as *;
+@use '../../../base/media' as *;
+
+.section-subheading {
+    font: 300 #{rem(32px)} / 130% $ff_accent;
+}

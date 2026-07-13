@@ -42,3 +42,19 @@ a {
 *:after {
     -webkit-tap-highlight-color: transparent;
 }
+
+section {
+    background: $c_white;
+    &.bg-transparent {
+        background: transparent;
+    }
+
+    &.bg-warm {
+        background: #f6eee3;
+    }
+
+    &.bg-gradient {
+        background: $accent_gradient;
+        color: $c_white;
+    }
+}

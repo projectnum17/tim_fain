@@ -1,0 +1,9 @@
+@use '../../../base/var' as *;
+@use '../../../base/mixins' as *;
+@use '../../../base/media' as *;
+
+.faq-collect {
+    max-width: rem(880px);
+    width: 100%;
+    counter-reset: faqCounter;
+}

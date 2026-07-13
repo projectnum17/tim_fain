@@ -1,0 +1,50 @@
+<section class="space">
+    <div class="container">
+        {{> _sectionHead
+            title = 'ми Простір, де створюється ваш статус'
+            description = 'Зустрічі з Тимофієм проходять за попереднім записом — у спокійній, камерній атмосфері, де увага зосереджена на головному: точності, деталях і якості виконання.'
+        }}
+    </div>
+    <div class="space__gallery js-gallery-slider">
+        <div class="space__slider swiper">
+            <div class="space__wrapper swiper-wrapper">
+                <div class="space__slide swiper-slide" data-title="Флагманський шоурум на Ірининській" data-text="Закрита атмосфера клубу з баром та характером.">
+                    <div class="space__pic">
+                        <img loading="lazy" decoding="async" src="./assets/images/space_1.jpg" alt="Picture">
+                    </div>
+                </div>
+                <div class="space__slide swiper-slide" data-title="Камерне ательє на Михайлівській" data-text="Місце тиші, де увага зосереджена виключно на процесі.">
+                    <div class="space__pic">
+                        <img loading="lazy" decoding="async" src="./assets/images/space_2.jpg" alt="Picture">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="space__panel">
+            <div class="space__box">
+                <div class="space__pag js-pag"></div>
+                <div class="space__controls">
+                    <button type="button" class="nav-btn nav-btn--prev js-nav-prev">
+                        <div class="nav-btn__arrow">
+                            <svg>
+                                <use href="./assets/images/icons/svg/sprite.svg#icoArrowL"></use>
+                            </svg>
+                        </div>
+                    </button>
+                    <div class="space__info">
+                        <h3 class="space__title js-space-title"></h3>
+                        <p class="space__text js-space-text"></p>
+                        {{> _cta text = 'Обрати локацію'}}
+                    </div>
+                    <button type="button" class="nav-btn nav-btn--next js-nav-next">
+                        <div class="nav-btn__arrow">
+                            <svg>
+                                <use href="./assets/images/icons/svg/sprite.svg#icoArrowR"></use>
+                            </svg>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

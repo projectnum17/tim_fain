@@ -1,0 +1,61 @@
+@use '../../../base/var' as *;
+@use '../../../base/mixins' as *;
+@use '../../../base/media' as *;
+
+.preview {
+    padding-block: var(--section_gap);
+
+    .cta-block {
+        margin-bottom: rem(175px);
+    }
+
+    .section-description {
+        text-align: center;
+        max-width: rem(640px);
+        margin: 0 auto rem(40px);
+    }
+
+    .section-title {
+        max-width: rem(1198px);
+        margin: 0 auto rem(80px);
+        text-align: center;
+    }
+
+    &__gallery {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: rem(12px);
+        margin-bottom: rem(80px);
+    }
+
+    &__pic {
+        height: 100%;
+        overflow: hidden;
+
+        &:first-child {
+            margin-top: rem(228px);
+        }
+
+        &:last-child {
+            margin-top: rem(48px);
+        }
+
+        img,
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scale(1.01);
+        }
+
+        &--sm {
+            aspect-ratio: 400 / 612;
+            max-width: rem(400px);
+        }
+        &--lg {
+            aspect-ratio: 642 / 888;
+            max-width: rem(642px);
+        }
+    }
+}

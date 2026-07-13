@@ -1,0 +1,11 @@
+<div class="marquee-slider swiper js-marquee-slider" data-direction="{{ direction }}">
+    <div class="marquee-slider__wrapper swiper-wrapper">
+        {{#each marqueesPic.pictures}}
+        <div class="marquee-slider__slide swiper-slide">
+            <div class="marquee-slider__pic">
+                <img src="{{ picture }}" alt="Picture">
+            </div>
+        </div>
+        {{/each}}
+    </div>
+</div>

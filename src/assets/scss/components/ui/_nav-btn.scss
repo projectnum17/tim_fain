@@ -1,0 +1,77 @@
+@use '../../base/var' as *;
+@use '../../base/mixins' as *;
+@use '../../base/media' as *;
+
+.nav-btn {
+    width: rem(70px);
+    height: rem(70px);
+    position: relative;
+    flex-shrink: 0;
+    color: $c_white;
+    @include transitions(0.3s, cubic-bezier(0.768, 0.304, 0.496, 0.884));
+
+    &.swiper-button-disabled {
+        opacity: .5;
+        pointer-events: none;
+    }
+
+    @include hover {
+        .nav-btn__arrow {
+            width: rem(32px);
+        }
+    }
+
+    &__arrow {
+        position: absolute;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: rem(24px);
+        height: rem(24px);
+        @include transitions(0.3s, cubic-bezier(0.768, 0.304, 0.496, 0.884));
+
+        &::before {
+            content: '';
+            display: inline-flex;
+            width: 100%;
+            height: 1px;
+            background: $c_white;
+            @include transitions(
+                0.3s,
+                cubic-bezier(0.768, 0.304, 0.496, 0.884)
+            );
+        }
+
+        svg {
+            flex-shrink: 0;
+            width: rem(24px);
+            height: rem(24px);
+        }
+    }
+
+    &--prev {
+        svg {
+            position: absolute;
+            left: rem(-2px);
+            top: 50%;
+            transform: translateY(-50%);
+        }
+    }
+
+    &--next {
+        svg {
+            position: absolute;
+            right: rem(-15px);
+            top: 58%;
+            transform: translateY(-50%);
+        }
+    }
+
+    &--blur {
+        background: #0000000f;
+        backdrop-filter: blur(50px);
+    }
+}

@@ -1,0 +1,24 @@
+@use '../../../base/var' as *;
+@use '../../../base/mixins' as *;
+@use '../../../base/media' as *;
+
+.section-subhead {
+    display: flex;
+    flex-direction: column;
+    gap: rem(24px);
+    align-items: center;
+    text-align: center;
+
+    img {
+        width: rem(28px);
+        height: rem(44px);
+    }
+
+    .section-subheading {
+        max-width: rem(730px);
+    }
+
+    .cta-block {
+        width: 100%;
+    }
+}

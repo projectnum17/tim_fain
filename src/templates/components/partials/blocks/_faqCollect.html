@@ -1,0 +1,5 @@
+<div class="faq-collect">
+    {{#each (sliceCollect faq.faq 0 5)}}
+        {{> _faqBox this}}
+    {{/each}}
+</div>

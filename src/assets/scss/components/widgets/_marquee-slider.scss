@@ -1,0 +1,31 @@
+@use '../../base/var' as *;
+@use '../../base/mixins' as *;
+@use '../../base/media' as *;
+
+section:has(.marquee-slider) {
+    overflow: hidden;
+}
+
+.marquee-slider {
+    overflow: visible;
+
+    &__wrapper {
+        transition-timing-function: linear;
+        align-items: center;
+    }
+
+    &__slide {
+        height: rem(400px);
+        width: auto;
+    }
+
+    &__pic {
+        height: 100%;
+        img {
+            height: 100%;
+            width: auto;
+            object-fit: cover;
+            max-width: none;
+        }
+    }
+}

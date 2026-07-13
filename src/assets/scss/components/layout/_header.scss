@@ -96,10 +96,11 @@
     }
 
     &__nav {
-        max-width: rem(596px);
-        width: 100%;
+        width: 50%;
         .nav-block {
             width: 100%;
+            gap: rem(24px);
+            justify-content: flex-start;
 
             li {
                 &:nth-child(n + 8) {

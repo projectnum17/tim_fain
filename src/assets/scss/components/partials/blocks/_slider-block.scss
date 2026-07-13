@@ -1,0 +1,28 @@
+@use '../../../base/var' as *;
+@use '../../../base/mixins' as *;
+@use '../../../base/media' as *;
+
+section:has(.slider-block) {
+    overflow: hidden;
+}
+
+.slider-block {
+    position: relative;
+
+    .swiper {
+        overflow: visible;
+    }
+
+    .nav-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 2;
+        &:first-of-type {
+            left: 0;
+        }
+        &:last-of-type {
+            right: 0;
+        }
+    }
+}

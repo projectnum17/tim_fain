@@ -26,6 +26,7 @@ $accent_gradient: linear-gradient(
 :root {
     --container_pdd: #{rem(20px)};
     --header_h: #{rem(104px)};
+    --section_gap: #{rem(150px)};
 }
 
 @include media('tablet') {
