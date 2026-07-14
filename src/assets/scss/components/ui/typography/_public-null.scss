@@ -1,0 +1,9 @@
+@use '../../../base/var' as *;
+@use '../../../base/mixins' as *;
+@use '../../../base/media' as *;
+
+.public-null {
+    font: 400 #{rem(36px)} / 100% $ff_accent;
+    text-transform: uppercase;
+    text-align: center;
+}

@@ -1,0 +1,37 @@
+@use '../../../base/var' as *;
+@use '../../../base/mixins' as *;
+@use '../../../base/media' as *;
+
+.blog {
+    padding-block: rem(250px) rem(200px);
+    &__collect {
+        display: flex;
+        flex-direction: column;
+        gap: rem(56px);
+    }
+
+    .blog-wrapper {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: rem(25px);
+
+        &:not(:last-of-type) {
+            position: relative;
+            padding-bottom: rem(56px);
+            &::after {
+                content: '';
+                position: absolute;
+                width: 100%;
+                height: 1px;
+                bottom: 0;
+                left: 0;
+                background: linear-gradient(
+                    90deg,
+                    rgba(225, 196, 126, 0) 0%,
+                    #e1c47e 49.52%,
+                    rgba(225, 196, 126, 0) 100%
+                );
+            }
+        }
+    }
+}

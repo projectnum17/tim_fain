@@ -189,6 +189,25 @@ const initFAQHandler = () => {
     });
 };
 
+const initBlogWrapper = () => {
+    const collect = document.querySelector('.js-blog-content');
+    if (!collect) return;
+
+    const blogs = [...collect.querySelectorAll('.blog-box')];
+
+    blogs.forEach((blog, index) => {
+        if (index % 3 === 0) {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'blog-wrapper';
+
+            collect.insertBefore(wrapper, blog);
+        }
+
+        const wrappers = collect.querySelectorAll('.blog-wrapper');
+        wrappers[wrappers.length - 1].appendChild(blog);
+    });
+};
+
 document.addEventListener('DOMContentLoaded', () => {
     initVideoAutoplay();
     initHeader();
@@ -206,4 +225,5 @@ document.addEventListener('DOMContentLoaded', () => {
         gap: 0,
     });
     initFAQHandler();
+    initBlogWrapper();
 });

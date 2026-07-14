@@ -1,0 +1,15 @@
+<section class="blog">
+    <div class="container">
+        {{> _titleBuilder
+            tagWrapper = 'h1'
+            className = 'section-title section-title--main'
+            label = 'Блог <br> Sartoria'
+        }}
+        <div class="blog__collect js-blog-content">
+            {{#each blog.blog}}
+                {{> _blogBox this}}
+            {{/each}}
+            <p class="public-null" style="display: none;">Публікації відсутні</p>
+        </div>
+    </div>
+</section>
