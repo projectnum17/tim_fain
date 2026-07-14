@@ -1,5 +1,12 @@
 <div class="faq-collect">
-    {{#each (sliceCollect faq.faq 0 5)}}
-        {{> _faqBox this}}
-    {{/each}}
+    {{#if shortList}}
+        {{#each (sliceCollect faq.faq 0 5)}}
+            {{> _faqBox this}}
+        {{/each}}
+    {{/if}}
+    {{#if fullList}}
+        {{#each faq.faq}}
+            {{> _faqBox this}}
+        {{/each}}
+    {{/if}}
 </div>

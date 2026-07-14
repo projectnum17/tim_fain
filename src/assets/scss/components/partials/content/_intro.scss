@@ -1,0 +1,19 @@
+@use '../../../base/var' as *;
+@use '../../../base/mixins' as *;
+@use '../../../base/media' as *;
+
+.intro {
+    min-height: rem(590px);
+    display: flex;
+    align-items: flex-end;
+    color: $c_white;
+    padding-block: rem(200px) rem(100px);
+
+    .container {
+        width: 100%
+    }
+
+    .section-title {
+        margin-bottom: 0;
+    }
+}
