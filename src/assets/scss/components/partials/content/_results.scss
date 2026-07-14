@@ -1,0 +1,7 @@
+@use '../../../base/var' as *;
+@use '../../../base/mixins' as *;
+@use '../../../base/media' as *;
+
+.results {
+    padding-block: var(--section_gap);
+}
