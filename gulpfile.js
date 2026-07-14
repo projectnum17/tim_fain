@@ -117,7 +117,7 @@ function html() {
         )
         .pipe(replace('@@suffix', isProd ? '.min' : ''))
         .pipe(bemValidator())
-        .pipe(gulpif(isProd, strip()))
+        // .pipe(gulpif(isProd, strip()))
         .pipe(
             htmlbeautify({
                 indent_size: 4,

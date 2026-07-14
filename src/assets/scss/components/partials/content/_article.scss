@@ -1,0 +1,188 @@
+@use '../../../base/var' as *;
+@use '../../../base/mixins' as *;
+@use '../../../base/media' as *;
+
+.article {
+    padding-block: rem(250px) calc(var(--section_gap) / 2);
+
+    &__preview {
+        margin-bottom: rem(104px);
+    }
+
+    &__pic {
+        max-width: rem(1440px);
+        margin: 0 auto;
+        height: 100%;
+        aspect-ratio: 1440 / 766;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+
+    &__content {
+        max-width: rem(800px);
+        margin: 0 auto rem(80px);
+        padding-bottom: rem(80px);
+        border-bottom: 1px solid #e1c47e;
+
+        img {
+            aspect-ratio: 800 / 500;
+            object-fit: cover;
+            width: 100%;
+            margin-bottom: rem(80px);
+        }
+
+        h2,
+        h3 {
+            font: 300 #{rem(32px)} / 130% $ff_accent;
+            margin: 0 0 rem(32px) 0;
+        }
+
+        h4,
+        h5 {
+            font: 300 #{rem(28px)} / 130% $ff_accent;
+            margin: 0 0 rem(32px) 0;
+        }
+
+        h6 {
+            font: 300 #{rem(24px)} / 130% $ff_accent;
+            margin: 0 0 rem(32px) 0;
+        }
+
+        p {
+            font: 300 #{rem(16px)} / 160% $ff_base;
+            margin: 0 0 rem(32px) 0;
+            color: #5e5b5b;
+            &:has(+ img) {
+                margin-bottom: rem(80px);
+            }
+            &:has(+ blockquote) {
+                margin-bottom: rem(80px);
+            }
+
+            &:has(+ ul) {
+                font: 400 #{rem(20px)} / 157% $ff_base;
+            }
+            &:has(+ ol) {
+                font: 400 #{rem(20px)} / 157% $ff_base;
+            }
+        }
+
+        blockquote {
+            font: 300 #{rem(32px)} / 130% $ff_accent;
+            text-align: center;
+            margin: 0 0 rem(80px) 0;
+            padding-block: rem(64px);
+            border-top: 1px solid #e1c47e;
+            border-bottom: 1px solid #e1c47e;
+        }
+
+        a {
+            font: 300 #{rem(16px)} / 160% $ff_base;
+            text-decoration: underline;
+            color: #e1c47e;
+        }
+
+        ul,
+        ol {
+            display: flex;
+            list-style-type: none;
+            flex-direction: column;
+            gap: rem(16px);
+            padding: 0;
+            margin: 0 0 rem(80px) 0;
+
+            li {
+                position: relative;
+                font: 300 #{rem(16px)} / 160% $ff_base;
+                color: #5e5b5b;
+            }
+        }
+
+        ul {
+            li {
+                padding-left: rem(60px);
+                &::before {
+                    content: '';
+                    position: absolute;
+                    top: rem(-8px);
+                    left: 0;
+                    width: rem(40px);
+                    height: rem(40px);
+                    background: url('../images/icons/ico-check.svg') no-repeat
+                        center center;
+                }
+            }
+        }
+
+        ol {
+            counter-reset: counter;
+            li {
+                padding-left: rem(48px);
+                counter-increment: counter;
+                &::before {
+                    position: absolute;
+                    left: 0;
+                    top: rem(-3px);
+                    min-width: rem(40px);
+                    min-height: rem(26px);
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    content: counter(counter);
+                    font: 300 #{rem(24px)} / 100% $ff_accent;
+                    color: #e3ac71;
+                }
+            }
+        }
+
+        *:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    &__shared {
+        max-width: rem(800px);
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        gap: rem(16px);
+
+        p {
+            margin: 0;
+            font: 300 #{rem(16px)} / 160% $ff_base;
+            color: #000;
+        }
+
+        ul {
+            display: flex;
+            align-items: center;
+            gap: rem(8px);
+            padding: 0;
+            margin: 0;
+            list-style: none;
+            li {
+                display: inline-flex;
+            }
+            a {
+                display: inline-flex;
+                width: rem(24px);
+                height: rem(24px);
+                @include transitions(
+                    0.3s,
+                    cubic-bezier(0.768, 0.304, 0.496, 0.884)
+                );
+                @include hover {
+                    transform: scale(1.05);
+                }
+                svg {
+                    width: 100%;
+                    height: 100%;
+                }
+            }
+        }
+    }
+}

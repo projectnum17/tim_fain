@@ -1,11 +1,18 @@
 <section class="news">
     <div class="container">
         <div class="news__head">
-            {{> _titleBuilder
-                tagWrapper = 'h2'
-                className = 'section-title'
-                label = 'Блог Sartoria'
-            }}
+            {{#if mainTitle}}
+                {{> _titleBuilder
+                    tagWrapper = 'h2'
+                    className = 'section-title'
+                    label = 'Блог Sartoria'
+                }}
+            {{/if}}
+            {{#if secondaryTitle}}
+                <h3 class="section-subtitle">
+                    Вас може  зацікавити
+                </h3>
+            {{/if}}
             {{> _linkSecondary label = 'Дивитись Більше'}}
         </div>
         <div class="news__collect">

@@ -25,6 +25,7 @@ body {
 
 main {
     flex: 1;
+    min-height: rem(450px);
 }
 
 button {
@@ -56,5 +57,11 @@ section {
     &.bg-gradient {
         background: $accent_gradient;
         color: $c_white;
+    }
+}
+
+main:has(section.article + section.news) {
+    section.news {
+        padding-top: calc(var(--section_gap) / 2);
     }
 }
