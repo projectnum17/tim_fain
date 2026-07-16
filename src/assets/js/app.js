@@ -1,5 +1,42 @@
 'use strict';
 
+const initBGParallax = () => {
+    const transparentSections = document.querySelectorAll(
+        'section.bg-transparent',
+    );
+
+    const bgItems = document.querySelectorAll('.js-parallax-bg .bg-item');
+
+    if (transparentSections.length === 0 || bgItems.length === 0) return;
+
+    const observerOptions = {
+        root: null,
+        rootMargin: '250px 0px 250px 0px',
+        threshold: 0.1,
+    };
+
+    const bgObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                const index = Array.from(transparentSections).indexOf(
+                    entry.target,
+                );
+
+                const bgIndex = index % bgItems.length;
+
+                if (bgItems[bgIndex]) {
+                    bgItems.forEach((bg) => bg.classList.remove('is-observe'));
+                    bgItems[bgIndex].classList.add('is-observe');
+                }
+            }
+        });
+    }, observerOptions);
+
+    transparentSections.forEach((section) => {
+        bgObserver.observe(section);
+    });
+};
+
 const initVideoAutoplay = () => {
     const lazyVideos = Array.from(document.querySelectorAll('.js-video-bg'));
 
@@ -43,31 +80,43 @@ const initVideoAutoplay = () => {
 
 const initHeader = () => {
     const header = document.querySelector('.js-header');
-    if (!header) return;
+    if (!header || header.dataset.headerInited) return;
+
+    header.dataset.headerInited = 'true';
 
     let lastScroll = 0;
-    let scrollWay = 300;
+    const scrollWay = 300;
+    let ticking = false;
 
-    const handleScroll = () => {
+    const updateHeader = () => {
         const currentScroll = window.scrollY;
 
-        currentScroll > 50
-            ? header.classList.add('is-mutate')
-            : header.classList.remove('is-mutate');
+        if (currentScroll > 50) {
+            header.classList.add('is-mutate');
+        } else {
+            header.classList.remove('is-mutate');
+        }
 
-        currentScroll > scrollWay
-            ? header.classList.add('is-transform')
-            : header.classList.remove('is-transform');
-
-        currentScroll > lastScroll && currentScroll > scrollWay
-            ? header.classList.add('is-transform')
-            : header.classList.remove('is-transform');
+        if (currentScroll > scrollWay && currentScroll > lastScroll) {
+            header.classList.add('is-transform');
+        } else {
+            header.classList.remove('is-transform');
+        }
 
         lastScroll = currentScroll;
+        ticking = false;
     };
 
-    window.addEventListener('scroll', handleScroll);
-    handleScroll();
+    const handleScroll = () => {
+        if (!ticking) {
+            window.requestAnimationFrame(updateHeader);
+            ticking = true;
+        }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    updateHeader();
 };
 
 const initForms = () => {
@@ -208,7 +257,25 @@ const initBlogWrapper = () => {
     });
 };
 
+const initStickyShows = () => {
+    const stickyWrappers = document.querySelectorAll('.js-sticky-boxes');
+    if (!stickyWrappers.length) return;
+
+    stickyWrappers.forEach((wrapper) => {
+        const childsCards = wrapper.querySelectorAll('.js-sticky-box');
+
+        if (!childsCards.length) return;
+
+        const totalHeight = [...childsCards].reduce((sum, card) => {
+            return sum + card.offsetHeight;
+        }, 0);
+
+        wrapper.style.minHeight = `${totalHeight + 1}px`;
+    });
+};
+
 document.addEventListener('DOMContentLoaded', () => {
+    initBGParallax();
     initVideoAutoplay();
     initHeader();
     initForms();
@@ -226,4 +293,5 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     initFAQHandler();
     initBlogWrapper();
+    initStickyShows();
 });

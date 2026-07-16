@@ -1,0 +1,74 @@
+@use '../../../base/var' as *;
+@use '../../../base/mixins' as *;
+@use '../../../base/media' as *;
+
+.master {
+    padding-block: rem(250px) var(--section_gap);
+    position: relative;
+
+    &::after {
+        content: '';
+        position: absolute;
+        height: 50%;
+        width: 100%;
+        bottom: 0;
+        pointer-events: none;
+        background: $c_dark;
+    }
+
+    &__gallery {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: rem(12px);
+        margin-bottom: rem(137px);
+        position: relative;
+        z-index: 2;
+    }
+
+    &__pic {
+        height: 100%;
+        overflow: hidden;
+
+        &:first-child {
+            margin-top: rem(138px);
+        }
+
+        &:last-child {
+            margin-top: rem(138px);
+        }
+
+        img,
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scale(1.01);
+        }
+
+        &--sm {
+            aspect-ratio: 479 / 612;
+            max-width: rem(479px);
+        }
+        &--lg {
+            aspect-ratio: 642 / 888;
+            max-width: rem(642px);
+        }
+    }
+
+    &__info {
+        display: flex;
+        flex-direction: column;
+        gap: rem(40px);
+        text-align: center;
+        align-items: center;
+        position: relative;
+        z-index: 2;
+        color: $c_white;
+
+        .section-subtitle,
+        .section-description {
+            max-width: rem(960px);
+        }
+    }
+}

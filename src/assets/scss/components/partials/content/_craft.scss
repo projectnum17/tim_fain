@@ -10,4 +10,17 @@
             max-width: rem(640px);
         }
     }
+
+    .container {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .link-secondary {
+        margin: 0 auto;
+    }
+
+    &__gallery {
+        margin-bottom: rem(100px);
+    }
 }

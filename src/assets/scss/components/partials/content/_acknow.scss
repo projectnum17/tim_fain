@@ -1,0 +1,53 @@
+@use '../../../base/var' as *;
+@use '../../../base/mixins' as *;
+@use '../../../base/media' as *;
+
+.acknow {
+    padding-block: rem(270px);
+    color: $c_white;
+
+    &__box {
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: rem(24px);
+        max-width: rem(960px);
+        padding: rem(80px);
+        border-radius: rem(312px);
+        background: linear-gradient(
+            111.09deg,
+            rgba(38, 42, 51, 0.06) 0%,
+            rgba(37, 45, 47, 0.06) 24.78%,
+            rgba(42, 41, 47, 0.06) 48.62%,
+            rgba(40, 43, 50, 0.06) 73.4%,
+            rgba(36, 41, 46, 0.06) 97.25%
+        );
+        backdrop-filter: blur(50px);
+
+        img {
+            width: rem(28px);
+            height: rem(44px);
+        }
+    }
+
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        margin: 0;
+        font: 500 #{rem(57px)} / 100% $ff_accent;
+        text-transform: uppercase;
+        letter-spacing: 5px;
+    }
+
+    p {
+        font: 300 #{rem(20px)} / 160% $ff_base;
+    }
+
+    a {
+        text-decoration: underline;
+    }
+}

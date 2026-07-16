@@ -4,4 +4,7 @@
 
 .section-description {
     font: 300 #{rem(20px)} / 180% $ff_base;
+    a {
+        text-decoration: underline;
+    }
 }

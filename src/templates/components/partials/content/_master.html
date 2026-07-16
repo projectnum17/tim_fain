@@ -1,0 +1,34 @@
+<section class="master">
+    <div class="container">
+        {{> _titleBuilder
+            tagWrapper = 'h1'
+            className = 'section-title section-title--main'
+            label = 'Майстер-кравець <br> Tim Fain'
+        }}
+        <div class="master__gallery">
+            <div class="master__pic master__pic--sm">
+                <img loading="lazy" decoding="async" src="./assets/images/preview_1.jpg" alt="Picture">
+            </div>
+            <div class="master__pic master__pic--lg">
+                <video muted autoplay loop playsinline class="js-video-bg" poster="./assets/video/poster-suit.jpg">
+                    <source data-src="./assets/video/video-preview.mp4" type="video/mp4">
+                    <p>Your browser does not support the video tag.</p>
+                </video>
+            </div>
+            <div class="master__pic master__pic--sm">
+                <img loading="lazy" decoding="async" src="./assets/images/preview_2.jpg" alt="Picture">
+            </div>
+        </div>
+        <div class="master__info">
+            <p class="section-subtitle">
+                Двадцять років безкомпромісного перфекціонізму
+            </p>
+            <p class="section-description">
+                Всі лекала створюються з нуля. Ми не підганяємо готові шаблони — ми проектуємо індивідуальну
+                архітектуру, враховуючи кожну особливість вашої постави. Результат — бездоганний силует, який зберігає
+                динаміку рухів та виглядає ідеально навіть після 12-годинного робочого дня.
+            </p>
+            {{> _ctaBlock text = 'Записатись на зустріч'}}
+        </div>
+    </div>
+</section>

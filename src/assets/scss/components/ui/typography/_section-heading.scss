@@ -1,0 +1,9 @@
+@use '../../../base/var' as *;
+@use '../../../base/mixins' as *;
+@use '../../../base/media' as *;
+
+.section-heading {
+    font: 500 #{rem(58px)} / 100% $ff_accent;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+}

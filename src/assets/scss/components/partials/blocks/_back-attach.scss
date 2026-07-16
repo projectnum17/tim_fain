@@ -10,13 +10,16 @@
     overflow: hidden;
     pointer-events: none;
     inset: 0;
-    display: flex;
-    flex-direction: column;
 
-    div {
+    .bg-item {
+        position: absolute;
+        inset: 0;
         width: 100%;
         height: 100%;
-        position: relative;
+        opacity: 0;
+        &.is-observe {
+            opacity: 1;
+        }
 
         &::after,
         &::before {

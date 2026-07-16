@@ -1,0 +1,12 @@
+@use '../../../base/var' as *;
+@use '../../../base/mixins' as *;
+@use '../../../base/media' as *;
+
+.values {
+    padding-block: var(--section_gap);
+
+    .section-title {
+        text-align: center;
+        margin-bottom: rem(100px);
+    }
+}
