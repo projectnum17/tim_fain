@@ -274,6 +274,45 @@ const initStickyShows = () => {
     });
 };
 
+const initLocationTabs = () => {
+    const controls = document.querySelector('.js-loc-controls');
+    if (!controls) return;
+
+    const controlsNav = [...controls.querySelectorAll('.js-loc-control')];
+    const tabsContent = document.querySelectorAll('.js-loc-target');
+
+    if (!controlsNav.length || !tabsContent.length) return;
+
+    const hideState = () => {
+        controlsNav.forEach((control) => control.classList.remove('is-active'));
+        tabsContent.forEach((tab) => {
+            tab.classList.add('tab-hide');
+            tab.classList.remove('tab-show', 'tab-fade');
+        });
+    };
+
+    const visibleState = (i = 0) => {
+        controlsNav[i].classList.add('is-active');
+        tabsContent[i].classList.remove('tab-hide');
+        tabsContent[i].classList.add('tab-show', 'tab-fade');
+    };
+
+    hideState();
+    visibleState();
+
+    controls.addEventListener('click', (e) => {
+        const btn = e.target.closest('.js-loc-control');
+        if (!btn) return;
+
+        e.preventDefault();
+
+        const index = controlsNav.indexOf(btn);
+
+        hideState();
+        visibleState(index);
+    });
+};
+
 document.addEventListener('DOMContentLoaded', () => {
     initBGParallax();
     initVideoAutoplay();
@@ -294,4 +333,5 @@ document.addEventListener('DOMContentLoaded', () => {
     initFAQHandler();
     initBlogWrapper();
     initStickyShows();
+    initLocationTabs();
 });

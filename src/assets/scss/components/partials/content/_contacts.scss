@@ -1,0 +1,207 @@
+@use '../../../base/var' as *;
+@use '../../../base/mixins' as *;
+@use '../../../base/media' as *;
+
+.contacts {
+    overflow: hidden;
+    padding-block: rem(250px) var(--section_gap);
+
+    &__content {
+        display: flex;
+        align-items: center;
+    }
+
+    &__info {
+        max-width: rem(640px);
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: rem(40px);
+    }
+
+    &__title {
+        font: 400 #{rem(16px)} / 120% $ff_base;
+        text-transform: uppercase;
+        margin-bottom: rem(8px);
+        color: #696f7c;
+    }
+
+    &__connect {
+        a {
+            font: 300 #{rem(32px)} / 130% $ff_accent;
+            color: #cda136;
+
+            &[href^='tel:+'] {
+                font-size: rem(33px);
+                letter-spacing: 3px;
+            }
+        }
+    }
+
+    &__locations {
+        display: flex;
+        flex-direction: column;
+        gap: rem(8px);
+
+        li {
+            display: inline-flex;
+            align-items: center;
+            gap: rem(13px);
+            &::before {
+                content: '';
+                border-radius: 50%;
+                transform: translateY(#{rem(3px)});
+                width: rem(7px);
+                height: rem(7px);
+                background: #e1c47e;
+            }
+        }
+    }
+
+    &__location {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        gap: rem(20px);
+        font: 300 #{rem(32px)} / 130% $ff_accent;
+        @include transitions(0.3s, cubic-bezier(0.768, 0.304, 0.496, 0.884));
+        @include hover {
+            transform: translateX(#{rem(7px)});
+        }
+
+        &.is-active {
+            color: #cda136;
+
+            &::after {
+                flex: 1;
+            }
+            @include hover {
+                transform: translate(0);
+            }
+        }
+
+        &::after {
+            content: '';
+            height: rem(1px);
+            width: rem(24px);
+            background: linear-gradient(
+                125.2deg,
+                #e1c47e 0%,
+                #deceb7 24.79%,
+                #d0c29d 50.55%,
+                #d1b989 78.26%,
+                #dbcaac 99.64%
+            );
+            @include transitions(
+                0.5s,
+                cubic-bezier(0.768, 0.304, 0.496, 0.884)
+            );
+        }
+    }
+
+    &__schedule {
+        font: 300 #{rem(24px)} / 100% $ff_accent;
+    }
+
+    &__media {
+        display: flex;
+        align-items: center;
+        gap: rem(12px);
+
+        li {
+            display: inline-flex;
+        }
+
+        a {
+            width: rem(32px);
+            height: rem(32px);
+            display: inline-flex;
+            color: #cda136;
+            @include transitions(
+                0.3s,
+                cubic-bezier(0.768, 0.304, 0.496, 0.884)
+            );
+
+            @include hover {
+                transform: scale(1.05);
+            }
+
+            svg {
+                width: 100%;
+                height: 100%;
+            }
+        }
+    }
+
+    &__preview {
+        overflow: hidden;
+        z-index: 2;
+        position: relative;
+        aspect-ratio: 480 / 700;
+        height: 100%;
+        max-width: rem(480px);
+
+        &::after {
+            content: '';
+            position: absolute;
+            inset: rem(16px);
+            opacity: 0.5;
+            border: 1px solid #eec8a2;
+        }
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+
+    &__map {
+        position: absolute;
+        top: 50%;
+        transform: translate(#{rem(240px)}, -50%);
+        width: 100%;
+        aspect-ratio: 960 / 930;
+        height: 100%;
+        overflow: hidden;
+
+        & + img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        img {
+            &:last-child {
+                position: absolute;
+            }
+        }
+    }
+
+    &__shops {
+        width: 100%;
+        position: relative;
+        padding-block: rem(115px);
+    }
+
+    &__shop {
+        &:first-child {
+            .contacts__map img:last-child {
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+            }
+        }
+        &:last-child {
+            .contacts__map img:last-child {
+                top: 40%;
+                left: 60%;
+                transform: translate(-50%, -50%);
+            }
+        }
+    }
+
+    .cta {
+        width: max-content;
+    }
+}

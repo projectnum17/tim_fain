@@ -1,0 +1,88 @@
+<section class="contacts">
+    <div class="container">
+        {{> _titleBuilder
+        tagWrapper = 'h1'
+        className = 'section-title section-title--main'
+        label = 'Контакти'
+        }}
+        <div class="contacts__content">
+            <div class="contacts__info">
+                <div class="contacts__address">
+                    <p class="contacts__title">наші Адреси</p>
+                    <ul class="contacts__locations js-loc-controls">
+                        <li>
+                            <button type="button" class="contacts__location js-loc-control">
+                                пров. Михайлівський, 24, Київ
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="contacts__location js-loc-control">
+                                вул. Ириненская, 13, Київ
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+                <div class="contacts__schedules">
+                    <p class="contacts__title">Графік роботи</p>
+                    <p class="contacts__schedule">Пн–Пт: 10:00–18:00 </p>
+                    <p class="contacts__schedule">Сб–Нд: 11:00–16:00</p>
+                </div>
+                <div class="contacts__connect">
+                    <p class="contacts__title">Телефони для консультації та запису</p>
+                    <a href="tel:+380669766042">+38 066 976 6042</a>
+                </div>
+                <div class="contacts__connect">
+                    <p class="contacts__title">Електронна пошта</p>
+                    <a href="mailto:sartoriafain@gmail.com">sartoriafain@gmail.com</a>
+                </div>
+                <div class="contacts__socials">
+                    <p class="contacts__title">Ми у соціальних мережах</p>
+                    <ul class="contacts__media">
+                        <li>
+                            <a target="_blank" href="javascript: void(0)">
+                                <svg>
+                                    <use href="./assets/images/icons/svg/sprite.svg#icoShareInst"></use>
+                                </svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a target="_blank" href="javascript: void(0)">
+                                <svg>
+                                    <use href="./assets/images/icons/svg/sprite.svg#icoShareTel"></use>
+                                </svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a target="_blank" href="javascript: void(0)">
+                                <svg>
+                                    <use href="./assets/images/icons/svg/sprite.svg#icoShareFace"></use>
+                                </svg>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                {{> _cta text = 'Напишіть нам'}}
+            </div>
+            <div class="contacts__shops">
+                <div class="contacts__shop js-loc-target">
+                    <div class="contacts__preview">
+                        <img src="./assets/images/shop_1.jpg" alt="Picture">
+                    </div>
+                    <div class="contacts__map">
+                        <img src="./assets/images/map.jpg" alt="Map">
+                        <img src="./assets/images/icons/logo-label_d.svg" alt="Pin">
+                    </div>
+                </div>
+                <div class="contacts__shop js-loc-target">
+                    <div class="contacts__preview">
+                        <img src="./assets/images/shop_2.jpg" alt="Picture">
+                    </div>
+                    <div class="contacts__map">
+                        <img src="./assets/images/map.jpg" alt="Map">
+                        <img src="./assets/images/icons/logo-label_d.svg" alt="Pin">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
