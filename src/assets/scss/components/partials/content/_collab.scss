@@ -138,6 +138,7 @@
     }
 
     &__txts {
+        font: 300 #{rem(20px)} / 160% $ff_base;
         h2 {
             margin: 0 0 rem(24px) 0;
             font: 500 #{rem(57px)} / 100% $ff_accent;
@@ -159,10 +160,6 @@
             font: 500 #{rem(32px)} / 100% $ff_accent;
             text-transform: uppercase;
             letter-spacing: 5px;
-        }
-
-        p {
-            font: 300 #{rem(20px)} / 160% $ff_base;
         }
 
         a {

@@ -5,8 +5,6 @@
 .value-box {
     background: #f6eee3;
     box-shadow: 0 -1.5px 0 0 #f6eee3;
-    will-change: transform, top;
-    transform: translateZ(0);
     .container {
         display: flex;
         justify-content: space-between;
@@ -15,22 +13,10 @@
 
     &:not(:last-child) {
         padding-block: rem(56px);
-        &::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 1px;
-            background: linear-gradient(
-                125.2deg,
-                #e1c47e 0%,
-                #deceb7 24.79%,
-                #d0c29d 50.55%,
-                #d1b989 78.26%,
-                #dbcaac 99.64%
-            );
-        }
+    }
+
+    &:not(:first-child) {
+        border-top: 1px solid #e1c47e;
     }
 
     &:nth-child(even) {
@@ -169,6 +155,7 @@
 
         &::after {
             content: '';
+            pointer-events: none;
             position: absolute;
             inset: rem(16px);
             opacity: 0.5;

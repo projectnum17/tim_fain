@@ -1,0 +1,10 @@
+<section class="process bg-warm">
+    <div class="container">
+        <h2 class="section-title">Процес створення</h2>
+    </div>
+    <div class="process__content sticky-wrapper js-sticky-boxes">
+        <div class="process__cards sticky-wrapper__children">
+            {{#each process.process}} {{> _processBox this}} {{/each}}
+        </div>
+    </div>
+</section>

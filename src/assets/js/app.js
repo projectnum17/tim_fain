@@ -205,21 +205,37 @@ const initMarqueesSlider = () => {
 const initSimpleSliders = ({ root, slideCount, gap }) => {
     if (typeof Swiper === 'undefined') return;
 
-    const sliderBlock = document.querySelector(root);
-    if (!sliderBlock) return;
+    const sliderBlocks = document.querySelectorAll(root);
+    if (!sliderBlocks.length) return;
 
-    const shows = sliderBlock.querySelector('.swiper');
-    if (!shows) return;
+    sliderBlocks.forEach((sliderBlock) => {
+        const shows = sliderBlock.querySelector('.swiper');
+        if (!shows) return;
 
-    new Swiper(shows, {
-        grabCursor: 1,
-        slidesPerView: slideCount,
-        spaceBetween: gap,
-        speed: 900,
-        navigation: {
-            prevEl: sliderBlock.querySelector('.js-nav-prev'),
-            nextEl: sliderBlock.querySelector('.js-nav-next'),
-        },
+        const pagination = sliderBlock.querySelector('.js-pagination');
+
+        const config = {
+            grabCursor: true,
+            slidesPerView: slideCount,
+            spaceBetween: gap,
+            speed: 900,
+            navigation: {
+                prevEl: sliderBlock.querySelector('.js-nav-prev'),
+                nextEl: sliderBlock.querySelector('.js-nav-next'),
+            },
+        };
+
+        if (pagination) {
+            config.pagination = {
+                el: pagination,
+                type: 'custom',
+                renderCustom(swiper, current, total) {
+                    return `0${current}/0${total}`;
+                },
+            };
+        }
+
+        new Swiper(shows, config);
     });
 };
 
@@ -261,16 +277,28 @@ const initStickyShows = () => {
     const stickyWrappers = document.querySelectorAll('.js-sticky-boxes');
     if (!stickyWrappers.length) return;
 
-    stickyWrappers.forEach((wrapper) => {
-        const childsCards = wrapper.querySelectorAll('.js-sticky-box');
+    const updateHeight = () => {
+        stickyWrappers.forEach((wrapper) => {
+            const childsCards = wrapper.querySelectorAll('.js-sticky-box');
 
-        if (!childsCards.length) return;
+            if (!childsCards.length) return;
 
-        const totalHeight = [...childsCards].reduce((sum, card) => {
-            return sum + card.offsetHeight;
-        }, 0);
+            const totalHeight = [...childsCards].reduce((sum, card) => {
+                return sum + card.offsetHeight;
+            }, 0);
 
-        wrapper.style.minHeight = `${totalHeight + 1}px`;
+            wrapper.style.minHeight = `${totalHeight + 1}px`;
+        });
+    };
+
+    updateHeight();
+
+    let resizeTimeout;
+
+    window.addEventListener('resize', () => {
+        clearTimeout(resizeTimeout);
+
+        resizeTimeout = setTimeout(updateHeight, 100);
     });
 };
 
@@ -328,6 +356,11 @@ document.addEventListener('DOMContentLoaded', () => {
     initSimpleSliders({
         root: '.js-clients-slider',
         slideCount: 3,
+        gap: 0,
+    });
+    initSimpleSliders({
+        root: '.js-process-slider',
+        slideCount: 1,
         gap: 0,
     });
     initFAQHandler();

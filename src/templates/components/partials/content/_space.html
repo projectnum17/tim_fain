@@ -1,10 +1,12 @@
 <section class="space">
+    {{#if sectionHead}}
     <div class="container">
         {{> _sectionHead
             title = 'ми Простір, де створюється ваш статус'
             description = 'Зустрічі з Тимофієм проходять за попереднім записом — у спокійній, камерній атмосфері, де увага зосереджена на головному: точності, деталях і якості виконання.'
         }}
     </div>
+    {{/if}}
     <div class="space__gallery js-gallery-slider">
         <div class="space__slider swiper">
             <div class="space__wrapper swiper-wrapper">

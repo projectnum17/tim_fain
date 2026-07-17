@@ -4,9 +4,7 @@
     </div>
     <div class="values__content sticky-wrapper js-sticky-boxes">
         <div class="values__cards sticky-wrapper__children">
-            {{#each values.values}}
-                {{> _valueBox this}}
-            {{/each}}
+            {{#each values.values}} {{> _valueBox this}} {{/each}}
         </div>
     </div>
 </section>

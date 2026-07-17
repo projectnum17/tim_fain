@@ -35,4 +35,10 @@
             #c3a16f 100%
         );
     }
+
+    &--sm {
+        &::before {
+            display: none;
+        }
+    }
 }

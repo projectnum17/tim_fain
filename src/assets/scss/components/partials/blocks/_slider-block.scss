@@ -2,7 +2,7 @@
 @use '../../../base/mixins' as *;
 @use '../../../base/media' as *;
 
-section:has(.slider-block) {
+section:has(.slider-block--fully) {
     overflow: hidden;
 }
 

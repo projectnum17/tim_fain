@@ -5,6 +5,10 @@
 .space {
     padding-top: rem(64px);
 
+    &:not(:has(.section-head)) {
+        padding-top: 0;
+    }
+
     &__gallery {
         position: relative;
         height: rem(1700px);
