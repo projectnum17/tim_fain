@@ -5,5 +5,9 @@
         className = 'section-subheading'
         label = titleText
     }}
-    {{> _ctaBlock text = linkText}}
+    {{#unless (eq ctaBlock false)}}
+
+        {{> _ctaBlock text=linkText}}
+
+    {{/unless}}
 </div>

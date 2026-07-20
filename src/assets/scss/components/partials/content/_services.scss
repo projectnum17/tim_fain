@@ -1,0 +1,10 @@
+@use '../../../base/var' as *;
+@use '../../../base/mixins' as *;
+@use '../../../base/media' as *;
+
+.services {
+    padding-bottom: var(--section_gap);
+    .section-subhead {
+        padding-block: rem(90px) var(--section_gap);
+    }
+}

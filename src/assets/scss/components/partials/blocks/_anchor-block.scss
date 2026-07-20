@@ -1,0 +1,57 @@
+@use '../../../base/var' as *;
+@use '../../../base/mixins' as *;
+@use '../../../base/media' as *;
+
+body {
+    &:has(.header.is-transform) {
+        .anchor-block {
+            top: rem(0px);
+        }
+    }
+}
+
+.anchor-block {
+    z-index: 2;
+    position: sticky;
+    top: rem(84px);
+    display: flex;
+    justify-content: center;
+    padding-block: rem(8px);
+    background: $c_white;
+    @include transitions(0.5s, cubic-bezier(0.768, 0.304, 0.496, 0.884));
+
+    .container {
+        justify-content: center;
+        display: flex;
+        width: 100%;
+        align-items: center;
+        gap: rem(8px);
+    }
+
+    &__item {
+        padding: rem(8px) rem(16px);
+        font: 400 #{rem(20px)} / 100% $ff_accent;
+        text-transform: uppercase;
+        position: relative;
+        color: #696f7c;
+        @include hover {
+            &::after {
+                width: 100%;
+            }
+        }
+
+        &::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            width: 0;
+            height: 1px;
+            left: 0;
+            background: #696f7c;
+            @include transitions(
+                0.3s,
+                cubic-bezier(0.768, 0.304, 0.496, 0.884)
+            );
+        }
+    }
+}

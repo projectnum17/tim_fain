@@ -4,6 +4,13 @@
 
 html {
     font-size: 16px;
+
+    &:not(:has(.header.is-transform)) {
+        scroll-padding-top: rem(130px);
+    }
+    &:has(.header.is-transform) {
+        scroll-padding-top: rem(50px);
+    }
 }
 
 body {
@@ -82,4 +89,3 @@ p {
         text-decoration: underline;
     }
 }
-
