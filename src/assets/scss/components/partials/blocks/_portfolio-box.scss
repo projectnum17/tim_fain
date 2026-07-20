@@ -1,0 +1,129 @@
+@use '../../../base/var' as *;
+@use '../../../base/mixins' as *;
+@use '../../../base/media' as *;
+
+.portfolio-box {
+    max-width: rem(1600px);
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: rem(24px);
+
+    .cta-block {
+        margin-bottom: rem(80px);
+    }
+
+    .slider-block {
+        .swiper {
+            overflow: hidden;
+        }
+
+        .nav-btn {
+            z-index: 3;
+        }
+    }
+
+    &__gallery {
+        min-width: 0;
+        width: 100%;
+        max-width: rem(720px);
+        &::after {
+            content: '';
+            position: absolute;
+            z-index: 2;
+            pointer-events: none;
+            inset: rem(16px);
+            opacity: 0.5;
+            border: 1px solid #eec8a2;
+        }
+    }
+
+    &__pic {
+        aspect-ratio: 720 / 1080;
+        overflow: hidden;
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+
+    &__details {
+        padding-top: rem(80px);
+        max-width: rem(720px);
+        padding-inline: rem(80px);
+    }
+
+    &__description {
+        margin-bottom: rem(26px);
+        text-align: center;
+        font: 300 #{rem(18px)} / 160% $ff_base;
+
+        *:last-child {
+            margin-bottom: 0;
+        }
+
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            margin: 0 0 rem(26px) 0;
+            font: 500 #{rem(57px)} / 100% $ff_accent;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+        }
+
+        a {
+            text-decoration: underline;
+        }
+    }
+
+    &__term {
+        text-align: center;
+        margin-bottom: rem(66px);
+        font: 500 #{rem(20px)} / 160% $ff_base;
+    }
+
+    &__price {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: rem(23px);
+        margin-bottom: rem(66px);
+
+        li {
+            display: flex;
+            flex-direction: column;
+
+            p {
+                font: 300 #{rem(18px)} / 160% $ff_base;
+                color: #414b5db2;
+            }
+
+            span {
+                font: 300 #{rem(32px)} / 130% $ff_accent;
+                color: #cda136;
+            }
+
+            * {
+                margin: 0;
+            }
+        }
+    }
+
+    &__preview {
+        max-width: rem(400px);
+        margin: 0 auto;
+        aspect-ratio: 400 / 501;
+        overflow: hidden;
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+}

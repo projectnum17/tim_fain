@@ -1,0 +1,45 @@
+<div class="portfolio-box">
+    <div class="portfolio-box__gallery slider-block js-portfolio-slider">
+        <div class="portfolio-box__slider swiper">
+            <div class="portfolio-box__wrapper swiper-wrapper">
+                {{#each gallery}}
+                <div class="portfolio-box__slide swiper-slide">
+                    <div class="portfolio-box__pic">
+                        <img
+                            loading="lazy"
+                            decoding="async"
+                            src="{{ pic }}"
+                            alt="Picture"
+                        />
+                    </div>
+                </div>
+                {{/each}}
+            </div>
+        </div>
+        {{> _sliderNav}}
+    </div>
+    <div class="portfolio-box__details">
+        <div class="portfolio-box__description">
+            <h2>{{ title }}</h2>
+            <p>{{ descr }}</p>
+        </div>
+        <p class="portfolio-box__term">{{ term }}</p>
+        <ul class="portfolio-box__price">
+            {{#each priceList}}
+            <li>
+                <p>{{ name }}</p>
+                <span>{{ price }}</span>
+            </li>
+            {{/each}}
+        </ul>
+        {{> _ctaBlock text = 'Записатись на зустріч'}}
+        <div class="portfolio-box__preview">
+            <img
+                loading="lazy"
+                decoding="async"
+                src="{{ preview }}"
+                alt="Picture"
+            />
+        </div>
+    </div>
+</div>

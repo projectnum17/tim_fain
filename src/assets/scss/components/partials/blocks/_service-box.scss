@@ -31,11 +31,13 @@
     .container {
         padding: 0;
         display: flex;
-        align-items: center;
     }
 
     &__info {
-        padding-block: rem(24px);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding-block: rem(110px);
         max-width: rem(720px);
     }
 

@@ -16,6 +16,23 @@
         padding 0.5s cubic-bezier(0.768, 0.304, 0.496, 0.884),
         background-color 0.5s cubic-bezier(0.768, 0.304, 0.496, 0.884);
 
+    &::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        height: 1px;
+        background: linear-gradient(
+            90deg,
+            rgba(217, 195, 140, 0) 0%,
+            rgba(217, 195, 140, 0.3) 50%,
+            rgba(217, 195, 140, 0) 100%
+        );
+        opacity: 0;
+        visibility: hidden;
+        @include transitions(0.3s, cubic-bezier(0.768, 0.304, 0.496, 0.884));
+    }
+
     &--light {
         color: $c_white;
 
@@ -31,6 +48,11 @@
     &.is-mutate {
         padding-block: rem(18px);
         background: $c_white;
+
+        &::after {
+            opacity: 1;
+            visibility: visible;
+        }
 
         .header__panel {
             transform: translate(0);

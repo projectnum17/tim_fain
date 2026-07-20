@@ -1,0 +1,172 @@
+{
+    "portfolio": [
+        {
+            "gallery": [
+                { "pic": "./assets/images/port_prev_1.jpg" },
+                { "pic": "./assets/images/port_prev_2.jpg" }
+            ],
+            "title": "Костюм",
+            "descr": "Ми створюємо костюми для будь-якого контексту: Business, Casual, Ceremony. Ваш запит визначає форму, ми гарантуємо бездоганність виконання.",
+            "term": "5 тижнів +",
+            "priceList": [
+                {
+                    "name": "Sartoria Base (MTM)",
+                    "price": "40 000 ₴"
+                },
+                {
+                    "name": "Sartoria Business (MTM)",
+                    "price": "55 000 ₴"
+                },
+                {
+                    "name": "Sartoria Made by hand (Bespoke)",
+                    "price": "65 000 ₴ + тканина"
+                }
+            ],
+            "preview": "./assets/images/port_sm_1.jpg"
+        },
+        {
+            "gallery": [
+                { "pic": "./assets/images/port_prev_3.jpg" },
+                { "pic": "./assets/images/port_prev_2.jpg" }
+            ],
+            "title": "Піджак",
+            "descr": "Ми створюємо костюми для будь-якого контексту: Business, Casual, Ceremony. Ваш запит визначає форму, ми гарантуємо бездоганність виконання.",
+            "term": "5 тижнів +",
+            "priceList": [
+                {
+                    "name": "Sartoria Base (MTM)",
+                    "price": "40 000 ₴"
+                },
+                {
+                    "name": "Sartoria Business (MTM)",
+                    "price": "55 000 ₴"
+                },
+                {
+                    "name": "Sartoria Made by hand (Bespoke)",
+                    "price": "65 000 ₴ + тканина"
+                }
+            ],
+            "preview": "./assets/images/port_sm_2.jpg"
+        },
+        {
+            "gallery": [
+                { "pic": "./assets/images/port_prev_4.jpg" },
+                { "pic": "./assets/images/port_prev_2.jpg" }
+            ],
+            "title": "Брюки",
+            "descr": "Ми створюємо костюми для будь-якого контексту: Business, Casual, Ceremony. Ваш запит визначає форму, ми гарантуємо бездоганність виконання.",
+            "term": "3 тижні +",
+            "priceList": [
+                {
+                    "name": "Sartoria Base (MTM)",
+                    "price": "14 000 ₴"
+                },
+                {
+                    "name": "Sartoria Business (MTM)",
+                    "price": "19 200 ₴"
+                },
+                {
+                    "name": "Sartoria Made by hand (Bespoke)",
+                    "price": "20 000 ₴ + тканина"
+                }
+            ],
+            "preview": "./assets/images/port_sm_3.jpg"
+        },
+        {
+            "gallery": [
+                { "pic": "./assets/images/port_prev_5.jpg" },
+                { "pic": "./assets/images/port_prev_2.jpg" }
+            ],
+            "title": "Жилет",
+            "descr": "Ми створюємо костюми для будь-якого контексту: Business, Casual, Ceremony. Ваш запит визначає форму, ми гарантуємо бездоганність виконання.",
+            "term": "3 тижні +",
+            "priceList": [
+                {
+                    "name": "Sartoria Base (MTM)",
+                    "price": "14 000 ₴"
+                },
+                {
+                    "name": "Sartoria Business (MTM)",
+                    "price": "19 200 ₴"
+                },
+                {
+                    "name": "Sartoria Made by hand (Bespoke)",
+                    "price": "20 000 ₴ + тканина"
+                }
+            ],
+            "preview": "./assets/images/port_sm_4.jpg"
+        },
+        {
+            "gallery": [
+                { "pic": "./assets/images/port_prev_6.jpg" },
+                { "pic": "./assets/images/port_prev_2.jpg" }
+            ],
+            "title": "Пальто / Тренч",
+            "descr": "Ми створюємо костюми для будь-якого контексту: Business, Casual, Ceremony. Ваш запит визначає форму, ми гарантуємо бездоганність виконання.",
+            "term": "3 тижні +",
+            "priceList": [
+                {
+                    "name": "Sartoria Base (MTM)",
+                    "price": "14 000 ₴"
+                },
+                {
+                    "name": "Sartoria Business (MTM)",
+                    "price": "19 200 ₴"
+                },
+                {
+                    "name": "Sartoria Made by hand (Bespoke)",
+                    "price": "20 000 ₴ + тканина"
+                }
+            ],
+            "preview": "./assets/images/port_sm_5.jpg"
+        },
+        {
+            "gallery": [
+                { "pic": "./assets/images/port_prev_7.jpg" },
+                { "pic": "./assets/images/port_prev_2.jpg" }
+            ],
+            "title": "сорочки",
+            "descr": "Ми створюємо костюми для будь-якого контексту: Business, Casual, Ceremony. Ваш запит визначає форму, ми гарантуємо бездоганність виконання.",
+            "term": "3 тижні +",
+            "priceList": [
+                {
+                    "name": "Sartoria Base (MTM)",
+                    "price": "14 000 ₴"
+                },
+                {
+                    "name": "Sartoria Business (MTM)",
+                    "price": "19 200 ₴"
+                },
+                {
+                    "name": "Sartoria Made by hand (Bespoke)",
+                    "price": "20 000 ₴ + тканина"
+                }
+            ],
+            "preview": "./assets/images/port_sm_6.jpg"
+        },
+        {
+            "gallery": [
+                { "pic": "./assets/images/port_prev_7.jpg" },
+                { "pic": "./assets/images/port_prev_2.jpg" }
+            ],
+            "title": "Поло / Футболка",
+            "descr": "Ми створюємо костюми для будь-якого контексту: Business, Casual, Ceremony. Ваш запит визначає форму, ми гарантуємо бездоганність виконання.",
+            "term": "3 тижні +",
+            "priceList": [
+                {
+                    "name": "Sartoria Base (MTM)",
+                    "price": "14 000 ₴"
+                },
+                {
+                    "name": "Sartoria Business (MTM)",
+                    "price": "19 200 ₴"
+                },
+                {
+                    "name": "Sartoria Made by hand (Bespoke)",
+                    "price": "20 000 ₴ + тканина"
+                }
+            ],
+            "preview": "./assets/images/port_sm_7.jpg"
+        }
+    ]
+}

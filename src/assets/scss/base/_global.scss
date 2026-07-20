@@ -51,27 +51,6 @@ a {
     -webkit-tap-highlight-color: transparent;
 }
 
-section {
-    background: $c_white;
-    &.bg-transparent {
-        background: transparent;
-    }
-
-    &.bg-warm {
-        background: #f6eee3;
-    }
-
-    &.bg-gradient {
-        background: $accent_gradient;
-        color: $c_white;
-    }
-
-    &.bg-dark {
-        background: $c_dark;
-        color: $c_white;
-    }
-}
-
 main:has(section.article + section.news) {
     section.news {
         padding-top: calc(var(--section_gap) / 2);

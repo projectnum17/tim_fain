@@ -1,4 +1,5 @@
 @use './typography';
+@forward 'themes';
 @forward 'cta-block';
 @forward 'cta';
 @forward 'link-secondary';

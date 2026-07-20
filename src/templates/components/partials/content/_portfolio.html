@@ -1,0 +1,10 @@
+<section class="portfolio">
+    {{> _anchorBlock anchors = anchors}}
+    <div class="portfolio__list bg-warm">
+        <div class="container">
+            {{#each portfolio.portfolio}}
+                {{> _portfolioBox this}}
+            {{/each}}
+        </div>
+    </div>
+</section>

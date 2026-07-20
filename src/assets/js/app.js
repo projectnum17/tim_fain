@@ -363,6 +363,11 @@ document.addEventListener('DOMContentLoaded', () => {
         slideCount: 1,
         gap: 0,
     });
+    initSimpleSliders({
+        root: '.js-portfolio-slider',
+        slideCount: 1,
+        gap: 0,
+    });
     initFAQHandler();
     initBlogWrapper();
     initStickyShows();
