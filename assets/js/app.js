@@ -1,5 +1,42 @@
 'use strict';
 
+const initBGParallax = () => {
+    const transparentSections = document.querySelectorAll(
+        'section.bg-transparent',
+    );
+
+    const bgItems = document.querySelectorAll('.js-parallax-bg .bg-item');
+
+    if (transparentSections.length === 0 || bgItems.length === 0) return;
+
+    const observerOptions = {
+        root: null,
+        rootMargin: '250px 0px 250px 0px',
+        threshold: 0.1,
+    };
+
+    const bgObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                const index = Array.from(transparentSections).indexOf(
+                    entry.target,
+                );
+
+                const bgIndex = index % bgItems.length;
+
+                if (bgItems[bgIndex]) {
+                    bgItems.forEach((bg) => bg.classList.remove('is-observe'));
+                    bgItems[bgIndex].classList.add('is-observe');
+                }
+            }
+        });
+    }, observerOptions);
+
+    transparentSections.forEach((section) => {
+        bgObserver.observe(section);
+    });
+};
+
 const initVideoAutoplay = () => {
     const lazyVideos = Array.from(document.querySelectorAll('.js-video-bg'));
 
@@ -43,31 +80,43 @@ const initVideoAutoplay = () => {
 
 const initHeader = () => {
     const header = document.querySelector('.js-header');
-    if (!header) return;
+    if (!header || header.dataset.headerInited) return;
+
+    header.dataset.headerInited = 'true';
 
     let lastScroll = 0;
-    let scrollWay = 300;
+    const scrollWay = 300;
+    let ticking = false;
 
-    const handleScroll = () => {
+    const updateHeader = () => {
         const currentScroll = window.scrollY;
 
-        currentScroll > 50
-            ? header.classList.add('is-mutate')
-            : header.classList.remove('is-mutate');
+        if (currentScroll > 50) {
+            header.classList.add('is-mutate');
+        } else {
+            header.classList.remove('is-mutate');
+        }
 
-        currentScroll > scrollWay
-            ? header.classList.add('is-transform')
-            : header.classList.remove('is-transform');
-
-        currentScroll > lastScroll && currentScroll > scrollWay
-            ? header.classList.add('is-transform')
-            : header.classList.remove('is-transform');
+        if (currentScroll > scrollWay && currentScroll > lastScroll) {
+            header.classList.add('is-transform');
+        } else {
+            header.classList.remove('is-transform');
+        }
 
         lastScroll = currentScroll;
+        ticking = false;
     };
 
-    window.addEventListener('scroll', handleScroll);
-    handleScroll();
+    const handleScroll = () => {
+        if (!ticking) {
+            window.requestAnimationFrame(updateHeader);
+            ticking = true;
+        }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    updateHeader();
 };
 
 const initForms = () => {
@@ -77,6 +126,23 @@ const initForms = () => {
     forms.forEach((form) => {
         form.addEventListener('submit', (e) => {
             e.preventDefault();
+            form.reset();
+        });
+    });
+};
+
+const initGiftForm = () => {
+    const giftFlow = document.querySelector('.js-gift-form');
+    if (!giftFlow) return;
+
+    const giftSubmit = giftFlow.querySelector('.js-gift-submit');
+    const giftOptions = giftFlow.querySelectorAll('input[type="checkbox"]');
+
+    giftOptions.forEach((option) => {
+        option.addEventListener('change', () => {
+            const hasChecked = [...giftOptions].some((item) => item.checked);
+
+            giftSubmit.classList.toggle('js-meet-trigger', hasChecked);
         });
     });
 };
@@ -156,21 +222,37 @@ const initMarqueesSlider = () => {
 const initSimpleSliders = ({ root, slideCount, gap }) => {
     if (typeof Swiper === 'undefined') return;
 
-    const sliderBlock = document.querySelector(root);
-    if (!sliderBlock) return;
+    const sliderBlocks = document.querySelectorAll(root);
+    if (!sliderBlocks.length) return;
 
-    const shows = sliderBlock.querySelector('.swiper');
-    if (!shows) return;
+    sliderBlocks.forEach((sliderBlock) => {
+        const shows = sliderBlock.querySelector('.swiper');
+        if (!shows) return;
 
-    new Swiper(shows, {
-        grabCursor: 1,
-        slidesPerView: slideCount,
-        spaceBetween: gap,
-        speed: 900,
-        navigation: {
-            prevEl: sliderBlock.querySelector('.js-nav-prev'),
-            nextEl: sliderBlock.querySelector('.js-nav-next'),
-        },
+        const pagination = sliderBlock.querySelector('.js-pagination');
+
+        const config = {
+            grabCursor: true,
+            slidesPerView: slideCount,
+            spaceBetween: gap,
+            speed: 900,
+            navigation: {
+                prevEl: sliderBlock.querySelector('.js-nav-prev'),
+                nextEl: sliderBlock.querySelector('.js-nav-next'),
+            },
+        };
+
+        if (pagination) {
+            config.pagination = {
+                el: pagination,
+                type: 'custom',
+                renderCustom(swiper, current, total) {
+                    return `0${current}/0${total}`;
+                },
+            };
+        }
+
+        new Swiper(shows, config);
     });
 };
 
@@ -189,7 +271,167 @@ const initFAQHandler = () => {
     });
 };
 
+const initBlogWrapper = () => {
+    const collect = document.querySelector('.js-blog-content');
+    if (!collect) return;
+
+    const blogs = [...collect.querySelectorAll('.blog-box')];
+
+    blogs.forEach((blog, index) => {
+        if (index % 3 === 0) {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'blog-wrapper';
+
+            collect.insertBefore(wrapper, blog);
+        }
+
+        const wrappers = collect.querySelectorAll('.blog-wrapper');
+        wrappers[wrappers.length - 1].appendChild(blog);
+    });
+};
+
+const initStickyShows = () => {
+    const stickyWrappers = document.querySelectorAll('.js-sticky-boxes');
+    if (!stickyWrappers.length) return;
+
+    const updateHeight = () => {
+        stickyWrappers.forEach((wrapper) => {
+            const childsCards = wrapper.querySelectorAll('.js-sticky-box');
+
+            if (!childsCards.length) return;
+
+            const totalHeight = [...childsCards].reduce((sum, card) => {
+                return sum + card.offsetHeight;
+            }, 0);
+
+            wrapper.style.minHeight = `${totalHeight + 1}px`;
+        });
+    };
+
+    updateHeight();
+
+    let resizeTimeout;
+
+    window.addEventListener('resize', () => {
+        clearTimeout(resizeTimeout);
+
+        resizeTimeout = setTimeout(updateHeight, 100);
+    });
+};
+
+const initLocationTabs = () => {
+    const controls = document.querySelector('.js-loc-controls');
+    if (!controls) return;
+
+    const controlsNav = [...controls.querySelectorAll('.js-loc-control')];
+    const tabsContent = document.querySelectorAll('.js-loc-target');
+
+    if (!controlsNav.length || !tabsContent.length) return;
+
+    const hideState = () => {
+        controlsNav.forEach((control) => control.classList.remove('is-active'));
+        tabsContent.forEach((tab) => {
+            tab.classList.add('tab-hide');
+            tab.classList.remove('tab-show', 'tab-fade');
+        });
+    };
+
+    const visibleState = (i = 0) => {
+        controlsNav[i].classList.add('is-active');
+        tabsContent[i].classList.remove('tab-hide');
+        tabsContent[i].classList.add('tab-show', 'tab-fade');
+    };
+
+    hideState();
+    visibleState();
+
+    controls.addEventListener('click', (e) => {
+        const btn = e.target.closest('.js-loc-control');
+        if (!btn) return;
+
+        e.preventDefault();
+
+        const index = controlsNav.indexOf(btn);
+
+        hideState();
+        visibleState(index);
+    });
+};
+
+const initVideoPlayer = () => {
+    const videoPlayers = document.querySelectorAll('.js-video-player');
+    if (!videoPlayers.length) return;
+
+    videoPlayers.forEach((player) => {
+        const videoItem = player.querySelector('video');
+        const videoPlay = player.querySelector('.js-video-control');
+
+        if (!videoItem || !videoPlay) return;
+
+        let isLoaded = false;
+
+        const loadVideo = () => {
+            const source = videoItem.querySelector('source');
+            if (source?.dataset.src) {
+                source.src = source.dataset.src;
+                videoItem.load();
+                isLoaded = true;
+            }
+        };
+
+        const exitFullscreen = () => {
+            const fullscreenDoc =
+                document.fullscreenElement ||
+                document.webkitFullscreenElement ||
+                document.msFullscreenElement;
+
+            if (!fullscreenDoc) return;
+
+            if (document.exitFullscreen) document.exitFullscreen();
+            else if (document.webkitExitFullscreen)
+                document.webkitExitFullscreen();
+            else if (document.msExitFullscreen) document.msExitFullscreen();
+        };
+
+        const showPlayButton = () => {
+            videoPlay.classList.remove('is-hide');
+            videoItem.removeAttribute('controls');
+            exitFullscreen();
+        };
+
+        const hidePlayButton = () => {
+            videoPlay.classList.add('is-hide');
+            videoItem.setAttribute('controls', 'controls');
+        };
+
+        videoItem.addEventListener('play', hidePlayButton);
+        videoItem.addEventListener('pause', showPlayButton);
+        videoItem.addEventListener('ended', showPlayButton);
+
+        const togglePlay = async () => {
+            if (!isLoaded) loadVideo();
+
+            try {
+                videoItem.paused ? await videoItem.play() : videoItem.pause();
+            } catch (err) {
+                console.error(err);
+            }
+        };
+
+        player.addEventListener('click', (e) => {
+            if (e.target === videoItem) return;
+            togglePlay();
+        });
+
+        videoPlay.addEventListener('click', (e) => {
+            e.stopPropagation();
+            togglePlay();
+        });
+    });
+};
+
 document.addEventListener('DOMContentLoaded', () => {
+    initBGParallax();
     initVideoAutoplay();
     initHeader();
     initForms();
@@ -205,5 +447,20 @@ document.addEventListener('DOMContentLoaded', () => {
         slideCount: 3,
         gap: 0,
     });
+    initSimpleSliders({
+        root: '.js-process-slider',
+        slideCount: 1,
+        gap: 0,
+    });
+    initSimpleSliders({
+        root: '.js-portfolio-slider',
+        slideCount: 1,
+        gap: 0,
+    });
     initFAQHandler();
+    initBlogWrapper();
+    initStickyShows();
+    initLocationTabs();
+    initGiftForm();
+    initVideoPlayer();
 });

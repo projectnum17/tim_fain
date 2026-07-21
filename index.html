@@ -4,15 +4,20 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <!-- meta -->
         <title>Sartoria Fain | Home</title>
         <meta name="description" content="Site Name | Home">
         <link rel="shortcut icon" href="./assets/images/favicon/favicon.png" type="image/png" />
+        <!-- fonts -->
         <link rel="preload" href="./assets/fonts/ff_sec_300.woff2" as="font" type="font/woff2" crossorigin>
         <link rel="preload" href="./assets/fonts/ff_sec_400.woff2" as="font" type="font/woff2" crossorigin>
         <link rel="preload" href="./assets/fonts/ff_sec_600.woff2" as="font" type="font/woff2" crossorigin>
         <link rel="preload" href="./assets/fonts/ff_accent_300.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="preload" href="./assets/fonts/ff_accent_500.woff2" as="font" type="font/woff2" crossorigin>
+        <!-- style -->
         <link rel="stylesheet" href="./assets/css/libs.min.css">
         <link rel="stylesheet" href="./assets/css/style.min.css">
+        <!-- scripts -->
         <script defer src="./assets/js/libs.min.js"></script>
         <script type="module" defer src="./assets/js/app.min.js"></script>
     </head>
@@ -27,43 +32,43 @@
                 <nav class="header__nav">
                     <ul class="nav-block">
                         <li>
-                            <a href="#!">
+                            <a href="#!"> <!-- is-active -->
                                 <span>Про нас</span>
                                 <span>Про нас</span>
                             </a>
                         </li>
                         <li>
-                            <a href="#!">
+                            <a href="#!"> <!-- is-active -->
                                 <span>Ательє</span>
                                 <span>Ательє</span>
                             </a>
                         </li>
                         <li>
-                            <a href="#!">
+                            <a href="#!"> <!-- is-active -->
                                 <span>Прайс</span>
                                 <span>Прайс</span>
                             </a>
                         </li>
                         <li>
-                            <a href="#!">
+                            <a href="#!"> <!-- is-active -->
                                 <span>Сервіс</span>
                                 <span>Сервіс</span>
                             </a>
                         </li>
                         <li>
-                            <a href="#!">
+                            <a href="#!"> <!-- is-active -->
                                 <span>Gift card</span>
                                 <span>Gift card</span>
                             </a>
                         </li>
                         <li>
-                            <a href="#!">
+                            <a href="#!"> <!-- is-active -->
                                 <span>Trunk show</span>
                                 <span>Trunk show</span>
                             </a>
                         </li>
                         <li>
-                            <a href="#!">
+                            <a href="#!"> <!-- is-active -->
                                 <span>FAQ</span>
                                 <span>FAQ</span>
                             </a>
@@ -128,14 +133,14 @@
                             </a>
                         </li>
                     </ul>
-                    <a href="javascript: void(0)" class="cta">
+                    <a href="javascript: void(0)" class="cta js-meet-trigger">
                         <span>Записатись</span>
                     </a>
                 </div>
             </div>
         </header>
-        <div class="back-attach">
-            <div class="video-bg">
+        <div class="back-attach js-parallax-bg">
+            <div class="bg-item">
                 <video muted autoplay loop playsinline class="js-video-bg" poster="./assets/video/poster-suit.jpg">
                     <source data-src="./assets/video/video-suit.mp4" type="video/mp4">
                     <p>Your browser does not support the video tag.</p>
@@ -156,8 +161,8 @@
                                 Індивідуальний пошив одягу для вирішальних моментів
                             </p>
                         </div>
-                        <div class="cta-block js-meet-trigger">
-                            <a href="javascript: void(0)" class="cta">
+                        <div class="cta-block">
+                            <a href="javascript: void(0)" class="cta js-meet-trigger">
                                 <span>Записатись на зустріч</span>
                             </a>
                         </div>
@@ -252,7 +257,7 @@
                                 <div class="space__info">
                                     <h3 class="space__title js-space-title"></h3>
                                     <p class="space__text js-space-text"></p>
-                                    <a href="javascript: void(0)" class="cta">
+                                    <a href="javascript: void(0)" class="cta js-meet-trigger">
                                         <span>Обрати локацію</span>
                                     </a>
                                 </div>
@@ -290,8 +295,8 @@
                     <p class="section-description">
                         Всі лекала створюються з нуля. Ми не підганяємо готові шаблони — ми проектуємо індивідуальну архітектуру, враховуючи кожну особливість вашої постави. Результат — бездоганний силует, який зберігає динаміку рухів та виглядає ідеально навіть після 12-годинного робочого дня.
                     </p>
-                    <div class="cta-block js-meet-trigger">
-                        <a href="javascript: void(0)" class="cta">
+                    <div class="cta-block">
+                        <a href="javascript: void(0)" class="cta js-meet-trigger">
                             <span>Записатись на зустріч</span>
                         </a>
                     </div>
@@ -347,7 +352,7 @@
                             Форма, пропорції та характер кожного виробу — результат персональної роботи та безкомпромісної майстерності.
                         </p>
                     </div>
-                    <div class="craft__gallery slider-block js-craft-slider">
+                    <div class="craft__gallery slider-block slider-block--fully js-craft-slider">
                         <div class="craft__slider swiper">
                             <div class="craft__wrapper swiper-wrapper">
                                 <div class="craft__slide swiper-slide">
@@ -439,6 +444,9 @@
                             </div>
                         </button>
                     </div>
+                    <a href="javascript: void(0)" class="link-secondary">
+                        Переглянути наше портфоліо
+                    </a>
                 </div>
             </section>
             <section class="experience bg-gradient">
@@ -446,7 +454,7 @@
                     <h3 class="section-subtitle">
                         Досвід. Клієнти. Враження.
                     </h3>
-                    <div class="clients-preview slider-block js-clients-slider">
+                    <div class="clients-preview slider-block slider-block--fully js-clients-slider">
                         <div class="clients-preview__slider swiper">
                             <div class="clients-preview__wrapper swiper-wrapper">
                                 <div class="clients-preview__slide swiper-slide">
@@ -543,8 +551,8 @@
                         <h3 class="section-subheading">
                             Приватна зустріч у просторі Sartoria Fain, де форма, тканина та деталі майбутнього виробу визначаються разом із Майстром.
                         </h3>
-                        <div class="cta-block js-meet-trigger">
-                            <a href="javascript: void(0)" class="cta">
+                        <div class="cta-block">
+                            <a href="javascript: void(0)" class="cta js-meet-trigger">
                                 <span>Записатись на зустріч</span>
                             </a>
                         </div>
@@ -562,7 +570,7 @@
                         </a>
                     </div>
                     <div class="news__collect">
-                        <a href="javascript: void(0)" class="blog-box">
+                        <a href="javascript: void(0)" class="blog-box ui-border">
                             <div class="blog-box__pic">
                                 <img src="./assets/images/blog_1.jpg" alt="Picture">
                             </div>
@@ -580,7 +588,7 @@
                                 </div>
                             </div>
                         </a>
-                        <a href="javascript: void(0)" class="blog-box">
+                        <a href="javascript: void(0)" class="blog-box ui-border">
                             <div class="blog-box__pic">
                                 <img src="./assets/images/blog_2.jpg" alt="Picture">
                             </div>
@@ -598,7 +606,7 @@
                                 </div>
                             </div>
                         </a>
-                        <a href="javascript: void(0)" class="blog-box">
+                        <a href="javascript: void(0)" class="blog-box ui-border">
                             <div class="blog-box__pic">
                                 <img src="./assets/images/blog_3.jpg" alt="Picture">
                             </div>
@@ -619,7 +627,7 @@
                     </div>
                 </div>
             </section>
-            <section class="faq bg-warm">
+            <section class="faq">
                 <div class="container">
                     <div class="faq__info">
                         <h3 class="section-subtitle">FAQ</h3>
@@ -814,8 +822,8 @@
                         </div>
                     </div>
                 </div>
-                <div class="cta-block js-meet-trigger">
-                    <a href="javascript: void(0)" class="cta">
+                <div class="cta-block">
+                    <a href="javascript: void(0)" class="cta js-meet-trigger">
                         <span>Записатись на зустріч</span>
                     </a>
                 </div>
