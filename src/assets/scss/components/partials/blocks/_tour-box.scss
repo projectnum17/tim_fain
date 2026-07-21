@@ -1,0 +1,100 @@
+@use '../../../base/var' as *;
+@use '../../../base/mixins' as *;
+@use '../../../base/media' as *;
+
+.tour-box {
+    text-align: center;
+    padding: rem(24px) rem(30px);
+    max-width: rem(440px);
+    width: 100%;
+    background: $c_white;
+
+    &--disabled {
+        pointer-events: none;
+        .tour-box__wrapper::after {
+            border-color: #dfe1e2;
+        }
+        .tour-box__label span {
+            background: #dfe1e2;
+        }
+
+        .cta {
+            color: #414b5db2;
+            border-color: #dfe1e2;
+
+            span::after {
+                background: #dfe1e2;
+            }
+        }
+    }
+
+    .cta {
+        background: $c_white;
+    }
+
+    .section-subtitle {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        justify-content: center;
+        margin-bottom: 0;
+        color: #000;
+
+        span {
+            font: 300 #{rem(16px)} / 160% $ff_base;
+            letter-spacing: 0px;
+            text-transform: lowercase;
+        }
+    }
+
+    &__wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: rem(48px);
+        height: 100%;
+        position: relative;
+        width: 100%;
+        &::after {
+            content: '';
+            position: absolute;
+            pointer-events: none;
+            top: rem(17px);
+            left: 0;
+            right: 0;
+            bottom: rem(17px);
+            border: 1px solid #e1c47e;
+        }
+
+        * {
+            position: relative;
+            z-index: 2;
+        }
+    }
+
+    &__label {
+        display: inline-flex;
+        padding-inline: rem(14px);
+        background-color: $c_white;
+
+        span {
+            min-height: rem(34px);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: rem(40px);
+            padding: rem(4px) rem(12px);
+            font: 300 #{rem(16px)} / 160% $ff_base;
+            color: #000;
+            background: #f6eee3;
+        }
+    }
+
+    &__btn {
+        margin-top: auto;
+        display: inline-flex;
+        padding-inline: rem(14px);
+        background-color: $c_white;
+    }
+}

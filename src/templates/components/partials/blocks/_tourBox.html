@@ -1,0 +1,11 @@
+<div class="tour-box{{#if disabled}} tour-box--disabled{{/if}}">
+    <div class="tour-box__wrapper">
+        <div class="tour-box__label">
+            <span>{{ status }}</span>
+        </div>
+        <p class="section-subtitle">{{{ location }}}</p>
+        <div class="tour-box__btn">
+            {{> _cta text = 'Зарезервувати приватну сесію'}}
+        </div>
+    </div>
+</div>

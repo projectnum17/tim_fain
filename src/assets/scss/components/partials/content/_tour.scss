@@ -1,0 +1,20 @@
+@use '../../../base/var' as *;
+@use '../../../base/mixins' as *;
+@use '../../../base/media' as *;
+
+.tour {
+    padding-block: var(--section_gap);
+
+    .section-subtitle {
+        margin-bottom: rem(56px);
+        text-align: center;
+    }
+
+    &__boxes {
+        margin-bottom: rem(88px);
+        gap: rem(24px);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}

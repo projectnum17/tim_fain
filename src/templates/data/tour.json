@@ -1,0 +1,29 @@
+{
+    "tour": [
+        {
+            "status": "Запис відкритий",
+            "location": "Київ <br> <span>(постійно)</span>",
+            "disabled": false
+        },
+        {
+            "status": "Лист очікування",
+            "location": "Львів",
+            "disabled": true
+        },
+        {
+            "status": "Запис відкритий",
+            "location": "Одеса",
+            "disabled": false
+        },
+        {
+            "status": "Запис відкритий",
+            "location": "Берлін",
+            "disabled": false
+        },
+        {
+            "status": "Запис відкритий",
+            "location": "Відень",
+            "disabled": false
+        }
+    ]
+}

@@ -1,0 +1,14 @@
+<section class="tour bg-warm">
+    <div class="container">
+        <h2 class="section-subtitle">Графік турне</h2>
+        <div class="tour__boxes">
+            {{#each tour.tour}}
+                {{> _tourBox this}}
+            {{/each}}
+        </div>
+        {{> _sectionSubHead
+            titleText = 'Вашого міста немає в списку? Залиште запит, і як тільки ми наберемо 5 клієнтів у вашому регіоні, Тимофій призначить дату візиту'
+            linkText = 'Залишити запит'
+        }}
+    </div>
+</section>
