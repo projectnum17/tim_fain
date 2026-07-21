@@ -8,6 +8,13 @@
     align-items: center;
     justify-content: center;
     gap: rem(48px);
+    @include media('laptop') {
+        gap: rem(24px);
+    }
+
+    @include media('mobile') {
+        gap: rem(8px);
+    }
 
     .cta {
         flex-shrink: 0;

@@ -6,7 +6,9 @@
         { "title": "Сервіс", "url": "#!" },
         { "title": "Gift card", "url": "#!" },
         { "title": "Trunk show", "url": "#!" },
-        { "title": "FAQ", "url": "#!" }
+        { "title": "FAQ", "url": "#!" },
+        { "title": "Блог", "url": "#!" },
+        { "title": "Контакти", "url": "#!" }
     ],
     "menuHeader_2": [
         { "title": "Блог", "url": "#!" },

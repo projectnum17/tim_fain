@@ -16,6 +16,22 @@
         padding 0.5s cubic-bezier(0.768, 0.304, 0.496, 0.884),
         background-color 0.5s cubic-bezier(0.768, 0.304, 0.496, 0.884);
 
+    @media (max-width: 1535.98px) {
+        --logo-size: #{rem(110px)};
+    }
+
+    @include media('desktop-lg') {
+        padding-block: rem(28px);
+    }
+
+    @include media('desktop') {
+        --logo-size: #{rem(90px)};
+    }
+    @include media('mobile') {
+        --logo-size: #{rem(70px)};
+        padding-block: rem(18px);
+    }
+
     &::after {
         content: '';
         position: absolute;
@@ -38,6 +54,24 @@
 
         &.is-mutate {
             color: $c_dark;
+            .header__burger span {
+                background: $c_dark;
+            }
+            .header__phone {
+                @include media('mobile') {
+                    border: 1px solid $c_dark;
+                }
+            }
+        }
+
+        .header__phone {
+            @include media('mobile') {
+                border: 1px solid $c_white;
+            }
+        }
+
+        .header__burger span {
+            background: $c_white;
         }
     }
 
@@ -48,6 +82,9 @@
     &.is-mutate {
         padding-block: rem(18px);
         background: $c_white;
+        @include media('mobile') {
+            padding-block: rem(14px);
+        }
 
         &::after {
             opacity: 1;
@@ -72,6 +109,9 @@
                     opacity: 1;
                     transform: translate(-50%, -50%);
                     visibility: visible;
+                    @include media('mobile') {
+                        max-width: rem(40px);
+                    }
                 }
             }
         }
@@ -88,6 +128,41 @@
         justify-content: space-between;
         position: relative;
         gap: var(--logo-size);
+        @include media('desktop-lg') {
+            justify-content: flex-end;
+        }
+    }
+
+    &__burger {
+        margin-right: auto;
+        display: none;
+        position: relative;
+        width: rem(36px);
+        height: rem(36px);
+        @include transitions(0.3s, cubic-bezier(0.768, 0.304, 0.496, 0.884));
+        @include media('desktop-lg') {
+            display: inline-flex;
+        }
+
+        span {
+            position: absolute;
+            width: 100%;
+            height: 1px;
+            background: $c_dark;
+            transform: translateY(-50%);
+            @include transitions(
+                0.3s,
+                cubic-bezier(0.768, 0.304, 0.496, 0.884)
+            );
+            &:nth-child(1) {
+                top: 50%;
+            }
+
+            &:nth-child(2) {
+                width: 70%;
+                top: 60%;
+            }
+        }
     }
 
     &__logo {
@@ -98,6 +173,12 @@
         max-width: var(--logo-size);
         width: 100%;
         @include transitions(0.5s, cubic-bezier(0.768, 0.304, 0.496, 0.884));
+        @include media('desktop-lg') {
+            top: 70%;
+        }
+        @include media('mobile') {
+            top: 60%;
+        }
         img {
             width: 100%;
             position: absolute;
@@ -119,14 +200,23 @@
 
     &__nav {
         width: 50%;
+        @include media('desktop-lg') {
+            display: none;
+        }
         .nav-block {
             width: 100%;
             gap: rem(24px);
             justify-content: flex-start;
+            @media (max-width: 1535.98px) {
+                gap: rem(14px);
+            }
 
             li {
                 &:nth-child(n + 8) {
                     display: none;
+                    @include media('desktop-lg') {
+                        display: flex;
+                    }
                 }
             }
         }
@@ -140,10 +230,27 @@
         gap: rem(20px);
         transform: translateX(#{rem(120px)});
         transition: transform 0.5s cubic-bezier(0.768, 0.304, 0.496, 0.884);
+        @media (max-width: 1535.98px) {
+            gap: rem(14px);
+        }
+        @include media('desktop-lg') {
+            transform: translate(0);
+        }
+        @include media('desktop') {
+            gap: rem(10px);
+        }
 
         .nav-block {
             gap: rem(20px);
             justify-content: flex-start;
+            @media (max-width: 1535.98px) {
+                gap: rem(14px);
+            }
+
+            @include media('desktop-lg') {
+                display: none;
+            }
+
             li {
                 &:nth-child(n + 3) {
                     display: none;
@@ -160,6 +267,23 @@
         gap: rem(8px);
         color: inherit;
         @include transitions(0.3s, cubic-bezier(0.768, 0.304, 0.496, 0.884));
+        @include media('desktop') {
+            font-size: rem(14px);
+            gap: rem(6px);
+        }
+        @include media('mobile') {
+            span {
+                display: none;
+            }
+        }
+        @include media('mobile') {
+            width: rem(32px);
+            height: rem(32px);
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid $c_dark;
+        }
         svg {
             flex-shrink: 0;
             width: rem(20px);
@@ -169,6 +293,14 @@
                 0.3s,
                 cubic-bezier(0.768, 0.304, 0.496, 0.884)
             );
+            @include media('desktop') {
+                width: rem(16px);
+                height: rem(16px);
+            }
+            @include media('mobile') {
+                width: rem(20px);
+                height: rem(20px);
+            }
         }
         @include hover {
             color: $c_gold;
@@ -180,6 +312,9 @@
         align-items: center;
         gap: rem(8px);
         @include transitions(0.3s, cubic-bezier(0.768, 0.304, 0.496, 0.884));
+        @include media('laptop') {
+            display: none;
+        }
 
         li {
             display: flex;
@@ -210,6 +345,9 @@
         display: flex;
         align-items: center;
         gap: rem(8px);
+        @include media('laptop') {
+            display: none;
+        }
 
         li {
             font: 400 #{rem(16px)} / 120% $ff_base;
@@ -268,6 +406,16 @@
         .header__lang {
             position: relative;
             padding-right: rem(20px);
+            @media (max-width: 1535.98px) {
+                padding-right: rem(14px);
+            }
+            @include media('desktop') {
+                padding-right: rem(10px);
+            }
+
+            @include media('mobile') {
+                padding-right: 0;
+            }
 
             &::after {
                 content: '';
@@ -278,6 +426,9 @@
                 width: 1px;
                 height: rem(9px);
                 background: rgba(255, 255, 255, 0.2);
+                @include media('mobile') {
+                    display: none;
+                }
             }
         }
     }
@@ -290,9 +441,18 @@
         span {
             padding: rem(12px) rem(14px);
         }
+        @include media('desktop-lg') {
+            clip-path: none;
+        }
+        @include media('mobile') {
+            display: none;
+        }
     }
 
     .nav-block {
+        @include media('desktop-lg') {
+            display: none;
+        }
         a {
             color: inherit;
             @include transitions(

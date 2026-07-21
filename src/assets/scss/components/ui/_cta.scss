@@ -11,15 +11,23 @@
     color: $c_dark;
     border: 1px solid #e1c47e;
     @include transitions(0.3s, cubic-bezier(0.768, 0.304, 0.496, 0.884));
+    @include media('mobile') {
+        padding: rem(4px);
+        min-width: rem(196px);
+    }
+
     span {
         width: 100%;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        padding: rem(16px);
+        padding: rem(16px) rem(25px);
         z-index: 1;
         position: relative;
         @include transitions(0.3s, cubic-bezier(0.768, 0.304, 0.496, 0.884));
+        @include media('mobile') {
+            padding: rem(13px) rem(14px);
+        }
 
         &::after {
             content: '';

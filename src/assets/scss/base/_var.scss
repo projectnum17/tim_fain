@@ -36,5 +36,6 @@ $accent_gradient: linear-gradient(
 
 @include media('mobile') {
     :root {
+        --container_pdd: #{rem(16px)};
     }
 }

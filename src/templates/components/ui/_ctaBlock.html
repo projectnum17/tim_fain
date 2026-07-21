@@ -1,3 +1,5 @@
-<div class="cta-block{{#if short}} cta-block--sm{{/if}}">
+<div
+    class="cta-block{{#if short}} cta-block--sm{{/if}}{{#if additClasses}} {{additClasses}}{{/if}}"
+>
     {{> _cta text = text}}
 </div>

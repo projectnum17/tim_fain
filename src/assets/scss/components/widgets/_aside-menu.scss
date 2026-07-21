@@ -1,0 +1,193 @@
+@use '../../base/var' as *;
+@use '../../base/mixins' as *;
+@use '../../base/media' as *;
+
+.aside-menu {
+    position: fixed;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    z-index: 20;
+    opacity: 0;
+    visibility: hidden;
+    color: $c_white;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(10px);
+    @include transitions(0.3s, cubic-bezier(0.768, 0.304, 0.496, 0.884));
+    &.is-open {
+        opacity: 1;
+        visibility: visible;
+        .aside-menu__wrapper {
+            transform: translate(0);
+        }
+    }
+
+    &__wrapper {
+        transform: translateX(-100%);
+        position: relative;
+        padding-block: rem(80px) rem(56px);
+        padding-inline: var(--container_pdd);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        height: 100%;
+        width: 30%;
+        overflow-y: auto;
+        overflow-x: hidden;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        &::-webkit-scrollbar {
+            display: none;
+        }
+        background: $accent_gradient;
+        @include transitions(0.5s, cubic-bezier(0.768, 0.304, 0.496, 0.884));
+        @include media('laptop') {
+            gap: rem(24px);
+        }
+    }
+
+    &__logo {
+        max-width: rem(220px);
+        margin-bottom: rem(32px);
+        @include media('laptop') {
+            max-width: rem(180px);
+            margin-bottom: 0;
+        }
+    }
+
+    &__close {
+        top: rem(12px);
+        left: rem(12px);
+        position: absolute;
+        width: rem(42px);
+        height: rem(42px);
+    }
+
+    &__soc {
+        display: flex;
+        align-items: center;
+        gap: rem(8px);
+        @include transitions(0.3s, cubic-bezier(0.768, 0.304, 0.496, 0.884));
+
+        li {
+            display: flex;
+        }
+
+        a {
+            display: inline-flex;
+            width: rem(24px);
+            height: rem(24px);
+            color: inherit;
+            @include transitions(
+                0.3s,
+                cubic-bezier(0.768, 0.304, 0.496, 0.884)
+            );
+
+            @include hover {
+                color: $c_gold;
+            }
+
+            svg {
+                width: 100%;
+                height: 100%;
+            }
+        }
+    }
+
+    &__lang {
+        display: flex;
+        align-items: center;
+        gap: rem(8px);
+        position: relative;
+        padding-bottom: rem(12px);
+        margin-bottom: rem(12px);
+        &::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        li {
+            font: 400 #{rem(16px)} / 120% $ff_base;
+            text-transform: uppercase;
+
+            a {
+                overflow: hidden;
+                display: inline-flex;
+                flex-direction: column;
+                position: relative;
+                color: inherit;
+                font: inherit;
+
+                &.is-active {
+                    color: $c_gold;
+                }
+
+                @include hover {
+                    span {
+                        &:first-child {
+                            transform: translateY(0%);
+                        }
+                        &:last-child {
+                            transform: translateY(100%);
+                        }
+                    }
+                }
+
+                span {
+                    display: inline-flex;
+                    width: 100%;
+                    font: inherit;
+                    @include transitions(
+                        0.3s,
+                        cubic-bezier(0.768, 0.304, 0.496, 0.884)
+                    );
+
+                    &:first-child {
+                        position: absolute;
+                        top: 0;
+                        transform: translateY(-100%);
+                    }
+                }
+
+                @include transitions(
+                    0.3s,
+                    cubic-bezier(0.768, 0.304, 0.496, 0.884)
+                );
+            }
+        }
+    }
+
+    &__foot {
+        display: none;
+        @include media('laptop') {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: auto;
+        }
+    }
+
+    .nav-block {
+        margin-top: auto;
+        flex-direction: column;
+        justify-content: center;
+        gap: rem(24px);
+        @include media('laptop') {
+            margin-top: 0;
+            gap: rem(16px);
+        }
+
+        li {
+            font-size: rem(20px);
+            @include media('laptop') {
+                font-size: rem(16px);
+            }
+        }
+    }
+}

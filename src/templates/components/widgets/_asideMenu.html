@@ -1,0 +1,73 @@
+<div class="aside-menu js-aside-menu">
+    <div class="aside-menu__wrapper js-aside-wrapper">
+        <button type="button" class="aside-menu__close js-menu-close">
+            <svg>
+                <use href="./assets/images/icons/svg/sprite.svg#icoClose"></use>
+            </svg>
+        </button>
+        <a href="index.html" class="aside-menu__logo">
+            <img
+                loading="lazy"
+                decoding="async"
+                src="./assets/images/icons/logo-lg.svg"
+                alt="Logo"
+            />
+        </a>
+        <ul class="nav-block">
+            {{#each menuInfo.menuHeader}}
+            <li>
+                <a href="{{ url }}">
+                    <!-- is-active -->
+                    <span>{{ title }}</span>
+                    <span>{{ title }}</span>
+                </a>
+            </li>
+            {{/each}}
+        </ul>
+        <div class="aside-menu__foot">
+            <ul class="aside-menu__lang">
+                <li>
+                    <a href="javascript: void(0)" class="is-active">
+                        <span>UA</span>
+                        <span>UA</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="javascript: void(0)">
+                        <span>EN</span>
+                        <span>EN</span>
+                    </a>
+                </li>
+            </ul>
+            <ul class="aside-menu__soc">
+                <li>
+                    <a target="_blank" href="javascript: void(0)">
+                        <svg>
+                            <use
+                                href="./assets/images/icons/svg/sprite.svg#icoInstW"
+                            ></use>
+                        </svg>
+                    </a>
+                </li>
+                <li>
+                    <a target="_blank" href="javascript: void(0)">
+                        <svg>
+                            <use
+                                href="./assets/images/icons/svg/sprite.svg#icoTelegramW"
+                            ></use>
+                        </svg>
+                    </a>
+                </li>
+                <li>
+                    <a target="_blank" href="javascript: void(0)">
+                        <svg>
+                            <use
+                                href="./assets/images/icons/svg/sprite.svg#icoFacebookW"
+                            ></use>
+                        </svg>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>

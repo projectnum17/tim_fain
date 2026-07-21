@@ -119,6 +119,40 @@ const initHeader = () => {
     updateHeader();
 };
 
+const initAsideMenu = () => {
+    const asideMenu = document.querySelector('.js-aside-menu');
+    if (!asideMenu) return;
+
+    const asideWrapper = asideMenu.querySelector('.js-aside-wrapper');
+    if (!asideWrapper) return;
+
+    const openTrigger = document.querySelector('.js-menu-open');
+    const closeTriggers = document.querySelectorAll('.js-menu-close');
+
+    if (!openTrigger || !closeTriggers.length) return;
+
+    openTrigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        document.body.classList.add('is-locked');
+        asideMenu.classList.add('is-open');
+    });
+
+    closeTriggers.forEach((trigger) => {
+        trigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            document.body.classList.remove('is-locked');
+            asideMenu.classList.remove('is-open');
+        });
+    });
+
+    document.addEventListener('click', (e) => {
+        if (!asideWrapper.contains(e.target)) {
+            document.body.classList.remove('is-locked');
+            asideMenu.classList.remove('is-open');
+        }
+    });
+};
+
 const initForms = () => {
     const forms = document.querySelectorAll('form');
     if (!forms.length) return;
@@ -431,6 +465,7 @@ const initVideoPlayer = () => {
 };
 
 document.addEventListener('DOMContentLoaded', () => {
+    initAsideMenu();
     initBGParallax();
     initVideoAutoplay();
     initHeader();
