@@ -1,0 +1,17 @@
+@use '../../base/var' as *;
+@use '../../base/mixins' as *;
+@use '../../base/media' as *;
+
+.ui-border {
+    position: relative;
+    z-index: 2;
+    &::after {
+        content: '';
+        position: absolute;
+        z-index: 2;
+        pointer-events: none;
+        inset: rem(16px);
+        opacity: 0.5;
+        border: 1px solid #eec8a2;
+    }
+}

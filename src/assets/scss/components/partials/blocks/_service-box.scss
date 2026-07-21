@@ -136,16 +136,7 @@
 
     &__pic {
         aspect-ratio: 960 / 958;
-        position: relative;
         overflow: hidden;
-        &::after {
-            content: '';
-            position: absolute;
-            pointer-events: none;
-            inset: rem(16px);
-            opacity: 0.5;
-            border: 1px solid #eec8a2;
-        }
 
         img {
             width: 100%;

@@ -29,15 +29,6 @@
         min-width: 0;
         width: 100%;
         max-width: rem(720px);
-        &::after {
-            content: '';
-            position: absolute;
-            z-index: 2;
-            pointer-events: none;
-            inset: rem(16px);
-            opacity: 0.5;
-            border: 1px solid #eec8a2;
-        }
     }
 
     &__pic {

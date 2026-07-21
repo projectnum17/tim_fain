@@ -1,0 +1,51 @@
+@use '../../base/var' as *;
+@use '../../base/mixins' as *;
+@use '../../base/media' as *;
+
+.video-player {
+    max-width: rem(1120px);
+    width: 100%;
+    aspect-ratio: 1120 / 688;
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+
+    video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    &__control {
+        width: rem(116px);
+        height: rem(116px);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: #e1c47e;
+        background: #0000000f;
+        backdrop-filter: blur(50px);
+        @include transitions(0.3s, cubic-bezier(0.768, 0.304, 0.496, 0.884));
+        @include hover {
+            width: rem(132px);
+            height: rem(132px);
+        }
+
+        &.is-hide {
+            opacity: 0;
+            visibility: hidden;
+            transform: translate(-50%, -70%);
+        }
+
+        svg {
+            margin-left: rem(20px);
+            margin-top: rem(5px);
+            width: rem(52px);
+            height: rem(52px);
+        }
+    }
+}

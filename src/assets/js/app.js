@@ -126,6 +126,23 @@ const initForms = () => {
     forms.forEach((form) => {
         form.addEventListener('submit', (e) => {
             e.preventDefault();
+            form.reset();
+        });
+    });
+};
+
+const initGiftForm = () => {
+    const giftFlow = document.querySelector('.js-gift-form');
+    if (!giftFlow) return;
+
+    const giftSubmit = giftFlow.querySelector('.js-gift-submit');
+    const giftOptions = giftFlow.querySelectorAll('input[type="checkbox"]');
+
+    giftOptions.forEach((option) => {
+        option.addEventListener('change', () => {
+            const hasChecked = [...giftOptions].some((item) => item.checked);
+
+            giftSubmit.classList.toggle('js-meet-trigger', hasChecked);
         });
     });
 };
@@ -341,6 +358,78 @@ const initLocationTabs = () => {
     });
 };
 
+const initVideoPlayer = () => {
+    const videoPlayers = document.querySelectorAll('.js-video-player');
+    if (!videoPlayers.length) return;
+
+    videoPlayers.forEach((player) => {
+        const videoItem = player.querySelector('video');
+        const videoPlay = player.querySelector('.js-video-control');
+
+        if (!videoItem || !videoPlay) return;
+
+        let isLoaded = false;
+
+        const loadVideo = () => {
+            const source = videoItem.querySelector('source');
+            if (source?.dataset.src) {
+                source.src = source.dataset.src;
+                videoItem.load();
+                isLoaded = true;
+            }
+        };
+
+        const exitFullscreen = () => {
+            const fullscreenDoc =
+                document.fullscreenElement ||
+                document.webkitFullscreenElement ||
+                document.msFullscreenElement;
+
+            if (!fullscreenDoc) return;
+
+            if (document.exitFullscreen) document.exitFullscreen();
+            else if (document.webkitExitFullscreen)
+                document.webkitExitFullscreen();
+            else if (document.msExitFullscreen) document.msExitFullscreen();
+        };
+
+        const showPlayButton = () => {
+            videoPlay.classList.remove('is-hide');
+            videoItem.removeAttribute('controls');
+            exitFullscreen();
+        };
+
+        const hidePlayButton = () => {
+            videoPlay.classList.add('is-hide');
+            videoItem.setAttribute('controls', 'controls');
+        };
+
+        videoItem.addEventListener('play', hidePlayButton);
+        videoItem.addEventListener('pause', showPlayButton);
+        videoItem.addEventListener('ended', showPlayButton);
+
+        const togglePlay = async () => {
+            if (!isLoaded) loadVideo();
+
+            try {
+                videoItem.paused ? await videoItem.play() : videoItem.pause();
+            } catch (err) {
+                console.error(err);
+            }
+        };
+
+        player.addEventListener('click', (e) => {
+            if (e.target === videoItem) return;
+            togglePlay();
+        });
+
+        videoPlay.addEventListener('click', (e) => {
+            e.stopPropagation();
+            togglePlay();
+        });
+    });
+};
+
 document.addEventListener('DOMContentLoaded', () => {
     initBGParallax();
     initVideoAutoplay();
@@ -372,4 +461,6 @@ document.addEventListener('DOMContentLoaded', () => {
     initBlogWrapper();
     initStickyShows();
     initLocationTabs();
+    initGiftForm();
+    initVideoPlayer();
 });

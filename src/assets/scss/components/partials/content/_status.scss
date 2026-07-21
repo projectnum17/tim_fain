@@ -91,18 +91,6 @@ body {
             max-width: rem(560px);
             aspect-ratio: 560 / 874;
         }
-
-        &--deco {
-            position: relative;
-            &::after {
-                content: '';
-                position: absolute;
-                inset: rem(16px);
-                pointer-events: none;
-                opacity: 0.5;
-                border: 1px solid #eec8a2;
-            }
-        }
     }
 
     &__pics {

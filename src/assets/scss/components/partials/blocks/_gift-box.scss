@@ -1,0 +1,135 @@
+@use '../../../base/var' as *;
+@use '../../../base/mixins' as *;
+@use '../../../base/media' as *;
+
+.gift-box {
+    padding: rem(56px) rem(32px);
+    z-index: 2;
+    max-width: rem(640px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    &:has(input:checked) {
+        .cta-block {
+            opacity: 1;
+            pointer-events: all;
+        }
+    }
+
+    &__title {
+        margin-bottom: rem(24px);
+        font: 500 #{rem(33px)} / 100% $ff_accent;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+    }
+
+    &__subtitle {
+        font: 300 #{rem(20px)} / 160% $ff_base;
+        margin-bottom: rem(24px);
+    }
+
+    &__terms {
+        font: 500 #{rem(20px)} / 160% $ff_base;
+        position: relative;
+        padding-bottom: rem(24px);
+        margin-bottom: rem(24px);
+        width: 100%;
+        color: #696f7c;
+
+        &::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 1px;
+            bottom: 0;
+            left: 0;
+            opacity: 0.4;
+            background: linear-gradient(
+                90deg,
+                rgba(217, 195, 140, 0) 0%,
+                #d9c38c 50%,
+                rgba(217, 195, 140, 0) 100%
+            );
+        }
+    }
+
+    &__choose {
+        width: 100%;
+        form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: rem(56px);
+        }
+    }
+
+    &__options {
+        display: flex;
+        align-items: center;
+        gap: rem(8px);
+        max-width: 95%;
+        overflow: auto;
+        scrollbar-width: none;
+
+        -ms-overflow-style: none;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+    }
+
+    &__check {
+        position: relative;
+
+        .gift-box__option:checked + .gift-box__label {
+            background: #e0c790;
+            color: $c_dark;
+            &::before {
+                display: block;
+            }
+        }
+    }
+
+    &__option {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    &__label {
+        font: 400 #{rem(20px)} / 100% $ff_accent;
+        text-transform: uppercase;
+        min-height: rem(44px);
+        padding: rem(9px) rem(15px);
+        border-radius: rem(32px);
+        display: inline-flex;
+        gap: rem(8px);
+        align-items: center;
+        justify-content: center;
+        border: 1px solid #eec8a2;
+        @include transitions(0.3s, cubic-bezier(0.768, 0.304, 0.496, 0.884));
+        @include hover {
+            background: #e0c790;
+            color: $c_dark;
+        }
+
+        &::before {
+            display: none;
+            content: '';
+            width: 20px;
+            height: 20px;
+            background: url('../images/icons/ico-check_d.svg') no-repeat center
+                center;
+        }
+    }
+
+    .cta-block {
+        opacity: 0.2;
+        pointer-events: none;
+        @include transitions(0.3s, cubic-bezier(0.768, 0.304, 0.496, 0.884));
+    }
+}

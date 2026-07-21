@@ -1,0 +1,66 @@
+@use '../../../base/var' as *;
+@use '../../../base/mixins' as *;
+@use '../../../base/media' as *;
+
+.gift {
+    min-height: rem(590px);
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    color: $c_white;
+    padding-block: rem(300px) rem(221px);
+
+    .container {
+        width: 100%;
+        position: relative;
+        z-index: 2;
+    }
+
+    .section-title {
+        margin-bottom: rem(316px);
+    }
+
+    .gift-box {
+        margin-left: auto;
+    }
+
+    &__bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+
+        &::after,
+        &::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        &::after {
+            background: linear-gradient(
+                180deg,
+                rgba(0, 0, 0, 0.3) 0%,
+                rgba(0, 0, 0, 0.3) 37.74%,
+                rgba(0, 0, 0, 0) 40.96%
+            );
+        }
+
+        &::before {
+            background: linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0) 62.18%,
+                rgba(0, 0, 0, 0.4) 100%
+            );
+        }
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+}

@@ -136,19 +136,9 @@
     &__preview {
         overflow: hidden;
         z-index: 2;
-        position: relative;
         aspect-ratio: 480 / 700;
         height: 100%;
         max-width: rem(480px);
-
-        &::after {
-            content: '';
-            position: absolute;
-            pointer-events: none;
-            inset: rem(16px);
-            opacity: 0.5;
-            border: 1px solid #eec8a2;
-        }
 
         img {
             width: 100%;
