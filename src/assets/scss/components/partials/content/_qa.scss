@@ -4,24 +4,46 @@
 
 .qa {
     padding-block: rem(80px) var(--section_gap);
+    @include media('mobile') {
+        padding-block: var(--section_gap);
+    }
 
     .container {
         display: flex;
         align-items: flex-start;
         justify-content: space-between;
         gap: rem(24px);
+        @include media('laptop') {
+            flex-direction: column;
+        }
     }
 
     &__info {
         max-width: rem(563px);
         position: sticky;
         top: rem(120px);
+        @include media('laptop') {
+            top: auto;
+            position: inherit;
+            max-width: 100%;
+        }
     }
 
     &__txts {
         padding-bottom: rem(32px);
         margin-bottom: rem(32px);
         position: relative;
+        font: 300 #{rem(20px)} / 160% $ff_base;
+        @include media('tablet') {
+            font-size: rem(18px);
+        }
+
+        @include media('mobile') {
+            margin-bottom: rem(24px);
+            padding-bottom: rem(24px);
+            font-size: rem(16px);
+        }
+
         &::after {
             content: '';
             position: absolute;
@@ -47,10 +69,21 @@
             font: 500 #{rem(33px)} / 100% $ff_accent;
             text-transform: uppercase;
             letter-spacing: 3px;
+            @include media('tablet') {
+                font-size: rem(28px);
+                margin: 0 0 rem(24px) 0;
+            }
+            @include media('mobile') {
+                font-size: rem(24px);
+            }
         }
 
         p {
-            font: 300 #{rem(20px)} / 160% $ff_base;
+            @include media('mobile') {
+                &:where(:not([class]):not(:last-child)) {
+                    margin-bottom: rem(12px);
+                }
+            }
         }
 
         a {
@@ -69,7 +102,6 @@
             li {
                 position: relative;
                 padding-left: rem(48px);
-                font: 300 #{rem(20px)} / 160% $ff_base;
 
                 span {
                     font-weight: 500;
@@ -121,23 +153,38 @@
         display: flex;
         flex-direction: column;
         gap: rem(40px);
+        @include media('mobile') {
+            gap: rem(24px);
+        }
     }
 
     &__support {
         display: flex;
         flex-direction: column;
         gap: rem(8px);
+        @include media('mobile') {
+            gap: rem(4px);
+        }
         p {
             margin: 0;
             font: 400 #{rem(16px)} / 120% $ff_base;
             text-transform: uppercase;
             color: #696f7c;
+            @include media('mobile') {
+                font-size: rem(14px);
+            }
         }
 
         a {
             font: 500 #{rem(33px)} / 100% $ff_accent;
             display: inline-flex;
             color: #cda136;
+            @include media('tablet') {
+                font-size: rem(28px);
+            }
+            @include media('mobile') {
+                font-size: rem(24px);
+            }
 
             &[href^='tel:'] {
                 letter-spacing: 3px;
@@ -146,6 +193,12 @@
             &[href^='mailto:'] {
                 font-size: rem(32px);
                 line-height: 130%;
+                @include media('tablet') {
+                    font-size: rem(28px);
+                }
+                @include media('mobile') {
+                    font-size: rem(24px);
+                }
             }
         }
     }

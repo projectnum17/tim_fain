@@ -8,9 +8,14 @@
     align-items: flex-end;
     color: $c_white;
     padding-block: rem(200px) rem(100px);
+    @include media('mobile') {
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding-block: rem(200px) rem(56px);
+    }
 
     .container {
-        width: 100%
+        width: 100%;
     }
 
     .section-title {
