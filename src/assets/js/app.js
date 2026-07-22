@@ -310,22 +310,26 @@ const initFAQHandler = () => {
 };
 
 const initBlogWrapper = () => {
-    const collect = document.querySelector('.js-blog-content');
-    if (!collect) return;
+    const windowSize = window.innerWidth > 1024;
 
-    const blogs = [...collect.querySelectorAll('.blog-box')];
+    if (windowSize) {
+        const collect = document.querySelector('.js-blog-content');
+        if (!collect) return;
 
-    blogs.forEach((blog, index) => {
-        if (index % 3 === 0) {
-            const wrapper = document.createElement('div');
-            wrapper.className = 'blog-wrapper';
+        const blogs = [...collect.querySelectorAll('.blog-box')];
 
-            collect.insertBefore(wrapper, blog);
-        }
+        blogs.forEach((blog, index) => {
+            if (index % 3 === 0) {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'blog-wrapper';
 
-        const wrappers = collect.querySelectorAll('.blog-wrapper');
-        wrappers[wrappers.length - 1].appendChild(blog);
-    });
+                collect.insertBefore(wrapper, blog);
+            }
+
+            const wrappers = collect.querySelectorAll('.blog-wrapper');
+            wrappers[wrappers.length - 1].appendChild(blog);
+        });
+    }
 };
 
 const initStickyShows = () => {

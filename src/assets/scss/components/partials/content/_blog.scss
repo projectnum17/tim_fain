@@ -4,10 +4,26 @@
 
 .blog {
     padding-block: rem(250px) rem(200px);
+    @include media('laptop') {
+        padding-block: rem(200px) var(--section_gap);
+    }
+    @include media('tablet') {
+        padding-block: rem(150px) var(--section_gap);
+    }
+
     &__collect {
         display: flex;
         flex-direction: column;
         gap: rem(56px);
+        @include media('laptop') {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: rem(36px) rem(12px);
+        }
+        @include media('mobile') {
+            grid-template-columns: repeat(1, minmax(0, 1fr));
+            gap: rem(24px);
+        }
     }
 
     .blog-wrapper {
@@ -32,6 +48,15 @@
                     rgba(225, 196, 126, 0) 100%
                 );
             }
+        }
+    }
+
+    .public-null {
+        @include media('laptop') {
+            grid-column: span 2;
+        }
+        @include media('mobile') {
+            grid-column: span 1;
         }
     }
 }

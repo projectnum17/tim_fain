@@ -25,6 +25,12 @@
         padding-bottom: rem(24px);
         margin-bottom: rem(100px);
         position: relative;
+        @include media('laptop') {
+            margin-bottom: rem(80px);
+        }
+        @include media('mobile') {
+            margin-bottom: rem(24px);
+        }
 
         &::after {
             content: '';
