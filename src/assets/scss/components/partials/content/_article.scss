@@ -4,9 +4,21 @@
 
 .article {
     padding-block: rem(250px) calc(var(--section_gap) / 2);
+    @include media('laptop') {
+        padding-block: rem(200px) calc(var(--section_gap) / 2);
+    }
+    @include media('tablet') {
+        padding-block: rem(150px) calc(var(--section_gap) / 2);
+    }
 
     &__preview {
         margin-bottom: rem(104px);
+        @include media('tablet') {
+            margin-bottom: rem(80px);
+        }
+        @include media('mobile') {
+            margin-bottom: rem(56px);
+        }
     }
 
     &__pic {
@@ -27,47 +39,107 @@
         margin: 0 auto rem(80px);
         padding-bottom: rem(80px);
         border-bottom: 1px solid #e1c47e;
+        @include media('mobile') {
+            margin: 0 auto rem(32px);
+            padding-bottom: rem(32px);
+        }
 
         img {
             aspect-ratio: 800 / 500;
             object-fit: cover;
             width: 100%;
             margin-bottom: rem(80px);
+            @include media('tablet') {
+                margin-bottom: rem(40px);
+            }
+            @include media('mobile') {
+                margin-bottom: rem(24px);
+            }
         }
 
         h2,
         h3 {
             font: 300 #{rem(32px)} / 130% $ff_accent;
             margin: 0 0 rem(32px) 0;
+            @include media('tablet') {
+                font-size: rem(28px);
+                margin: 0 0 rem(24px) 0;
+            }
+            @include media('mobile') {
+                font-size: rem(24px);
+            }
         }
 
         h4,
         h5 {
             font: 300 #{rem(28px)} / 130% $ff_accent;
             margin: 0 0 rem(32px) 0;
+            @include media('tablet') {
+                font-size: rem(24px);
+                margin: 0 0 rem(24px) 0;
+            }
+            @include media('mobile') {
+                font-size: rem(20px);
+            }
         }
 
         h6 {
             font: 300 #{rem(24px)} / 130% $ff_accent;
             margin: 0 0 rem(32px) 0;
+            @include media('tablet') {
+                font-size: rem(20px);
+                margin: 0 0 rem(24px) 0;
+            }
+            @include media('mobile') {
+                font-size: rem(18px);
+            }
         }
 
         p {
             font: 300 #{rem(16px)} / 160% $ff_base;
             margin: 0 0 rem(32px) 0;
             color: #5e5b5b;
+            @include media('mobile') {
+                font-size: rem(14px);
+                margin: 0 0 rem(24px) 0;
+            }
+
             &:has(+ img) {
                 margin-bottom: rem(80px);
+                @include media('tablet') {
+                    margin-bottom: rem(40px);
+                }
+                @include media('mobile') {
+                    margin-bottom: rem(24px);
+                }
             }
             &:has(+ blockquote) {
                 margin-bottom: rem(80px);
+                @include media('tablet') {
+                    margin-bottom: rem(40px);
+                }
+                @include media('mobile') {
+                    margin-bottom: rem(24px);
+                }
             }
 
             &:has(+ ul) {
                 font: 400 #{rem(20px)} / 157% $ff_base;
+                @include media('tablet') {
+                    font-size: rem(18px);
+                }
+                @include media('mobile') {
+                    font-size: rem(16px);
+                }
             }
             &:has(+ ol) {
                 font: 400 #{rem(20px)} / 157% $ff_base;
+                @include media('tablet') {
+                    font-size: rem(18px);
+                }
+                @include media('mobile') {
+                    font-size: rem(16px);
+                }
             }
         }
 
@@ -78,12 +150,26 @@
             padding-block: rem(64px);
             border-top: 1px solid #e1c47e;
             border-bottom: 1px solid #e1c47e;
+            @include media('tablet') {
+                font-size: rem(28px);
+                margin: 0 0 rem(40px) 0;
+                padding-block: rem(48px);
+            }
+            @include media('mobile') {
+                line-height: 120%;
+                font-size: rem(24px);
+                margin: 0 0 rem(24px) 0;
+                padding-block: rem(24px);
+            }
         }
 
         a {
             font: 300 #{rem(16px)} / 160% $ff_base;
             text-decoration: underline;
             color: #e1c47e;
+            @include media('mobile') {
+                font-size: rem(14px);
+            }
         }
 
         ul,
@@ -94,17 +180,29 @@
             gap: rem(16px);
             padding: 0;
             margin: 0 0 rem(80px) 0;
+            @include media('tablet') {
+                margin: 0 0 rem(40px) 0;
+            }
+            @include media('mobile') {
+                margin: 0 0 rem(24px) 0;
+            }
 
             li {
                 position: relative;
                 font: 300 #{rem(16px)} / 160% $ff_base;
                 color: #5e5b5b;
+                @include media('mobile') {
+                    font-size: rem(14px);
+                }
             }
         }
 
         ul {
             li {
                 padding-left: rem(60px);
+                @include media('mobile') {
+                    padding-left: rem(40px);
+                }
                 &::before {
                     content: '';
                     position: absolute;
@@ -150,11 +248,17 @@
         display: flex;
         align-items: center;
         gap: rem(16px);
+        @include media('mobile') {
+            gap: rem(12px);
+        }
 
         p {
             margin: 0;
             font: 300 #{rem(16px)} / 160% $ff_base;
             color: #000;
+            @include media('mobile') {
+                font-size: rem(14px);
+            }
         }
 
         ul {

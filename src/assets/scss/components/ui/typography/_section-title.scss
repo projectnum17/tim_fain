@@ -13,10 +13,10 @@
         font-size: rem(64px);
     }
     @include media('tablet') {
-        font-size: rem(56px);
+        font-size: rem(48px);
     }
     @include media('mobile') {
-        font-size: rem(36px);
+        font-size: rem(32px);
         hyphens: auto;
     }
 
