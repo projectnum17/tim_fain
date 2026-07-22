@@ -5,14 +5,26 @@
 .value-box {
     background: #f6eee3;
     box-shadow: 0 -1.5px 0 0 #f6eee3;
+    @include media('tablet') {
+        height: 100vh;
+        height: 100dvh;
+    }
     .container {
         display: flex;
         justify-content: space-between;
         align-items: center;
+        @include media('tablet') {
+            flex-direction: column;
+            height: 100%;
+            padding: 0;
+        }
     }
 
     &:not(:last-child) {
         padding-block: rem(56px);
+        @include media('tablet') {
+            padding-block: rem(24px);
+        }
     }
 
     &:not(:first-child) {
@@ -22,6 +34,9 @@
     &:nth-child(even) {
         .container {
             flex-direction: row-reverse;
+            @include media('tablet') {
+                flex-direction: column;
+            }
         }
     }
 
@@ -32,10 +47,16 @@
     &__content,
     &__pic {
         width: 50%;
+        @include media('tablet') {
+            width: 100%;
+        }
     }
 
     &__content {
         height: 450px;
+        @include media('tablet') {
+            height: 50%;
+        }
     }
 
     &__wrapper {
@@ -56,10 +77,22 @@
         }
 
         overflow: auto;
+        @include media('tablet') {
+            // height: 100%;
+        }
     }
 
     &__txts {
+        font: 300 #{rem(20px)} / 160% $ff_base;
         padding: rem(80px);
+        @include media('tablet') {
+            padding-block: rem(12px) rem(36px);
+            font-size: rem(18px);
+            padding-inline: var(--container_pdd);
+        }
+        @include media('tablet') {
+            font-size: rem(16px);
+        }
 
         *:last-child {
             margin-bottom: 0;
@@ -77,7 +110,6 @@
             li {
                 position: relative;
                 padding-left: rem(48px);
-                font: 300 #{rem(20px)} / 160% $ff_base;
 
                 span {
                     font-weight: 500;
@@ -130,10 +162,16 @@
             text-transform: uppercase;
             letter-spacing: 3px;
             text-align: center;
+            @include media('tablet') {
+                font-size: rem(28px);
+            }
+            @include media('mobile') {
+                font-size: rem(24px);
+                margin: 0 0 rem(24px) 0;
+            }
         }
 
         p {
-            font: 300 #{rem(20px)} / 160% $ff_base;
             text-align: center;
         }
 
@@ -145,6 +183,12 @@
     &__pic {
         aspect-ratio: 880 / 670;
         height: 100%;
+        @include media('tablet') {
+            height: 50%;
+        }
+        @include media('mobile') {
+            max-height: rem(350px);
+        }
 
         img {
             width: 100%;

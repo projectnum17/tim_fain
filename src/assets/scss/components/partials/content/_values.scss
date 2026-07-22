@@ -8,5 +8,11 @@
     .section-title {
         text-align: center;
         margin-bottom: rem(100px);
+        @include media('laptop') {
+            margin-bottom: rem(56px);
+        }
+        @include media('mobile') {
+            margin-bottom: 0;
+        }
     }
 }

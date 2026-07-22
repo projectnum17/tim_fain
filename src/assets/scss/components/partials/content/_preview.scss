@@ -28,6 +28,9 @@
         max-width: rem(1198px);
         margin: 0 auto rem(80px);
         text-align: center;
+        @include media('mobile') {
+            margin: 0 auto rem(24px);
+        }
     }
 
     &__gallery {

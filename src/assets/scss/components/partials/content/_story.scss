@@ -11,6 +11,10 @@
         align-items: flex-start;
         justify-content: space-between;
         gap: rem(40px);
+        @include media('tablet') {
+            flex-direction: column;
+            gap: rem(56px);
+        }
     }
 
     &__pic {
@@ -24,6 +28,13 @@
     }
 
     &__txts {
+        font: 300 #{rem(20px)} / 160% $ff_base;
+        @include media('tablet') {
+            font-size: rem(18px);
+        }
+        @include media('mobile') {
+            font-size: rem(16px);
+        }
         *:last-child {
             margin-bottom: 0;
         }
@@ -32,6 +43,21 @@
             font: 500 #{rem(57px)} / 100% $ff_accent;
             text-transform: uppercase;
             letter-spacing: 5px;
+            @include media('laptop') {
+                font-size: rem(48px);
+                letter-spacing: 4px;
+            }
+
+            @include media('tablet') {
+                font-size: rem(40px);
+                letter-spacing: 3px;
+            }
+
+            @include media('mobile') {
+                font-size: rem(32px);
+                letter-spacing: 2px;
+                margin: 0 0 rem(18px) 0;
+            }
         }
 
         h3 {
@@ -39,10 +65,13 @@
             font: 500 #{rem(33px)} / 100% $ff_accent;
             text-transform: uppercase;
             letter-spacing: 3px;
-        }
-
-        p {
-            font: 300 #{rem(20px)} / 160% $ff_base;
+            @include media('tablet') {
+                font-size: rem(28px);
+            }
+            @include media('mobile') {
+                font-size: rem(24px);
+                margin: 0 0 rem(18px) 0;
+            }
         }
 
         a {
@@ -61,7 +90,6 @@
             li {
                 position: relative;
                 padding-left: rem(48px);
-                font: 300 #{rem(20px)} / 160% $ff_base;
 
                 span {
                     font-weight: 500;
@@ -111,26 +139,68 @@
 
         &:first-child {
             max-width: rem(880px);
+            @include media('tablet') {
+                max-width: 100%;
+                display: flex;
+                align-items: center;
+                flex-direction: row-reverse;
+                gap: rem(24px);
+            }
+
+            @include media('mobile') {
+                flex-direction: column-reverse;
+            }
 
             .story__pic {
                 aspect-ratio: 880 / 726;
                 margin-top: rem(137px);
+                @include media('laptop') {
+                    margin-top: rem(56px);
+                }
+                @include media('tablet') {
+                    margin-top: 0;
+                }
             }
         }
 
         &:last-child {
             max-width: rem(800px);
+            @include media('tablet') {
+                max-width: 100%;
+                flex-direction: row-reverse;
+                gap: rem(24px);
+            }
+            @include media('mobile') {
+                flex-direction: column;
+            }
             .story__pic {
                 margin-bottom: rem(116px);
                 margin-left: auto;
                 max-width: rem(560px);
                 aspect-ratio: 560 / 714;
+                @include media('laptop') {
+                    margin-bottom: rem(56px);
+                }
+                @include media('tablet') {
+                    margin-bottom: 0;
+                }
             }
+        }
+    }
+
+    &__wrapper {
+        @include media('tablet') {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
     }
 
     .link-secondary {
         width: max-content;
         margin-top: rem(40px);
+        @include media('mobile') {
+            margin: rem(40px) auto 0;
+        }
     }
 }

@@ -5,8 +5,12 @@
 .acknow {
     padding-block: rem(270px);
     color: $c_white;
+    @include media('laptop') {
+        padding-block: var(--section_gap);
+    }
 
     &__box {
+        font: 300 #{rem(20px)} / 160% $ff_base;
         margin: 0 auto;
         display: flex;
         flex-direction: column;
@@ -30,6 +34,17 @@
             width: rem(28px);
             height: rem(44px);
         }
+
+        @include media('tablet') {
+            font-size: rem(18px);
+        }
+        @include media('mobile') {
+            font-size: rem(16px);
+            gap: rem(12px);
+            padding-block: rem(24px);
+            padding-inline: rem(12px);
+            border-radius: rem(30px);
+        }
     }
 
     h2,
@@ -41,10 +56,20 @@
         font: 500 #{rem(57px)} / 100% $ff_accent;
         text-transform: uppercase;
         letter-spacing: 5px;
-    }
+        @include media('laptop') {
+            font-size: rem(48px);
+            letter-spacing: 4px;
+        }
 
-    p {
-        font: 300 #{rem(20px)} / 160% $ff_base;
+        @include media('tablet') {
+            font-size: rem(40px);
+            letter-spacing: 3px;
+        }
+
+        @include media('mobile') {
+            font-size: rem(32px);
+            letter-spacing: 2px;
+        }
     }
 
     a {
