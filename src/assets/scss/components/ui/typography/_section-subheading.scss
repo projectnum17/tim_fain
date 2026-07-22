@@ -4,4 +4,10 @@
 
 .section-subheading {
     font: 300 #{rem(32px)} / 130% $ff_accent;
+    @include media('tablet') {
+        font-size: rem(28px);
+    }
+    @include media('mobile') {
+        font-size: rem(24px);
+    }
 }

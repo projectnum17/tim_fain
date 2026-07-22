@@ -29,13 +29,15 @@ $accent_gradient: linear-gradient(
     --section_gap: #{rem(150px)};
 }
 
-@include media('tablet') {
+@include media('laptop') {
     :root {
+        --section_gap: #{rem(96px)};
     }
 }
 
 @include media('mobile') {
     :root {
+        --section_gap: #{rem(56px)};
         --container_pdd: #{rem(16px)};
     }
 }

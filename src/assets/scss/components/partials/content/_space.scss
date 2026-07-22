@@ -4,6 +4,22 @@
 
 .space {
     padding-top: rem(64px);
+    @include media('mobile') {
+        padding-top: var(--section_gap);
+    }
+
+    .nav-btn {
+        @include media('mobile') {
+            position: absolute;
+            bottom: 0;
+            &:first-of-type {
+                left: 30%;
+            }
+            &:last-of-type {
+                right: 30%;
+            }
+        }
+    }
 
     &:not(:has(.section-head)) {
         padding-top: 0;
@@ -14,6 +30,11 @@
         height: rem(1700px);
         padding-block: rem(212px) rem(50px);
         color: $c_white;
+        @include media('mobile') {
+            padding-block: var(--section_gap);
+            min-height: 140vh;
+            min-height: 140dvh;
+        }
 
         &::after {
             content: '';
@@ -46,6 +67,9 @@
         top: rem(212px);
         z-index: 3;
         padding-inline: var(--container_pdd);
+        @include media('mobile') {
+            top: rem(100px);
+        }
     }
 
     &__box {
@@ -63,6 +87,12 @@
             rgba(36, 41, 46, 0.06) 97.25%
         );
         backdrop-filter: blur(50px);
+
+        @include media('mobile') {
+            padding-block: rem(24px) rem(72px);
+            padding-inline: rem(12px);
+            border-radius: rem(30px);
+        }
     }
 
     &__pag {
@@ -83,6 +113,9 @@
         align-items: center;
         gap: rem(50px);
         justify-content: center;
+        @include media('mobile') {
+            gap: rem(12px);
+        }
 
         &:has(.swiper-button-lock) {
             .space__info {
@@ -97,6 +130,9 @@
         gap: rem(24px);
         align-items: center;
         text-align: center;
+        @include media('mobile') {
+            gap: rem(12px);
+        }
 
         * {
             margin: 0;
@@ -107,10 +143,16 @@
             text-transform: uppercase;
             font: 500 #{rem(33px)} / 100% $ff_accent;
             letter-spacing: 3px;
+            @include media('mobile') {
+                font-size: rem(24px);
+            }
         }
 
         p {
             font: 300 #{rem(20px)} / 160% $ff_base;
+            @include media('mobile') {
+                font-size: rem(16px);
+            }
         }
     }
 

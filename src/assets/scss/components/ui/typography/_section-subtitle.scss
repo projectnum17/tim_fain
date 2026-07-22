@@ -6,4 +6,10 @@
     font: 500 #{rem(33px)} / 100% $ff_accent;
     text-transform: uppercase;
     letter-spacing: 3px;
+    @include media('tablet') {
+        font-size: rem(28px);
+    }
+    @include media('mobile') {
+        font-size: rem(24px);
+    }
 }

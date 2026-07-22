@@ -9,9 +9,13 @@
     flex-shrink: 0;
     color: $c_white;
     @include transitions(0.3s, cubic-bezier(0.768, 0.304, 0.496, 0.884));
+    @include media('laptop') {
+        width: rem(56px);
+        height: rem(56px);
+    }
 
     &.swiper-button-disabled {
-        opacity: .5;
+        opacity: 0.5;
         pointer-events: none;
     }
 

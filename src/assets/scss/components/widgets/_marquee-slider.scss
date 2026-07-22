@@ -17,6 +17,10 @@ section:has(.marquee-slider) {
     &__slide {
         height: rem(400px);
         width: auto;
+        @include media('mobile') {
+            height: rem(300px);
+            max-width: rem(350px);
+        }
     }
 
     &__pic {
@@ -26,6 +30,9 @@ section:has(.marquee-slider) {
             width: auto;
             object-fit: cover;
             max-width: none;
+            @include media('mobile') {
+                width: 100%;
+            }
         }
     }
 }

@@ -6,6 +6,9 @@
     display: flex;
     flex-direction: column;
     gap: rem(13px);
+    @include media('mobile') {
+        gap: rem(8px);
+    }
 
     @include hover {
         .exp-box__info {
@@ -57,6 +60,12 @@
                 0.5s,
                 cubic-bezier(0.768, 0.304, 0.496, 0.884)
             );
+
+            @include media('tablet') {
+                opacity: 1;
+                visibility: visible;
+                height: rem(250px);
+            }
         }
 
         img {
@@ -78,6 +87,15 @@
         font: 300 #{rem(24px)} / 100% $ff_accent;
         color: $c_white;
         @include transitions(0.5s, cubic-bezier(0.768, 0.304, 0.496, 0.884));
+        @include media('tablet') {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(0);
+            padding: rem(24px) rem(16px);
+        }
+        @include media('mobile') {
+            font-size: rem(22px);
+        }
     }
 
     &__title {
@@ -85,5 +103,11 @@
         padding-inline: rem(32px);
         text-transform: uppercase;
         color: #e1c47e;
+        @include media('tablet') {
+            padding-inline: rem(16px);
+        }
+        @include media('mobile') {
+            font-size: rem(16px);
+        }
     }
 }

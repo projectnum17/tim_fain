@@ -22,5 +22,11 @@
 
     &__gallery {
         margin-bottom: rem(100px);
+        @include media('tablet') {
+            margin-bottom: rem(70px);
+        }
+        @include media('mobile') {
+            margin-bottom: rem(56px);
+        }
     }
 }

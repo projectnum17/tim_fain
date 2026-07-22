@@ -7,6 +7,13 @@
     flex-direction: column;
     gap: rem(24px);
     color: $c_dark;
+    @include media('desktop') {
+        gap: rem(18px);
+    }
+
+    @include media('tablet') {
+        gap: rem(12px);
+    }
 
     @include hover {
         .blog-box__pic img {
@@ -23,12 +30,24 @@
         align-items: flex-start;
         justify-content: space-between;
         gap: rem(12px);
+        @include media('desktop') {
+            padding-inline: 0;
+            gap: rem(5px);
+        }
+        @include media('mobile') {
+            gap: rem(12px);
+        }
+        
     }
 
     &__pic {
         height: 100%;
         aspect-ratio: 570 / 382;
         overflow: hidden;
+        @include media('tablet') {
+            padding-inline: 0;
+            aspect-ratio: 400 / 300;
+        }
 
         img {
             width: 100%;
@@ -45,19 +64,47 @@
         display: flex;
         flex-direction: column;
         gap: rem(16px);
+        @include media('desktop') {
+            gap: rem(12px);
+        }
+        @include media('mobile') {
+            gap: rem(5px);
+        }
     }
 
     &__public {
         font: 300 #{rem(12px)} / 120% $ff_base;
+        @include media('desktop') {
+            font-size: rem(10px);
+        }
+        @include media('mobile') {
+            font-size: rem(8px);
+        }
     }
 
     &__title {
         font: 400 #{rem(20px)} / 100% $ff_accent;
         text-transform: uppercase;
+        @include media('desktop') {
+            font-size: rem(18px);
+        }
+        @include media('mobile') {
+            font-size: rem(16px);
+        }
     }
 
     .nav-btn {
         color: inherit;
+        @include media('mobile') {
+            width: rem(32px);
+            height: rem(32px);
+
+            svg {
+                width: rem(20px);
+                height: rem(20px);
+                right: rem(-12px);
+            }
+        }
 
         &__arrow::before {
             background: $c_dark;

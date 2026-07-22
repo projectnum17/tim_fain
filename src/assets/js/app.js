@@ -238,7 +238,7 @@ const initMarqueesSlider = () => {
 
         new Swiper(line, {
             slidesPerView: 'auto',
-            spaceBetween: 18,
+            spaceBetween: 12,
             loop: true,
             speed: 10000,
             allowTouchMove: false,
@@ -249,11 +249,14 @@ const initMarqueesSlider = () => {
                 disableOnInteraction: false,
                 reverseDirection: isReverse,
             },
+            breakpoints: {
+                768: { spaceBetween: 18 },
+            },
         });
     });
 };
 
-const initSimpleSliders = ({ root, slideCount, gap }) => {
+const initSimpleSliders = ({ root, slideCount, gap, breakpoints = {} }) => {
     if (typeof Swiper === 'undefined') return;
 
     const sliderBlocks = document.querySelectorAll(root);
@@ -270,6 +273,7 @@ const initSimpleSliders = ({ root, slideCount, gap }) => {
             slidesPerView: slideCount,
             spaceBetween: gap,
             speed: 900,
+            breakpoints,
             navigation: {
                 prevEl: sliderBlock.querySelector('.js-nav-prev'),
                 nextEl: sliderBlock.querySelector('.js-nav-next'),
@@ -474,13 +478,37 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('load', initMarqueesSlider);
     initSimpleSliders({
         root: '.js-craft-slider',
-        slideCount: 3,
-        gap: 24,
+        breakpoints: {
+            0: {
+                slidesPerView: 1,
+                spaceBetween: 8,
+            },
+            768: {
+                slidesPerView: 2,
+                spaceBetween: 18,
+            },
+            992: {
+                slidesPerView: 3,
+                spaceBetween: 24,
+            },
+        },
     });
     initSimpleSliders({
         root: '.js-clients-slider',
         slideCount: 3,
         gap: 0,
+        breakpoints: {
+            0: {
+                slidesPerView: 1,
+            },
+            768: {
+                slidesPerView: 2,
+            },
+            992: {
+                slidesPerView: 3,
+                spaceBetween: 0,
+            },
+        },
     });
     initSimpleSliders({
         root: '.js-process-slider',

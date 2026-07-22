@@ -13,5 +13,8 @@
         inset: rem(16px);
         opacity: 0.5;
         border: 1px solid #eec8a2;
+        @include media('mobile') {
+            inset: rem(8px);
+        }
     }
 }

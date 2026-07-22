@@ -8,6 +8,12 @@
     &:has(.section-subhead) {
         .clients-preview {
             margin-bottom: rem(120px);
+            @include media('tablet') {
+                margin-bottom: rem(96px);
+            }
+            @include media('mobile') {
+                margin-bottom: rem(56px);
+            }
         }
     }
 

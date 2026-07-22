@@ -6,6 +6,19 @@
     font: 300 #{rem(80px)} / 100% $ff_accent;
     text-transform: uppercase;
     letter-spacing: 3px;
+    @include media('desktop') {
+        font-size: rem(72px);
+    }
+    @include media('laptop') {
+        font-size: rem(64px);
+    }
+    @include media('tablet') {
+        font-size: rem(56px);
+    }
+    @include media('mobile') {
+        font-size: rem(36px);
+        hyphens: auto;
+    }
 
     &--main {
         text-align: center;

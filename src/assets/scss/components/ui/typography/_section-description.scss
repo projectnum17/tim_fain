@@ -4,6 +4,12 @@
 
 .section-description {
     font: 300 #{rem(20px)} / 180% $ff_base;
+    @include media('tablet') {
+        font-size: rem(18px);
+    }
+    @include media('mobile') {
+        font-size: rem(16px);
+    }
     a {
         text-decoration: underline;
     }

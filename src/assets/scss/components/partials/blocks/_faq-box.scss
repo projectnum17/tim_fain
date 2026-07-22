@@ -37,6 +37,9 @@
         .faq-box__content {
             padding-bottom: rem(24px);
             grid-template-rows: 1fr;
+            @include media('mobile') {
+                padding-bottom: rem(12px);
+            }
         }
     }
 
@@ -75,6 +78,10 @@
         counter-increment: faqCounter;
         width: 100%;
         padding-block: rem(24px);
+        @include media('tablet') {
+            gap: rem(10px);
+            padding-block: rem(12px);
+        }
 
         &::before {
             flex-shrink: 0;
@@ -86,6 +93,10 @@
                 0.5s,
                 cubic-bezier(0.768, 0.304, 0.496, 0.884)
             );
+            @include media('mobile') {
+                min-width: rem(32px);
+                font-size: rem(24px);
+            }
         }
 
         svg {
@@ -97,12 +108,23 @@
                 0.5s,
                 cubic-bezier(0.768, 0.304, 0.496, 0.884)
             );
+            @include media('mobile') {
+                width: rem(20px);
+                height: rem(20px);
+            }
         }
     }
 
     &__title {
         font: 300 #{rem(32px)} / 130% $ff_accent;
         @include transitions(0.5s, cubic-bezier(0.768, 0.304, 0.496, 0.884));
+        @include media('tablet') {
+            font-size: rem(28px);
+        }
+        @include media('mobile') {
+            font-size: rem(20px);
+            line-height: 120%;
+        }
     }
 
     &__content {
@@ -119,6 +141,14 @@
         padding-left: rem(76px);
         font: 300 #{rem(20px)} / 160% $ff_base;
         gap: rem(24px);
+        @include media('tablet') {
+            font-size: rem(18px);
+        }
+        @include media('mobile') {
+            font-size: rem(16px);
+            padding-left: rem(52px);
+            line-height: 120%;
+        }
 
         * {
             margin: 0;

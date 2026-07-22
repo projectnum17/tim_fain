@@ -13,12 +13,17 @@
                     Вас може  зацікавити
                 </h3>
             {{/if}}
-            {{> _linkSecondary label = 'Дивитись Більше'}}
+            <a href="javascript: void(0)" class="link-secondary mobile--hidden">
+                Дивитись Більше
+            </a>
         </div>
         <div class="news__collect">
             {{#each (sliceCollect blog.blog 0 3)}}
                 {{> _blogBox this}}
             {{/each}}
         </div>
+        <a href="javascript: void(0)" class="link-secondary mobile--visible">
+            Дивитись Більше
+        </a>
     </div>
 </section>

@@ -44,6 +44,12 @@
         @include media('laptop') {
             gap: rem(24px);
         }
+        @include media('tablet') {
+            width: 50%;
+        }
+        @include media('mobile') {
+            width: 100%;
+        }
     }
 
     &__logo {
@@ -52,6 +58,9 @@
         @include media('laptop') {
             max-width: rem(180px);
             margin-bottom: 0;
+        }
+        @include media('mobile') {
+            max-width: rem(120px);
         }
     }
 
@@ -171,6 +180,9 @@
             align-items: center;
             margin-top: auto;
         }
+        @include media('mobile') {
+            width: 100%;
+        }
     }
 
     .nav-block {
@@ -182,12 +194,23 @@
             margin-top: 0;
             gap: rem(16px);
         }
+        @include media('mobile') {
+            flex: 1;
+        }
 
         li {
             font-size: rem(20px);
             @include media('laptop') {
                 font-size: rem(16px);
             }
+        }
+    }
+
+    .cta-block {
+        display: none;
+        @include media('mobile') {
+            display: inline-flex;
+            margin-top: rem(24px);
         }
     }
 }

@@ -9,17 +9,53 @@
         max-width: rem(411px);
     }
 
+    .container {
+        @include media('mobile') {
+            display: flex;
+            flex-direction: column;
+        }
+    }
+
     &__head {
         display: flex;
         align-items: flex-end;
         justify-content: space-between;
         gap: rem(24px);
         margin-bottom: rem(48px);
+        flex-wrap: wrap;
+        @include media('mobile') {
+            margin-bottom: rem(24px);
+        }
     }
 
     &__collect {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: rem(25px);
+        @include media('desktop') {
+            gap: rem(12px);
+        }
+        @include media('tablet') {
+            grid-template-columns: repeat(1, minmax(0, 1fr));
+            gap: rem(24px);
+        }
+        @include media('mobile') {
+            margin-bottom: rem(56px);
+        }
+    }
+
+    .link-secondary {
+        &.mobile--hidden {
+            @include media('mobile') {
+                display: none;
+            }
+        }
+        &.mobile--visible {
+            display: none;
+            @include media('mobile') {
+                display: inline-flex;
+                margin: 0 auto;
+            }
+        }
     }
 }

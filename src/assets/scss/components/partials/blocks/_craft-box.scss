@@ -19,6 +19,10 @@
             padding-block: rem(8px);
             margin-top: rem(8px);
             grid-template-rows: 1fr;
+            @include media('mobile') {
+                padding-block: 0;
+                margin-top: rem(12px);
+            }
         }
     }
 
@@ -43,6 +47,9 @@
         position: absolute;
         bottom: 0;
         width: 100%;
+        @include media('desktop-lg') {
+            padding: rem(24px);
+        }
     }
 
     &__title {
@@ -50,22 +57,49 @@
         font: 500 #{rem(33px)} / 100% $ff_accent;
         text-transform: uppercase;
         letter-spacing: 3px;
+        @include media('laptop') {
+            font-size: rem(30px);
+        }
+
+        @include media('tablet') {
+            font-size: rem(26px);
+        }
+
+        @include media('mobile') {
+            font-size: rem(22px);
+        }
     }
 
     &__text {
         font: 300 #{rem(16px)} / 160% $ff_base;
+        @include media('tablet') {
+            font-size: rem(14px);
+            line-height: 120%;
+        }
     }
 
     &__more {
         display: grid;
         grid-template-rows: 0fr;
         @include transitions(0.5s, cubic-bezier(0.768, 0.304, 0.496, 0.884));
+        @include media('tablet') {
+            grid-template-rows: 1fr;
+            padding-block: rem(8px);
+            margin-top: rem(8px);
+        }
+        @include media('mobile') {
+            padding-block: rem(0px);
+            margin-top: rem(12px);
+        }
         p {
             overflow: hidden;
             font: 600 #{rem(12px)} / 120% $ff_base;
             text-transform: uppercase;
             width: max-content;
             position: relative;
+            @include media('mobile') {
+                font-size: rem(10px);
+            }
             &::after {
                 content: '';
                 position: absolute;

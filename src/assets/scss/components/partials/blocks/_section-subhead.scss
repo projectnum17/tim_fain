@@ -8,6 +8,9 @@
     gap: rem(24px);
     align-items: center;
     text-align: center;
+    @include media('mobile') {
+        gap: rem(12px);
+    }
 
     img {
         width: rem(28px);
