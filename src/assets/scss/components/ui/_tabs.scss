@@ -2,7 +2,7 @@
 @use '../../base/mixins' as *;
 
 .tab-show {
-    display: block;
+    display: flex;
 }
 
 .tab-hide {

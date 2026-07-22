@@ -5,10 +5,36 @@
 .contacts {
     overflow: hidden;
     padding-block: rem(250px) var(--section_gap);
+    @include media('laptop') {
+        padding-block: rem(200px) var(--section_gap);
+    }
+    @include media('tablet') {
+        padding-block: rem(150px) var(--section_gap);
+    }
+
+    @include media('mobile') {
+        padding-block: rem(150px) 0;
+    }
+
+    .container {
+        @include media('laptop') {
+            padding: 0;
+        }
+    }
+
+    .section-title {
+        @include media('laptop') {
+            padding-inline: var(--container_pdd);
+        }
+    }
 
     &__content {
         display: flex;
         align-items: center;
+        @include media('laptop') {
+            flex-direction: column;
+            gap: rem(32px);
+        }
     }
 
     &__info {
@@ -17,6 +43,16 @@
         display: flex;
         flex-direction: column;
         gap: rem(40px);
+        @include media('desktop') {
+            max-width: rem(350px);
+        }
+        @include media('laptop') {
+            max-width: 100%;
+            padding-inline: var(--container_pdd);
+        }
+        @include media('mobile') {
+            gap: rem(56px);
+        }
     }
 
     &__title {
@@ -24,9 +60,17 @@
         text-transform: uppercase;
         margin-bottom: rem(8px);
         color: #696f7c;
+        @include media('mobile') {
+            text-align: center;
+        }
     }
 
     &__connect {
+        @include media('mobile') {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
         a {
             font: 300 #{rem(32px)} / 130% $ff_accent;
             color: #cda136;
@@ -59,6 +103,7 @@
     }
 
     &__location {
+        text-align: left;
         display: flex;
         align-items: center;
         width: 100%;
@@ -67,6 +112,11 @@
         @include transitions(0.3s, cubic-bezier(0.768, 0.304, 0.496, 0.884));
         @include hover {
             transform: translateX(#{rem(7px)});
+        }
+
+        @include media('desktop') {
+            font-size: rem(24px);
+            gap: rem(12px);
         }
 
         &.is-active {
@@ -96,17 +146,26 @@
                 0.5s,
                 cubic-bezier(0.768, 0.304, 0.496, 0.884)
             );
+            @include media('laptop') {
+                display: none;
+            }
         }
     }
 
     &__schedule {
         font: 300 #{rem(24px)} / 100% $ff_accent;
+        @include media('mobile') {
+            text-align: center;
+        }
     }
 
     &__media {
         display: flex;
         align-items: center;
         gap: rem(12px);
+        @include media('mobile') {
+            justify-content: center;
+        }
 
         li {
             display: inline-flex;
@@ -139,6 +198,19 @@
         aspect-ratio: 480 / 700;
         height: 100%;
         max-width: rem(480px);
+        @include media('desktop-lg') {
+            max-width: rem(400px);
+        }
+        @include media('desktop') {
+            max-width: rem(350px);
+        }
+        @include media('laptop') {
+            max-width: 100%;
+            width: 100%;
+        }
+        @include media('mobile') {
+            aspect-ratio: 356 / 518;
+        }
 
         img {
             width: 100%;
@@ -155,6 +227,18 @@
         aspect-ratio: 960 / 930;
         height: 100%;
         overflow: hidden;
+        @include media('desktop') {
+            height: 80%;
+        }
+        @include media('laptop') {
+            position: relative;
+            top: auto;
+            transform: translate(0);
+            height: auto;
+        }
+        @include media('mobile') {
+            aspect-ratio: 358 / 500;
+        }
 
         img {
             &:first-child {
@@ -172,9 +256,15 @@
         width: 100%;
         position: relative;
         padding-block: rem(115px);
+        @include media('desktop') {
+            padding-block: rem(0px);
+        }
     }
 
     &__shop {
+        @include media('mobile') {
+            flex-direction: column-reverse;
+        }
         &:first-child {
             .contacts__map img:last-child {
                 top: 50%;
@@ -187,11 +277,17 @@
                 top: 40%;
                 left: 60%;
                 transform: translate(-50%, -50%);
+                @include media('mobile') {
+                    top: 50%;
+                }
             }
         }
     }
 
     .cta {
         width: max-content;
+        @include media('mobile') {
+            margin: 0 auto;
+        }
     }
 }
