@@ -9,6 +9,12 @@
     align-items: flex-end;
     color: $c_white;
     padding-block: rem(300px) rem(221px);
+    @include media('laptop') {
+        padding-block: rem(200px) rem(100px);
+    }
+    @include media('tablet') {
+        padding-block: rem(150px) var(--section_gap);
+    }
 
     .container {
         width: 100%;
@@ -18,13 +24,23 @@
 
     .section-title {
         margin-bottom: rem(316px);
+        @include media('desktop') {
+            margin-bottom: rem(120px);
+        }
+        @include media('tablet') {
+            margin-bottom: rem(56px);
+        }
     }
 
     .gift-box {
         margin-left: auto;
+        @include media('mobile') {
+            margin-left: 0;
+        }
     }
 
     &__bg {
+        pointer-events: none;
         position: absolute;
         inset: 0;
         width: 100%;

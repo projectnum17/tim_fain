@@ -10,6 +10,10 @@
     flex-direction: column;
     align-items: center;
     text-align: center;
+    @include media('mobile') {
+        max-width: 100%;
+        padding: rem(24px) rem(0px);
+    }
 
     &:has(input:checked) {
         .cta-block {
@@ -23,11 +27,21 @@
         font: 500 #{rem(33px)} / 100% $ff_accent;
         text-transform: uppercase;
         letter-spacing: 3px;
+        @include media('mobile') {
+            font-size: rem(24px);
+            line-height: 120%;
+            letter-spacing: 1px;
+            padding-inline: rem(24px);
+        }
     }
 
     &__subtitle {
         font: 300 #{rem(20px)} / 160% $ff_base;
         margin-bottom: rem(24px);
+        @include media('mobile') {
+            font-size: rem(18px);
+            padding-inline: rem(24px);
+        }
     }
 
     &__terms {
@@ -37,6 +51,12 @@
         margin-bottom: rem(24px);
         width: 100%;
         color: #696f7c;
+        @include media('mobile') {
+            font-size: rem(18px);
+            padding-bottom: rem(12px);
+            margin-bottom: rem(12px);
+            padding-inline: rem(24px);
+        }
 
         &::after {
             content: '';
@@ -78,6 +98,9 @@
         &::-webkit-scrollbar {
             display: none;
         }
+        @include media('mobile') {
+            padding-inline: rem(24px);
+        }
     }
 
     &__check {
@@ -117,6 +140,11 @@
             color: $c_dark;
         }
 
+        @include media('mobile') {
+            font-size: rem(18px);
+            min-height: rem(40px);
+        }
+
         &::before {
             display: none;
             content: '';
@@ -131,5 +159,8 @@
         opacity: 0.2;
         pointer-events: none;
         @include transitions(0.3s, cubic-bezier(0.768, 0.304, 0.496, 0.884));
+        @include media('mobile') {
+            padding-inline: rem(24px);
+        }
     }
 }

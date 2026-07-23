@@ -10,11 +10,19 @@
         align-items: flex-start;
         justify-content: space-between;
         gap: rem(24px);
+        @include media('tablet') {
+            flex-direction: column-reverse;
+            padding: 0;
+        }
     }
 
     &__details {
         max-width: rem(563px);
         width: 100%;
+        @include media('tablet') {
+            max-width: 100%;
+            padding-inline: var(--container_pdd);
+        }
     }
 
     &__txts {
@@ -22,6 +30,16 @@
         padding-bottom: rem(32px);
         margin-bottom: rem(32px);
         position: relative;
+
+        @include media('tablet') {
+            font-size: rem(18px);
+        }
+        @include media('mobile') {
+            font-size: rem(16px);
+            padding-bottom: rem(24px);
+            margin-bottom: rem(24px);
+        }
+
         &::after {
             content: '';
             position: absolute;
@@ -44,6 +62,12 @@
             font: 500 #{rem(33px)} / 100% $ff_accent;
             text-transform: uppercase;
             letter-spacing: 3px;
+            @include media('tablet') {
+                font-size: rem(28px);
+            }
+            @include media('mobile') {
+                font-size: rem(24px);
+            }
         }
 
         h4,
@@ -53,6 +77,12 @@
             font: 500 #{rem(28px)} / 100% $ff_accent;
             text-transform: uppercase;
             letter-spacing: 2px;
+            @include media('tablet') {
+                font-size: rem(24px);
+            }
+            @include media('mobile') {
+                font-size: rem(20px);
+            }
         }
 
         ol,
@@ -63,11 +93,14 @@
             display: flex;
             flex-direction: column;
             gap: rem(24px);
+            @include media('mobile') {
+                gap: rem(12px);
+            }
 
             li {
                 position: relative;
                 padding-left: rem(48px);
-                font: 300 #{rem(20px)} / 160% $ff_base;
+                font-weight: 300;
 
                 span {
                     font-weight: 500;
@@ -136,6 +169,9 @@
             font: 400 #{rem(16px)} / 120% $ff_base;
             text-transform: uppercase;
             color: #696f7c;
+            @include media('mobile') {
+                font-size: rem(14px);
+            }
         }
 
         a {
@@ -143,6 +179,9 @@
             text-transform: uppercase;
             letter-spacing: 3px;
             color: #cda136;
+            @include media('mobile') {
+                font-size: rem(24px);
+            }
         }
     }
 }

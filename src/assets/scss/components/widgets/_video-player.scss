@@ -33,6 +33,14 @@
         @include hover {
             width: rem(132px);
             height: rem(132px);
+            @include media('mobile') {
+                width: rem(64px);
+                height: rem(64px);
+            }
+        }
+        @include media('mobile') {
+            width: rem(56px);
+            height: rem(56px);
         }
 
         &.is-hide {
@@ -46,6 +54,11 @@
             margin-top: rem(5px);
             width: rem(52px);
             height: rem(52px);
+            @include media('mobile') {
+                width: rem(24px);
+                height: rem(24px);
+                margin-left: rem(10px);
+            }
         }
     }
 }
