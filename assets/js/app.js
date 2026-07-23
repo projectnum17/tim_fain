@@ -119,6 +119,40 @@ const initHeader = () => {
     updateHeader();
 };
 
+const initAsideMenu = () => {
+    const asideMenu = document.querySelector('.js-aside-menu');
+    if (!asideMenu) return;
+
+    const asideWrapper = asideMenu.querySelector('.js-aside-wrapper');
+    if (!asideWrapper) return;
+
+    const openTrigger = document.querySelector('.js-menu-open');
+    const closeTriggers = document.querySelectorAll('.js-menu-close');
+
+    if (!openTrigger || !closeTriggers.length) return;
+
+    openTrigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        document.body.classList.add('is-locked');
+        asideMenu.classList.add('is-open');
+    });
+
+    closeTriggers.forEach((trigger) => {
+        trigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            document.body.classList.remove('is-locked');
+            asideMenu.classList.remove('is-open');
+        });
+    });
+
+    document.addEventListener('click', (e) => {
+        if (!asideWrapper.contains(e.target)) {
+            document.body.classList.remove('is-locked');
+            asideMenu.classList.remove('is-open');
+        }
+    });
+};
+
 const initForms = () => {
     const forms = document.querySelectorAll('form');
     if (!forms.length) return;
@@ -204,7 +238,7 @@ const initMarqueesSlider = () => {
 
         new Swiper(line, {
             slidesPerView: 'auto',
-            spaceBetween: 18,
+            spaceBetween: 12,
             loop: true,
             speed: 10000,
             allowTouchMove: false,
@@ -215,11 +249,14 @@ const initMarqueesSlider = () => {
                 disableOnInteraction: false,
                 reverseDirection: isReverse,
             },
+            breakpoints: {
+                768: { spaceBetween: 18 },
+            },
         });
     });
 };
 
-const initSimpleSliders = ({ root, slideCount, gap }) => {
+const initSimpleSliders = ({ root, slideCount, gap, breakpoints = {} }) => {
     if (typeof Swiper === 'undefined') return;
 
     const sliderBlocks = document.querySelectorAll(root);
@@ -236,6 +273,7 @@ const initSimpleSliders = ({ root, slideCount, gap }) => {
             slidesPerView: slideCount,
             spaceBetween: gap,
             speed: 900,
+            breakpoints,
             navigation: {
                 prevEl: sliderBlock.querySelector('.js-nav-prev'),
                 nextEl: sliderBlock.querySelector('.js-nav-next'),
@@ -272,22 +310,26 @@ const initFAQHandler = () => {
 };
 
 const initBlogWrapper = () => {
-    const collect = document.querySelector('.js-blog-content');
-    if (!collect) return;
+    const windowSize = window.innerWidth > 1024;
 
-    const blogs = [...collect.querySelectorAll('.blog-box')];
+    if (windowSize) {
+        const collect = document.querySelector('.js-blog-content');
+        if (!collect) return;
 
-    blogs.forEach((blog, index) => {
-        if (index % 3 === 0) {
-            const wrapper = document.createElement('div');
-            wrapper.className = 'blog-wrapper';
+        const blogs = [...collect.querySelectorAll('.blog-box')];
 
-            collect.insertBefore(wrapper, blog);
-        }
+        blogs.forEach((blog, index) => {
+            if (index % 3 === 0) {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'blog-wrapper';
 
-        const wrappers = collect.querySelectorAll('.blog-wrapper');
-        wrappers[wrappers.length - 1].appendChild(blog);
-    });
+                collect.insertBefore(wrapper, blog);
+            }
+
+            const wrappers = collect.querySelectorAll('.blog-wrapper');
+            wrappers[wrappers.length - 1].appendChild(blog);
+        });
+    }
 };
 
 const initStickyShows = () => {
@@ -296,11 +338,9 @@ const initStickyShows = () => {
 
     const updateHeight = () => {
         stickyWrappers.forEach((wrapper) => {
-            const childsCards = wrapper.querySelectorAll('.js-sticky-box');
+            const cards = wrapper.querySelectorAll('.js-sticky-box');
 
-            if (!childsCards.length) return;
-
-            const totalHeight = [...childsCards].reduce((sum, card) => {
+            const totalHeight = [...cards].reduce((sum, card) => {
                 return sum + card.offsetHeight;
             }, 0);
 
@@ -310,13 +350,15 @@ const initStickyShows = () => {
 
     updateHeight();
 
-    let resizeTimeout;
+    const observer = new ResizeObserver(updateHeight);
 
-    window.addEventListener('resize', () => {
-        clearTimeout(resizeTimeout);
-
-        resizeTimeout = setTimeout(updateHeight, 100);
+    stickyWrappers.forEach((wrapper) => {
+        wrapper.querySelectorAll('.js-sticky-box').forEach((card) => {
+            observer.observe(card);
+        });
     });
+
+    window.addEventListener('resize', updateHeight);
 };
 
 const initLocationTabs = () => {
@@ -430,7 +472,28 @@ const initVideoPlayer = () => {
     });
 };
 
+const initAnchors = () => {
+    const parent = document.querySelector('.js-anchor-parent');
+    if (!parent) return;
+
+    const childs = parent.querySelectorAll('.js-anchor-child');
+    if (!childs.length) return;
+
+    childs.forEach((child) => {
+        child.addEventListener('click', () => {
+            childs.forEach((child) => child.classList.remove('is-active'));
+            child.classList.add('is-active');
+            child.scrollIntoView({
+                behavior: 'smooth',
+                inline: 'start',
+                block: 'nearest',
+            });
+        });
+    });
+};
+
 document.addEventListener('DOMContentLoaded', () => {
+    initAsideMenu();
     initBGParallax();
     initVideoAutoplay();
     initHeader();
@@ -439,13 +502,37 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('load', initMarqueesSlider);
     initSimpleSliders({
         root: '.js-craft-slider',
-        slideCount: 3,
-        gap: 24,
+        breakpoints: {
+            0: {
+                slidesPerView: 1,
+                spaceBetween: 8,
+            },
+            768: {
+                slidesPerView: 2,
+                spaceBetween: 18,
+            },
+            992: {
+                slidesPerView: 3,
+                spaceBetween: 24,
+            },
+        },
     });
     initSimpleSliders({
         root: '.js-clients-slider',
         slideCount: 3,
         gap: 0,
+        breakpoints: {
+            0: {
+                slidesPerView: 1,
+            },
+            768: {
+                slidesPerView: 2,
+            },
+            992: {
+                slidesPerView: 3,
+                spaceBetween: 0,
+            },
+        },
     });
     initSimpleSliders({
         root: '.js-process-slider',
@@ -463,4 +550,5 @@ document.addEventListener('DOMContentLoaded', () => {
     initLocationTabs();
     initGiftForm();
     initVideoPlayer();
+    initAnchors();
 });

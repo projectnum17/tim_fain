@@ -29,6 +29,10 @@
                     <img src="./assets/images/icons/logo-header.svg" alt="Logo">
                     <img src="./assets/images/icons/logo-sm.svg" alt="Logo">
                 </a>
+                <button type="button" class="header__burger js-menu-open">
+                    <span></span>
+                    <span></span>
+                </button>
                 <nav class="header__nav">
                     <ul class="nav-block">
                         <li>
@@ -73,6 +77,18 @@
                                 <span>FAQ</span>
                             </a>
                         </li>
+                        <li>
+                            <a href="#!"> <!-- is-active -->
+                                <span>Блог</span>
+                                <span>Блог</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#!"> <!-- is-active -->
+                                <span>Контакти</span>
+                                <span>Контакти</span>
+                            </a>
+                        </li>
                     </ul>
                 </nav>
                 <div class="header__panel">
@@ -94,7 +110,7 @@
                         <svg>
                             <use href="./assets/images/icons/svg/sprite.svg#icoCall"></use>
                         </svg>
-                        +38 066 976 6042
+                        <span>+38 066 976 6042</span>
                     </a>
                     <ul class="header__lang">
                         <li>
@@ -156,49 +172,56 @@
                 </div>
             </section>
             <section class="portfolio">
-                <div class="anchor-block">
+                <div class="anchor-block js-anchor-parent">
                     <div class="container">
-                        <a class="anchor-block__item" href="javascript: void(0)">Костюм-двійка</a>
-                        <a class="anchor-block__item" href="javascript: void(0)">Піджак</a>
-                        <a class="anchor-block__item" href="javascript: void(0)">Брюки</a>
-                        <a class="anchor-block__item" href="javascript: void(0)">Жилет</a>
-                        <a class="anchor-block__item" href="javascript: void(0)">Пальто / Тренч</a>
-                        <a class="anchor-block__item" href="javascript: void(0)">Сорочка</a>
-                        <a class="anchor-block__item" href="javascript: void(0)">Поло / Футболка</a>
+                        <div class="anchor-block__scroll">
+                            <a class="anchor-block__item js-anchor-child" href="javascript: void(0)">Костюм-двійка</a>
+                            <a class="anchor-block__item js-anchor-child" href="javascript: void(0)">Піджак</a>
+                            <a class="anchor-block__item js-anchor-child" href="javascript: void(0)">Брюки</a>
+                            <a class="anchor-block__item js-anchor-child" href="javascript: void(0)">Жилет</a>
+                            <a class="anchor-block__item js-anchor-child" href="javascript: void(0)">Пальто / Тренч</a>
+                            <a class="anchor-block__item js-anchor-child" href="javascript: void(0)">Сорочка</a>
+                            <a class="anchor-block__item js-anchor-child" href="javascript: void(0)">Поло / Футболка</a>
+                        </div>
                     </div>
                 </div>
                 <div class="portfolio__list bg-warm">
                     <div class="container">
                         <div class="portfolio-box">
-                            <div class="portfolio-box__gallery ui-border slider-block js-portfolio-slider">
-                                <div class="portfolio-box__slider swiper">
-                                    <div class="portfolio-box__wrapper swiper-wrapper">
-                                        <div class="portfolio-box__slide swiper-slide">
-                                            <div class="portfolio-box__pic">
-                                                <img loading="lazy" decoding="async" src="./assets/images/port_prev_1.jpg" alt="Picture" />
+                            <div class="portfolio-box__shows">
+                                <div class="portfolio-box__gallery ui-border slider-block js-portfolio-slider">
+                                    <div class="portfolio-box__slider swiper">
+                                        <div class="portfolio-box__wrapper swiper-wrapper">
+                                            <div class="portfolio-box__slide swiper-slide">
+                                                <div class="portfolio-box__pic">
+                                                    <img loading="lazy" decoding="async" src="./assets/images/port_prev_1.jpg" alt="Picture" />
+                                                </div>
                                             </div>
-                                        </div>
-                                        <div class="portfolio-box__slide swiper-slide">
-                                            <div class="portfolio-box__pic">
-                                                <img loading="lazy" decoding="async" src="./assets/images/port_prev_2.jpg" alt="Picture" />
+                                            <div class="portfolio-box__slide swiper-slide">
+                                                <div class="portfolio-box__pic">
+                                                    <img loading="lazy" decoding="async" src="./assets/images/port_prev_2.jpg" alt="Picture" />
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
+                                    <button type="button" class="nav-btn nav-btn--blur nav-btn--prev js-nav-prev">
+                                        <div class="nav-btn__arrow">
+                                            <svg>
+                                                <use href="./assets/images/icons/svg/sprite.svg#icoArrowL"></use>
+                                            </svg>
+                                        </div>
+                                    </button>
+                                    <button type="button" class="nav-btn nav-btn--blur nav-btn--next js-nav-next">
+                                        <div class="nav-btn__arrow">
+                                            <svg>
+                                                <use href="./assets/images/icons/svg/sprite.svg#icoArrowR"></use>
+                                            </svg>
+                                        </div>
+                                    </button>
                                 </div>
-                                <button type="button" class="nav-btn nav-btn--blur nav-btn--prev js-nav-prev">
-                                    <div class="nav-btn__arrow">
-                                        <svg>
-                                            <use href="./assets/images/icons/svg/sprite.svg#icoArrowL"></use>
-                                        </svg>
-                                    </div>
-                                </button>
-                                <button type="button" class="nav-btn nav-btn--blur nav-btn--next js-nav-next">
-                                    <div class="nav-btn__arrow">
-                                        <svg>
-                                            <use href="./assets/images/icons/svg/sprite.svg#icoArrowR"></use>
-                                        </svg>
-                                    </div>
-                                </button>
+                                <div class="portfolio-box__preview laptop--visible">
+                                    <img loading="lazy" decoding="async" src="./assets/images/port_sm_1.jpg" alt="Picture" />
+                                </div>
                             </div>
                             <div class="portfolio-box__details">
                                 <div class="portfolio-box__description">
@@ -225,41 +248,46 @@
                                         <span>Записатись на зустріч</span>
                                     </a>
                                 </div>
-                                <div class="portfolio-box__preview">
+                                <div class="portfolio-box__preview laptop--hidden">
                                     <img loading="lazy" decoding="async" src="./assets/images/port_sm_1.jpg" alt="Picture" />
                                 </div>
                             </div>
                         </div>
                         <div class="portfolio-box">
-                            <div class="portfolio-box__gallery ui-border slider-block js-portfolio-slider">
-                                <div class="portfolio-box__slider swiper">
-                                    <div class="portfolio-box__wrapper swiper-wrapper">
-                                        <div class="portfolio-box__slide swiper-slide">
-                                            <div class="portfolio-box__pic">
-                                                <img loading="lazy" decoding="async" src="./assets/images/port_prev_3.jpg" alt="Picture" />
+                            <div class="portfolio-box__shows">
+                                <div class="portfolio-box__gallery ui-border slider-block js-portfolio-slider">
+                                    <div class="portfolio-box__slider swiper">
+                                        <div class="portfolio-box__wrapper swiper-wrapper">
+                                            <div class="portfolio-box__slide swiper-slide">
+                                                <div class="portfolio-box__pic">
+                                                    <img loading="lazy" decoding="async" src="./assets/images/port_prev_3.jpg" alt="Picture" />
+                                                </div>
                                             </div>
-                                        </div>
-                                        <div class="portfolio-box__slide swiper-slide">
-                                            <div class="portfolio-box__pic">
-                                                <img loading="lazy" decoding="async" src="./assets/images/port_prev_2.jpg" alt="Picture" />
+                                            <div class="portfolio-box__slide swiper-slide">
+                                                <div class="portfolio-box__pic">
+                                                    <img loading="lazy" decoding="async" src="./assets/images/port_prev_2.jpg" alt="Picture" />
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
+                                    <button type="button" class="nav-btn nav-btn--blur nav-btn--prev js-nav-prev">
+                                        <div class="nav-btn__arrow">
+                                            <svg>
+                                                <use href="./assets/images/icons/svg/sprite.svg#icoArrowL"></use>
+                                            </svg>
+                                        </div>
+                                    </button>
+                                    <button type="button" class="nav-btn nav-btn--blur nav-btn--next js-nav-next">
+                                        <div class="nav-btn__arrow">
+                                            <svg>
+                                                <use href="./assets/images/icons/svg/sprite.svg#icoArrowR"></use>
+                                            </svg>
+                                        </div>
+                                    </button>
                                 </div>
-                                <button type="button" class="nav-btn nav-btn--blur nav-btn--prev js-nav-prev">
-                                    <div class="nav-btn__arrow">
-                                        <svg>
-                                            <use href="./assets/images/icons/svg/sprite.svg#icoArrowL"></use>
-                                        </svg>
-                                    </div>
-                                </button>
-                                <button type="button" class="nav-btn nav-btn--blur nav-btn--next js-nav-next">
-                                    <div class="nav-btn__arrow">
-                                        <svg>
-                                            <use href="./assets/images/icons/svg/sprite.svg#icoArrowR"></use>
-                                        </svg>
-                                    </div>
-                                </button>
+                                <div class="portfolio-box__preview laptop--visible">
+                                    <img loading="lazy" decoding="async" src="./assets/images/port_sm_2.jpg" alt="Picture" />
+                                </div>
                             </div>
                             <div class="portfolio-box__details">
                                 <div class="portfolio-box__description">
@@ -286,41 +314,46 @@
                                         <span>Записатись на зустріч</span>
                                     </a>
                                 </div>
-                                <div class="portfolio-box__preview">
+                                <div class="portfolio-box__preview laptop--hidden">
                                     <img loading="lazy" decoding="async" src="./assets/images/port_sm_2.jpg" alt="Picture" />
                                 </div>
                             </div>
                         </div>
                         <div class="portfolio-box">
-                            <div class="portfolio-box__gallery ui-border slider-block js-portfolio-slider">
-                                <div class="portfolio-box__slider swiper">
-                                    <div class="portfolio-box__wrapper swiper-wrapper">
-                                        <div class="portfolio-box__slide swiper-slide">
-                                            <div class="portfolio-box__pic">
-                                                <img loading="lazy" decoding="async" src="./assets/images/port_prev_4.jpg" alt="Picture" />
+                            <div class="portfolio-box__shows">
+                                <div class="portfolio-box__gallery ui-border slider-block js-portfolio-slider">
+                                    <div class="portfolio-box__slider swiper">
+                                        <div class="portfolio-box__wrapper swiper-wrapper">
+                                            <div class="portfolio-box__slide swiper-slide">
+                                                <div class="portfolio-box__pic">
+                                                    <img loading="lazy" decoding="async" src="./assets/images/port_prev_4.jpg" alt="Picture" />
+                                                </div>
                                             </div>
-                                        </div>
-                                        <div class="portfolio-box__slide swiper-slide">
-                                            <div class="portfolio-box__pic">
-                                                <img loading="lazy" decoding="async" src="./assets/images/port_prev_2.jpg" alt="Picture" />
+                                            <div class="portfolio-box__slide swiper-slide">
+                                                <div class="portfolio-box__pic">
+                                                    <img loading="lazy" decoding="async" src="./assets/images/port_prev_2.jpg" alt="Picture" />
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
+                                    <button type="button" class="nav-btn nav-btn--blur nav-btn--prev js-nav-prev">
+                                        <div class="nav-btn__arrow">
+                                            <svg>
+                                                <use href="./assets/images/icons/svg/sprite.svg#icoArrowL"></use>
+                                            </svg>
+                                        </div>
+                                    </button>
+                                    <button type="button" class="nav-btn nav-btn--blur nav-btn--next js-nav-next">
+                                        <div class="nav-btn__arrow">
+                                            <svg>
+                                                <use href="./assets/images/icons/svg/sprite.svg#icoArrowR"></use>
+                                            </svg>
+                                        </div>
+                                    </button>
                                 </div>
-                                <button type="button" class="nav-btn nav-btn--blur nav-btn--prev js-nav-prev">
-                                    <div class="nav-btn__arrow">
-                                        <svg>
-                                            <use href="./assets/images/icons/svg/sprite.svg#icoArrowL"></use>
-                                        </svg>
-                                    </div>
-                                </button>
-                                <button type="button" class="nav-btn nav-btn--blur nav-btn--next js-nav-next">
-                                    <div class="nav-btn__arrow">
-                                        <svg>
-                                            <use href="./assets/images/icons/svg/sprite.svg#icoArrowR"></use>
-                                        </svg>
-                                    </div>
-                                </button>
+                                <div class="portfolio-box__preview laptop--visible">
+                                    <img loading="lazy" decoding="async" src="./assets/images/port_sm_3.jpg" alt="Picture" />
+                                </div>
                             </div>
                             <div class="portfolio-box__details">
                                 <div class="portfolio-box__description">
@@ -347,41 +380,46 @@
                                         <span>Записатись на зустріч</span>
                                     </a>
                                 </div>
-                                <div class="portfolio-box__preview">
+                                <div class="portfolio-box__preview laptop--hidden">
                                     <img loading="lazy" decoding="async" src="./assets/images/port_sm_3.jpg" alt="Picture" />
                                 </div>
                             </div>
                         </div>
                         <div class="portfolio-box">
-                            <div class="portfolio-box__gallery ui-border slider-block js-portfolio-slider">
-                                <div class="portfolio-box__slider swiper">
-                                    <div class="portfolio-box__wrapper swiper-wrapper">
-                                        <div class="portfolio-box__slide swiper-slide">
-                                            <div class="portfolio-box__pic">
-                                                <img loading="lazy" decoding="async" src="./assets/images/port_prev_5.jpg" alt="Picture" />
+                            <div class="portfolio-box__shows">
+                                <div class="portfolio-box__gallery ui-border slider-block js-portfolio-slider">
+                                    <div class="portfolio-box__slider swiper">
+                                        <div class="portfolio-box__wrapper swiper-wrapper">
+                                            <div class="portfolio-box__slide swiper-slide">
+                                                <div class="portfolio-box__pic">
+                                                    <img loading="lazy" decoding="async" src="./assets/images/port_prev_5.jpg" alt="Picture" />
+                                                </div>
                                             </div>
-                                        </div>
-                                        <div class="portfolio-box__slide swiper-slide">
-                                            <div class="portfolio-box__pic">
-                                                <img loading="lazy" decoding="async" src="./assets/images/port_prev_2.jpg" alt="Picture" />
+                                            <div class="portfolio-box__slide swiper-slide">
+                                                <div class="portfolio-box__pic">
+                                                    <img loading="lazy" decoding="async" src="./assets/images/port_prev_2.jpg" alt="Picture" />
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
+                                    <button type="button" class="nav-btn nav-btn--blur nav-btn--prev js-nav-prev">
+                                        <div class="nav-btn__arrow">
+                                            <svg>
+                                                <use href="./assets/images/icons/svg/sprite.svg#icoArrowL"></use>
+                                            </svg>
+                                        </div>
+                                    </button>
+                                    <button type="button" class="nav-btn nav-btn--blur nav-btn--next js-nav-next">
+                                        <div class="nav-btn__arrow">
+                                            <svg>
+                                                <use href="./assets/images/icons/svg/sprite.svg#icoArrowR"></use>
+                                            </svg>
+                                        </div>
+                                    </button>
                                 </div>
-                                <button type="button" class="nav-btn nav-btn--blur nav-btn--prev js-nav-prev">
-                                    <div class="nav-btn__arrow">
-                                        <svg>
-                                            <use href="./assets/images/icons/svg/sprite.svg#icoArrowL"></use>
-                                        </svg>
-                                    </div>
-                                </button>
-                                <button type="button" class="nav-btn nav-btn--blur nav-btn--next js-nav-next">
-                                    <div class="nav-btn__arrow">
-                                        <svg>
-                                            <use href="./assets/images/icons/svg/sprite.svg#icoArrowR"></use>
-                                        </svg>
-                                    </div>
-                                </button>
+                                <div class="portfolio-box__preview laptop--visible">
+                                    <img loading="lazy" decoding="async" src="./assets/images/port_sm_4.jpg" alt="Picture" />
+                                </div>
                             </div>
                             <div class="portfolio-box__details">
                                 <div class="portfolio-box__description">
@@ -408,41 +446,46 @@
                                         <span>Записатись на зустріч</span>
                                     </a>
                                 </div>
-                                <div class="portfolio-box__preview">
+                                <div class="portfolio-box__preview laptop--hidden">
                                     <img loading="lazy" decoding="async" src="./assets/images/port_sm_4.jpg" alt="Picture" />
                                 </div>
                             </div>
                         </div>
                         <div class="portfolio-box">
-                            <div class="portfolio-box__gallery ui-border slider-block js-portfolio-slider">
-                                <div class="portfolio-box__slider swiper">
-                                    <div class="portfolio-box__wrapper swiper-wrapper">
-                                        <div class="portfolio-box__slide swiper-slide">
-                                            <div class="portfolio-box__pic">
-                                                <img loading="lazy" decoding="async" src="./assets/images/port_prev_6.jpg" alt="Picture" />
+                            <div class="portfolio-box__shows">
+                                <div class="portfolio-box__gallery ui-border slider-block js-portfolio-slider">
+                                    <div class="portfolio-box__slider swiper">
+                                        <div class="portfolio-box__wrapper swiper-wrapper">
+                                            <div class="portfolio-box__slide swiper-slide">
+                                                <div class="portfolio-box__pic">
+                                                    <img loading="lazy" decoding="async" src="./assets/images/port_prev_6.jpg" alt="Picture" />
+                                                </div>
                                             </div>
-                                        </div>
-                                        <div class="portfolio-box__slide swiper-slide">
-                                            <div class="portfolio-box__pic">
-                                                <img loading="lazy" decoding="async" src="./assets/images/port_prev_2.jpg" alt="Picture" />
+                                            <div class="portfolio-box__slide swiper-slide">
+                                                <div class="portfolio-box__pic">
+                                                    <img loading="lazy" decoding="async" src="./assets/images/port_prev_2.jpg" alt="Picture" />
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
+                                    <button type="button" class="nav-btn nav-btn--blur nav-btn--prev js-nav-prev">
+                                        <div class="nav-btn__arrow">
+                                            <svg>
+                                                <use href="./assets/images/icons/svg/sprite.svg#icoArrowL"></use>
+                                            </svg>
+                                        </div>
+                                    </button>
+                                    <button type="button" class="nav-btn nav-btn--blur nav-btn--next js-nav-next">
+                                        <div class="nav-btn__arrow">
+                                            <svg>
+                                                <use href="./assets/images/icons/svg/sprite.svg#icoArrowR"></use>
+                                            </svg>
+                                        </div>
+                                    </button>
                                 </div>
-                                <button type="button" class="nav-btn nav-btn--blur nav-btn--prev js-nav-prev">
-                                    <div class="nav-btn__arrow">
-                                        <svg>
-                                            <use href="./assets/images/icons/svg/sprite.svg#icoArrowL"></use>
-                                        </svg>
-                                    </div>
-                                </button>
-                                <button type="button" class="nav-btn nav-btn--blur nav-btn--next js-nav-next">
-                                    <div class="nav-btn__arrow">
-                                        <svg>
-                                            <use href="./assets/images/icons/svg/sprite.svg#icoArrowR"></use>
-                                        </svg>
-                                    </div>
-                                </button>
+                                <div class="portfolio-box__preview laptop--visible">
+                                    <img loading="lazy" decoding="async" src="./assets/images/port_sm_5.jpg" alt="Picture" />
+                                </div>
                             </div>
                             <div class="portfolio-box__details">
                                 <div class="portfolio-box__description">
@@ -469,41 +512,46 @@
                                         <span>Записатись на зустріч</span>
                                     </a>
                                 </div>
-                                <div class="portfolio-box__preview">
+                                <div class="portfolio-box__preview laptop--hidden">
                                     <img loading="lazy" decoding="async" src="./assets/images/port_sm_5.jpg" alt="Picture" />
                                 </div>
                             </div>
                         </div>
                         <div class="portfolio-box">
-                            <div class="portfolio-box__gallery ui-border slider-block js-portfolio-slider">
-                                <div class="portfolio-box__slider swiper">
-                                    <div class="portfolio-box__wrapper swiper-wrapper">
-                                        <div class="portfolio-box__slide swiper-slide">
-                                            <div class="portfolio-box__pic">
-                                                <img loading="lazy" decoding="async" src="./assets/images/port_prev_7.jpg" alt="Picture" />
+                            <div class="portfolio-box__shows">
+                                <div class="portfolio-box__gallery ui-border slider-block js-portfolio-slider">
+                                    <div class="portfolio-box__slider swiper">
+                                        <div class="portfolio-box__wrapper swiper-wrapper">
+                                            <div class="portfolio-box__slide swiper-slide">
+                                                <div class="portfolio-box__pic">
+                                                    <img loading="lazy" decoding="async" src="./assets/images/port_prev_7.jpg" alt="Picture" />
+                                                </div>
                                             </div>
-                                        </div>
-                                        <div class="portfolio-box__slide swiper-slide">
-                                            <div class="portfolio-box__pic">
-                                                <img loading="lazy" decoding="async" src="./assets/images/port_prev_2.jpg" alt="Picture" />
+                                            <div class="portfolio-box__slide swiper-slide">
+                                                <div class="portfolio-box__pic">
+                                                    <img loading="lazy" decoding="async" src="./assets/images/port_prev_2.jpg" alt="Picture" />
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
+                                    <button type="button" class="nav-btn nav-btn--blur nav-btn--prev js-nav-prev">
+                                        <div class="nav-btn__arrow">
+                                            <svg>
+                                                <use href="./assets/images/icons/svg/sprite.svg#icoArrowL"></use>
+                                            </svg>
+                                        </div>
+                                    </button>
+                                    <button type="button" class="nav-btn nav-btn--blur nav-btn--next js-nav-next">
+                                        <div class="nav-btn__arrow">
+                                            <svg>
+                                                <use href="./assets/images/icons/svg/sprite.svg#icoArrowR"></use>
+                                            </svg>
+                                        </div>
+                                    </button>
                                 </div>
-                                <button type="button" class="nav-btn nav-btn--blur nav-btn--prev js-nav-prev">
-                                    <div class="nav-btn__arrow">
-                                        <svg>
-                                            <use href="./assets/images/icons/svg/sprite.svg#icoArrowL"></use>
-                                        </svg>
-                                    </div>
-                                </button>
-                                <button type="button" class="nav-btn nav-btn--blur nav-btn--next js-nav-next">
-                                    <div class="nav-btn__arrow">
-                                        <svg>
-                                            <use href="./assets/images/icons/svg/sprite.svg#icoArrowR"></use>
-                                        </svg>
-                                    </div>
-                                </button>
+                                <div class="portfolio-box__preview laptop--visible">
+                                    <img loading="lazy" decoding="async" src="./assets/images/port_sm_6.jpg" alt="Picture" />
+                                </div>
                             </div>
                             <div class="portfolio-box__details">
                                 <div class="portfolio-box__description">
@@ -530,41 +578,46 @@
                                         <span>Записатись на зустріч</span>
                                     </a>
                                 </div>
-                                <div class="portfolio-box__preview">
+                                <div class="portfolio-box__preview laptop--hidden">
                                     <img loading="lazy" decoding="async" src="./assets/images/port_sm_6.jpg" alt="Picture" />
                                 </div>
                             </div>
                         </div>
                         <div class="portfolio-box">
-                            <div class="portfolio-box__gallery ui-border slider-block js-portfolio-slider">
-                                <div class="portfolio-box__slider swiper">
-                                    <div class="portfolio-box__wrapper swiper-wrapper">
-                                        <div class="portfolio-box__slide swiper-slide">
-                                            <div class="portfolio-box__pic">
-                                                <img loading="lazy" decoding="async" src="./assets/images/port_prev_7.jpg" alt="Picture" />
+                            <div class="portfolio-box__shows">
+                                <div class="portfolio-box__gallery ui-border slider-block js-portfolio-slider">
+                                    <div class="portfolio-box__slider swiper">
+                                        <div class="portfolio-box__wrapper swiper-wrapper">
+                                            <div class="portfolio-box__slide swiper-slide">
+                                                <div class="portfolio-box__pic">
+                                                    <img loading="lazy" decoding="async" src="./assets/images/port_prev_7.jpg" alt="Picture" />
+                                                </div>
                                             </div>
-                                        </div>
-                                        <div class="portfolio-box__slide swiper-slide">
-                                            <div class="portfolio-box__pic">
-                                                <img loading="lazy" decoding="async" src="./assets/images/port_prev_2.jpg" alt="Picture" />
+                                            <div class="portfolio-box__slide swiper-slide">
+                                                <div class="portfolio-box__pic">
+                                                    <img loading="lazy" decoding="async" src="./assets/images/port_prev_2.jpg" alt="Picture" />
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
+                                    <button type="button" class="nav-btn nav-btn--blur nav-btn--prev js-nav-prev">
+                                        <div class="nav-btn__arrow">
+                                            <svg>
+                                                <use href="./assets/images/icons/svg/sprite.svg#icoArrowL"></use>
+                                            </svg>
+                                        </div>
+                                    </button>
+                                    <button type="button" class="nav-btn nav-btn--blur nav-btn--next js-nav-next">
+                                        <div class="nav-btn__arrow">
+                                            <svg>
+                                                <use href="./assets/images/icons/svg/sprite.svg#icoArrowR"></use>
+                                            </svg>
+                                        </div>
+                                    </button>
                                 </div>
-                                <button type="button" class="nav-btn nav-btn--blur nav-btn--prev js-nav-prev">
-                                    <div class="nav-btn__arrow">
-                                        <svg>
-                                            <use href="./assets/images/icons/svg/sprite.svg#icoArrowL"></use>
-                                        </svg>
-                                    </div>
-                                </button>
-                                <button type="button" class="nav-btn nav-btn--blur nav-btn--next js-nav-next">
-                                    <div class="nav-btn__arrow">
-                                        <svg>
-                                            <use href="./assets/images/icons/svg/sprite.svg#icoArrowR"></use>
-                                        </svg>
-                                    </div>
-                                </button>
+                                <div class="portfolio-box__preview laptop--visible">
+                                    <img loading="lazy" decoding="async" src="./assets/images/port_sm_7.jpg" alt="Picture" />
+                                </div>
                             </div>
                             <div class="portfolio-box__details">
                                 <div class="portfolio-box__description">
@@ -591,7 +644,7 @@
                                         <span>Записатись на зустріч</span>
                                     </a>
                                 </div>
-                                <div class="portfolio-box__preview">
+                                <div class="portfolio-box__preview laptop--hidden">
                                     <img loading="lazy" decoding="async" src="./assets/images/port_sm_7.jpg" alt="Picture" />
                                 </div>
                             </div>
@@ -713,8 +766,13 @@
                             </a>
                         </div>
                     </div>
+                    <div class="cta-block mobile--visible">
+                        <a href="javascript: void(0)" class="cta js-meet-trigger">
+                            <span>Записатись на зустріч</span>
+                        </a>
+                    </div>
                 </div>
-                <div class="cta-block">
+                <div class="cta-block mobile--hidden">
                     <a href="javascript: void(0)" class="cta js-meet-trigger">
                         <span>Записатись на зустріч</span>
                     </a>
@@ -741,6 +799,127 @@
                 </div>
             </div>
         </footer>
+        <div class="aside-menu js-aside-menu">
+            <div class="aside-menu__wrapper js-aside-wrapper">
+                <button type="button" class="aside-menu__close js-menu-close">
+                    <svg>
+                        <use href="./assets/images/icons/svg/sprite.svg#icoClose"></use>
+                    </svg>
+                </button>
+                <a href="index.html" class="aside-menu__logo">
+                    <img loading="lazy" decoding="async" src="./assets/images/icons/logo-lg.svg" alt="Logo" />
+                </a>
+                <ul class="nav-block">
+                    <li>
+                        <a href="#!">
+                            <!-- is-active -->
+                            <span>Про нас</span>
+                            <span>Про нас</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#!">
+                            <!-- is-active -->
+                            <span>Ательє</span>
+                            <span>Ательє</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#!">
+                            <!-- is-active -->
+                            <span>Прайс</span>
+                            <span>Прайс</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#!">
+                            <!-- is-active -->
+                            <span>Сервіс</span>
+                            <span>Сервіс</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#!">
+                            <!-- is-active -->
+                            <span>Gift card</span>
+                            <span>Gift card</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#!">
+                            <!-- is-active -->
+                            <span>Trunk show</span>
+                            <span>Trunk show</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#!">
+                            <!-- is-active -->
+                            <span>FAQ</span>
+                            <span>FAQ</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#!">
+                            <!-- is-active -->
+                            <span>Блог</span>
+                            <span>Блог</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#!">
+                            <!-- is-active -->
+                            <span>Контакти</span>
+                            <span>Контакти</span>
+                        </a>
+                    </li>
+                </ul>
+                <div class="aside-menu__foot">
+                    <ul class="aside-menu__lang">
+                        <li>
+                            <a href="javascript: void(0)" class="is-active">
+                                <span>UA</span>
+                                <span>UA</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="javascript: void(0)">
+                                <span>EN</span>
+                                <span>EN</span>
+                            </a>
+                        </li>
+                    </ul>
+                    <ul class="aside-menu__soc">
+                        <li>
+                            <a target="_blank" href="javascript: void(0)">
+                                <svg>
+                                    <use href="./assets/images/icons/svg/sprite.svg#icoInstW"></use>
+                                </svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a target="_blank" href="javascript: void(0)">
+                                <svg>
+                                    <use href="./assets/images/icons/svg/sprite.svg#icoTelegramW"></use>
+                                </svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a target="_blank" href="javascript: void(0)">
+                                <svg>
+                                    <use href="./assets/images/icons/svg/sprite.svg#icoFacebookW"></use>
+                                </svg>
+                            </a>
+                        </li>
+                    </ul>
+                    <div class="cta-block">
+                        <a href="javascript: void(0)" class="cta js-meet-trigger">
+                            <span>Записатись</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
     </body>
 
 </html>

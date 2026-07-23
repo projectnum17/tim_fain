@@ -29,6 +29,10 @@
                     <img src="./assets/images/icons/logo-header.svg" alt="Logo">
                     <img src="./assets/images/icons/logo-sm.svg" alt="Logo">
                 </a>
+                <button type="button" class="header__burger js-menu-open">
+                    <span></span>
+                    <span></span>
+                </button>
                 <nav class="header__nav">
                     <ul class="nav-block">
                         <li>
@@ -73,6 +77,18 @@
                                 <span>FAQ</span>
                             </a>
                         </li>
+                        <li>
+                            <a href="#!"> <!-- is-active -->
+                                <span>Блог</span>
+                                <span>Блог</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#!"> <!-- is-active -->
+                                <span>Контакти</span>
+                                <span>Контакти</span>
+                            </a>
+                        </li>
                     </ul>
                 </nav>
                 <div class="header__panel">
@@ -94,7 +110,7 @@
                         <svg>
                             <use href="./assets/images/icons/svg/sprite.svg#icoCall"></use>
                         </svg>
-                        +38 066 976 6042
+                        <span>+38 066 976 6042</span>
                     </a>
                     <ul class="header__lang">
                         <li>
@@ -204,14 +220,16 @@
                         <div class="story__pic">
                             <img loading="lazy" decoding="async" src="./assets/images/story_2.jpg" alt="Picture">
                         </div>
-                        <div class="story__txts">
-                            <h3>
-                                Сьогодні Sartoria Fain — це результат цієї стратегії: поєднання вікових традицій Савіл-Роу та Неаполя з сучасним розумінням динаміки життя лідера.
-                            </h3>
+                        <div class="story__wrapper">
+                            <div class="story__txts">
+                                <h3>
+                                    Сьогодні Sartoria Fain — це результат цієї стратегії: поєднання вікових традицій Савіл-Роу та Неаполя з сучасним розумінням динаміки життя лідера.
+                                </h3>
+                            </div>
+                            <a href="javascript: void(0)" class="link-secondary">
+                                Наші ательє
+                            </a>
                         </div>
-                        <a href="javascript: void(0)" class="link-secondary">
-                            Наші ательє
-                        </a>
                     </div>
                 </div>
             </section>
@@ -239,12 +257,14 @@
                             Нещодавно Sartoria Fain отримала найвищу оцінку від інтелектуальної еліти чоловічого стилю. <a href="javascript: void(0)">У свіжому матеріалі</a> найвпливовішого видання Permanent Style культовий експерт та письменник Бернхард Ретцель опублікував звіт про свою «сарторіальну подорож». Головним візуальним акцентом статті став костюм нашого авторства.
                         </p>
                     </div>
-                    <div class="colleagues__pics">
-                        <div class="colleagues__pic">
-                            <img loading="lazy" decoding="async" src="./assets/images/col_1.jpg" alt="Picture">
-                        </div>
-                        <div class="colleagues__pic">
-                            <img loading="lazy" decoding="async" src="./assets/images/col_2.jpg" alt="Picture">
+                    <div class="colleagues__scroll">
+                        <div class="colleagues__pics">
+                            <div class="colleagues__pic">
+                                <img loading="lazy" decoding="async" src="./assets/images/col_1.jpg" alt="Picture">
+                            </div>
+                            <div class="colleagues__pic">
+                                <img loading="lazy" decoding="async" src="./assets/images/col_2.jpg" alt="Picture">
+                            </div>
                         </div>
                     </div>
                     <div class="section-subhead">
@@ -257,6 +277,7 @@
                                 <span>Записатись на зустріч</span>
                             </a>
                         </div>
+
                     </div>
                 </div>
             </section>
@@ -329,30 +350,33 @@
                         Тринадцять років репутації
                     </h2>
                     <div class="reputation__info">
-                        <div class="reputation__pic reputation__pic--lg">
-                            <img loading="lazy" decoding="async" src="./assets/images/rep_1.jpg" alt="Picture">
-                        </div>
-                        <div class="reputation__pic reputation__pic--md">
-                            <img loading="lazy" decoding="async" src="./assets/images/rep_2.jpg" alt="Picture">
+                        <div class="reputation__pics">
+                            <div class="reputation__pic reputation__pic--lg">
+                                <img loading="lazy" decoding="async" src="./assets/images/rep_1.jpg" alt="Picture" />
+                            </div>
+                            <div class="reputation__pic reputation__pic--md">
+                                <img loading="lazy" decoding="async" src="./assets/images/rep_2.jpg" alt="Picture" />
+                            </div>
                         </div>
                         <div class="reputation__history">
                             <div class="reputation__txts">
                                 <p>
-                                    За понад десятиліття роботи в Україні Sartoria Fain стала закритим пунктом призначення для тих,
-                                    чий
-                                    статус не потребує гучних логотипів. Наш досвід — це сотні унікальних архітектурних рішень,
-                                    втілених
-                                    у тканині. Кожен наш костюм— це персоналізований актив, створений для конкретних цілей. 
+                                    За понад десятиліття роботи в Україні Sartoria Fain
+                                    стала закритим пунктом призначення для тих, чий статус
+                                    не потребує гучних логотипів. Наш досвід — це сотні
+                                    унікальних архітектурних рішень, втілених у тканині.
+                                    Кожен наш костюм— це персоналізований актив, створений
+                                    для конкретних цілей. 
                                 </p>
                                 <p>
-                                    Від інтелектуальної еліти до лідерів думок Серед наших клієнтів — люди, які керують процесами:
-                                    від
-                                    представників дипломатичного корпусу та великого бізнесу до знакових постатей культури та медіа.
-                                    Ми
-                                    не просто шиємо одяг — ми створюємо середовище, де кожен виріб підкреслює інтелект, силу та
-                                    приналежність до вузького кола професіоналів. Нам довіряють найважливіше — свій візуальний
-                                    авторитет
-                                    у моменти вирішальних перемог.
+                                    Від інтелектуальної еліти до лідерів думок Серед наших
+                                    клієнтів — люди, які керують процесами: від
+                                    представників дипломатичного корпусу та великого бізнесу
+                                    до знакових постатей культури та медіа. Ми не просто
+                                    шиємо одяг — ми створюємо середовище, де кожен виріб
+                                    підкреслює інтелект, силу та приналежність до вузького
+                                    кола професіоналів. Нам довіряють найважливіше — свій
+                                    візуальний авторитет у моменти вирішальних перемог.
                                 </p>
                             </div>
                             <a href="javascript: void(0)" class="link-secondary">
@@ -557,6 +581,7 @@
                                 <span>Записатись на зустріч</span>
                             </a>
                         </div>
+
                     </div>
                 </div>
             </section>
@@ -566,13 +591,13 @@
                         <h2 class="section-title">
                             Блог Sartoria
                         </h2>
-                        <a href="javascript: void(0)" class="link-secondary">
+                        <a href="javascript: void(0)" class="link-secondary mobile--hidden">
                             Дивитись Більше
                         </a>
                     </div>
                     <div class="news__collect">
-                        <a href="javascript: void(0)" class="blog-box ui-border">
-                            <div class="blog-box__pic">
+                        <a href="javascript: void(0)" class="blog-box">
+                            <div class="blog-box__pic ui-border">
                                 <img src="./assets/images/blog_1.jpg" alt="Picture">
                             </div>
                             <div class="blog-box__footer">
@@ -589,8 +614,8 @@
                                 </div>
                             </div>
                         </a>
-                        <a href="javascript: void(0)" class="blog-box ui-border">
-                            <div class="blog-box__pic">
+                        <a href="javascript: void(0)" class="blog-box">
+                            <div class="blog-box__pic ui-border">
                                 <img src="./assets/images/blog_2.jpg" alt="Picture">
                             </div>
                             <div class="blog-box__footer">
@@ -607,8 +632,8 @@
                                 </div>
                             </div>
                         </a>
-                        <a href="javascript: void(0)" class="blog-box ui-border">
-                            <div class="blog-box__pic">
+                        <a href="javascript: void(0)" class="blog-box">
+                            <div class="blog-box__pic ui-border">
                                 <img src="./assets/images/blog_3.jpg" alt="Picture">
                             </div>
                             <div class="blog-box__footer">
@@ -626,6 +651,9 @@
                             </div>
                         </a>
                     </div>
+                    <a href="javascript: void(0)" class="link-secondary mobile--visible">
+                        Дивитись Більше
+                    </a>
                 </div>
             </section>
         </main>
@@ -742,8 +770,13 @@
                             </a>
                         </div>
                     </div>
+                    <div class="cta-block mobile--visible">
+                        <a href="javascript: void(0)" class="cta js-meet-trigger">
+                            <span>Записатись на зустріч</span>
+                        </a>
+                    </div>
                 </div>
-                <div class="cta-block">
+                <div class="cta-block mobile--hidden">
                     <a href="javascript: void(0)" class="cta js-meet-trigger">
                         <span>Записатись на зустріч</span>
                     </a>
@@ -770,6 +803,127 @@
                 </div>
             </div>
         </footer>
+        <div class="aside-menu js-aside-menu">
+            <div class="aside-menu__wrapper js-aside-wrapper">
+                <button type="button" class="aside-menu__close js-menu-close">
+                    <svg>
+                        <use href="./assets/images/icons/svg/sprite.svg#icoClose"></use>
+                    </svg>
+                </button>
+                <a href="index.html" class="aside-menu__logo">
+                    <img loading="lazy" decoding="async" src="./assets/images/icons/logo-lg.svg" alt="Logo" />
+                </a>
+                <ul class="nav-block">
+                    <li>
+                        <a href="#!">
+                            <!-- is-active -->
+                            <span>Про нас</span>
+                            <span>Про нас</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#!">
+                            <!-- is-active -->
+                            <span>Ательє</span>
+                            <span>Ательє</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#!">
+                            <!-- is-active -->
+                            <span>Прайс</span>
+                            <span>Прайс</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#!">
+                            <!-- is-active -->
+                            <span>Сервіс</span>
+                            <span>Сервіс</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#!">
+                            <!-- is-active -->
+                            <span>Gift card</span>
+                            <span>Gift card</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#!">
+                            <!-- is-active -->
+                            <span>Trunk show</span>
+                            <span>Trunk show</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#!">
+                            <!-- is-active -->
+                            <span>FAQ</span>
+                            <span>FAQ</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#!">
+                            <!-- is-active -->
+                            <span>Блог</span>
+                            <span>Блог</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#!">
+                            <!-- is-active -->
+                            <span>Контакти</span>
+                            <span>Контакти</span>
+                        </a>
+                    </li>
+                </ul>
+                <div class="aside-menu__foot">
+                    <ul class="aside-menu__lang">
+                        <li>
+                            <a href="javascript: void(0)" class="is-active">
+                                <span>UA</span>
+                                <span>UA</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="javascript: void(0)">
+                                <span>EN</span>
+                                <span>EN</span>
+                            </a>
+                        </li>
+                    </ul>
+                    <ul class="aside-menu__soc">
+                        <li>
+                            <a target="_blank" href="javascript: void(0)">
+                                <svg>
+                                    <use href="./assets/images/icons/svg/sprite.svg#icoInstW"></use>
+                                </svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a target="_blank" href="javascript: void(0)">
+                                <svg>
+                                    <use href="./assets/images/icons/svg/sprite.svg#icoTelegramW"></use>
+                                </svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a target="_blank" href="javascript: void(0)">
+                                <svg>
+                                    <use href="./assets/images/icons/svg/sprite.svg#icoFacebookW"></use>
+                                </svg>
+                            </a>
+                        </li>
+                    </ul>
+                    <div class="cta-block">
+                        <a href="javascript: void(0)" class="cta js-meet-trigger">
+                            <span>Записатись</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
     </body>
 
 </html>
