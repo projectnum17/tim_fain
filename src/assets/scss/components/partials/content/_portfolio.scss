@@ -5,16 +5,25 @@
 .portfolio {
     &__list {
         padding-block: rem(70px) rem(200px);
+        @include media('laptop') {
+            padding-block: calc(var(--section_gap) / 2) var(--section_gap);
+        }
 
         .container {
             display: flex;
             flex-direction: column;
             gap: rem(104px);
+            @include media('laptop') {
+                gap: rem(56px);
+            }
         }
 
         .portfolio-box {
             &:nth-child(even) {
                 flex-direction: row-reverse;
+                @include media('laptop') {
+                    flex-direction: column;
+                }
             }
         }
     }

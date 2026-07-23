@@ -28,15 +28,17 @@ body {
         display: flex;
         width: 100%;
         gap: rem(8px);
+        padding: 0;
     }
 
     &__scroll {
+        padding-inline: var(--container_pdd);
         display: flex;
         gap: rem(8px);
         align-items: center;
         overflow: auto;
         scrollbar-width: none;
-
+        scroll-padding-inline: var(--container_pdd);
         -ms-overflow-style: none;
 
         &::-webkit-scrollbar {
@@ -45,6 +47,9 @@ body {
     }
 
     &__item {
+        width: 100%;
+        flex-shrink: 0;
+        width: max-content;
         padding: rem(8px) rem(16px);
         font: 400 #{rem(20px)} / 100% $ff_accent;
         text-transform: uppercase;

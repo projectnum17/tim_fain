@@ -22,7 +22,8 @@
                     "price": "65 000 ₴ + тканина"
                 }
             ],
-            "preview": "./assets/images/port_sm_1.jpg"
+            "preview": "./assets/images/port_sm_1.jpg",
+            "hiddenPreview": "./assets/images/port_sm_1.jpg"
         },
         {
             "gallery": [
@@ -46,7 +47,8 @@
                     "price": "65 000 ₴ + тканина"
                 }
             ],
-            "preview": "./assets/images/port_sm_2.jpg"
+            "preview": "./assets/images/port_sm_2.jpg",
+            "hiddenPreview": "./assets/images/port_sm_2.jpg"
         },
         {
             "gallery": [
@@ -70,7 +72,8 @@
                     "price": "20 000 ₴ + тканина"
                 }
             ],
-            "preview": "./assets/images/port_sm_3.jpg"
+            "preview": "./assets/images/port_sm_3.jpg",
+            "hiddenPreview": "./assets/images/port_sm_3.jpg"
         },
         {
             "gallery": [
@@ -94,7 +97,8 @@
                     "price": "20 000 ₴ + тканина"
                 }
             ],
-            "preview": "./assets/images/port_sm_4.jpg"
+            "preview": "./assets/images/port_sm_4.jpg",
+            "hiddenPreview": "./assets/images/port_sm_4.jpg"
         },
         {
             "gallery": [
@@ -118,7 +122,8 @@
                     "price": "20 000 ₴ + тканина"
                 }
             ],
-            "preview": "./assets/images/port_sm_5.jpg"
+            "preview": "./assets/images/port_sm_5.jpg",
+            "hiddenPreview": "./assets/images/port_sm_5.jpg"
         },
         {
             "gallery": [
@@ -142,7 +147,8 @@
                     "price": "20 000 ₴ + тканина"
                 }
             ],
-            "preview": "./assets/images/port_sm_6.jpg"
+            "preview": "./assets/images/port_sm_6.jpg",
+            "hiddenPreview": "./assets/images/port_sm_6.jpg"
         },
         {
             "gallery": [
@@ -166,7 +172,8 @@
                     "price": "20 000 ₴ + тканина"
                 }
             ],
-            "preview": "./assets/images/port_sm_7.jpg"
+            "preview": "./assets/images/port_sm_7.jpg",
+            "hiddenPreview": "./assets/images/port_sm_7.jpg"
         }
     ]
 }
