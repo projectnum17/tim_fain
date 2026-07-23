@@ -338,11 +338,9 @@ const initStickyShows = () => {
 
     const updateHeight = () => {
         stickyWrappers.forEach((wrapper) => {
-            const childsCards = wrapper.querySelectorAll('.js-sticky-box');
+            const cards = wrapper.querySelectorAll('.js-sticky-box');
 
-            if (!childsCards.length) return;
-
-            const totalHeight = [...childsCards].reduce((sum, card) => {
+            const totalHeight = [...cards].reduce((sum, card) => {
                 return sum + card.offsetHeight;
             }, 0);
 
@@ -352,13 +350,15 @@ const initStickyShows = () => {
 
     updateHeight();
 
-    let resizeTimeout;
+    const observer = new ResizeObserver(updateHeight);
 
-    window.addEventListener('resize', () => {
-        clearTimeout(resizeTimeout);
-
-        resizeTimeout = setTimeout(updateHeight, 100);
+    stickyWrappers.forEach((wrapper) => {
+        wrapper.querySelectorAll('.js-sticky-box').forEach((card) => {
+            observer.observe(card);
+        });
     });
+
+    window.addEventListener('resize', updateHeight);
 };
 
 const initLocationTabs = () => {

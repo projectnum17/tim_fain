@@ -2,12 +2,19 @@
 @use '../../../base/mixins' as *;
 @use '../../../base/media' as *;
 
+body:has(.header.is-transform) {
+    .value-box {
+        // height: 100vh;
+        // height: 100dvh;
+    }
+}
+
 .value-box {
     background: #f6eee3;
     box-shadow: 0 -1.5px 0 0 #f6eee3;
     @include media('tablet') {
-        height: 100vh;
-        height: 100dvh;
+        height: calc(100vh - #{rem(60px)});
+        height: calc(100dvh - #{rem(60px)});
     }
     .container {
         display: flex;
@@ -23,7 +30,10 @@
     &:not(:last-child) {
         padding-block: rem(56px);
         @include media('tablet') {
-            padding-block: rem(24px);
+            padding-block: rem(24px) 0;
+        }
+        @include media('mobile') {
+            padding: 0;
         }
     }
 
@@ -36,12 +46,19 @@
             flex-direction: row-reverse;
             @include media('tablet') {
                 flex-direction: column;
+                gap: 0;
             }
         }
     }
 
     &:last-child {
         padding-block: rem(56px) 0;
+        @include media('tablet') {
+            padding-block: rem(24px) 0;
+        }
+        @include media('mobile') {
+            padding: 0;
+        }
     }
 
     &__content,
@@ -77,9 +94,6 @@
         }
 
         overflow: auto;
-        @include media('tablet') {
-            // height: 100%;
-        }
     }
 
     &__txts {
@@ -90,8 +104,9 @@
             font-size: rem(18px);
             padding-inline: var(--container_pdd);
         }
-        @include media('tablet') {
+        @include media('mobile') {
             font-size: rem(16px);
+            padding-block: rem(20px) rem(36px);
         }
 
         *:last-child {

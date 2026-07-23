@@ -2,13 +2,30 @@
 @use '../../../base/mixins' as *;
 @use '../../../base/media' as *;
 
+body:has(.header.is-transform) {
+    .process-box {
+        // height: 100vh;
+        // height: 100dvh;
+    }
+}
+
 .process-box {
     counter-increment: processCounter;
     background: #f6eee3;
     box-shadow: 0 -1.5px 0 0 #f6eee3;
+    @include media('tablet') {
+        height: calc(100vh - #{rem(60px)});
+        height: calc(100dvh - #{rem(60px)});
+    }
 
     &:not(:last-child) {
         padding-block: rem(56px);
+        @include media('tablet') {
+            padding-block: rem(24px) 0;
+        }
+        @include media('mobile') {
+            padding: 0;
+        }
     }
 
     &:not(:first-child) {
@@ -17,12 +34,24 @@
 
     &:last-child {
         padding-block: rem(56px) 0;
+        @include media('tablet') {
+            padding-block: rem(24px) 0;
+        }
+        @include media('mobile') {
+            padding: 0;
+        }
     }
 
     .container {
         display: flex;
         justify-content: space-between;
         gap: rem(12px);
+        @include media('tablet') {
+            flex-direction: column;
+            height: 100%;
+            padding: 0;
+            gap: 0;
+        }
     }
 
     .slider-block {
@@ -37,9 +66,15 @@
             &:first-of-type {
                 right: rem(118px);
                 left: auto;
+                @include media('mobile') {
+                    right: rem(80px);
+                }
             }
             &:last-of-type {
                 right: rem(32px);
+                @include media('mobile') {
+                    right: rem(16px);
+                }
             }
         }
     }
@@ -48,6 +83,9 @@
         min-width: 0;
         max-width: rem(996px);
         width: 100%;
+        @include media('tablet') {
+            height: 50%;
+        }
     }
 
     &__content {
@@ -59,6 +97,8 @@
         width: 100%;
         position: relative;
         &::after {
+            z-index: -1;
+            pointer-events: none;
             font: 500 #{rem(633px)} / 100% $ff_accent;
             text-transform: uppercase;
             position: absolute;
@@ -68,6 +108,23 @@
             content: counter(processCounter);
             opacity: 0.2;
             color: #e1c47e;
+            @include media('laptop') {
+                font-size: rem(450px);
+            }
+            @include media('mobile') {
+                font-size: rem(300px);
+                top: 0;
+            }
+        }
+
+        @include media('tablet') {
+            padding-inline: var(--container_pdd);
+            max-width: 100%;
+            padding-block: rem(12px) rem(36px);
+            height: 50%;
+        }
+        @include media('mobile') {
+            padding-block: rem(20px) rem(36px);
         }
     }
 
@@ -80,6 +137,14 @@
         gap: rem(14px);
         margin-bottom: rem(24px);
         color: #cda136;
+        @include media('tablet') {
+            margin-bottom: rem(12px);
+            font-size: rem(28px);
+        }
+        @include media('mobile') {
+            font-size: rem(24px);
+            gap: rem(8px);
+        }
 
         &::after {
             content: counter(processCounter) '.';
@@ -89,10 +154,15 @@
     }
 
     &__pic {
+        height: rem(670px);
         width: 100%;
-        height: 100%;
+        height: 80vh;
+        height: 80dvh;
         aspect-ratio: 996 / 670;
         overflow: hidden;
+        @include media('tablet') {
+            height: 100%;
+        }
 
         img {
             width: 100%;
@@ -121,11 +191,30 @@
         z-index: 2;
         padding: rem(32px) rem(40px);
         color: $c_white;
+        @include media('tablet') {
+            font-size: rem(28px);
+        }
+        @include media('mobile') {
+            padding: rem(0px);
+            font-size: rem(24px);
+            top: rem(20px);
+            left: rem(20px);
+        }
     }
 
     &__txts {
         max-width: rem(589px);
         font: 300 #{rem(20px)} / 160% $ff_base;
+
+        @include media('tablet') {
+            max-width: 100%;
+            font-size: rem(18px);
+        }
+
+        @include media('mobile') {
+            font-size: rem(16px);
+        }
+
         h2,
         h3,
         h4,
@@ -135,6 +224,21 @@
             font: 500 #{rem(57px)} / 100% $ff_accent;
             text-transform: uppercase;
             letter-spacing: 5px;
+            @include media('laptop') {
+                font-size: rem(48px);
+                letter-spacing: 4px;
+            }
+
+            @include media('tablet') {
+                font-size: rem(40px);
+                letter-spacing: 3px;
+            }
+
+            @include media('mobile') {
+                font-size: rem(32px);
+                letter-spacing: 2px;
+                margin: 0 0 rem(18px) 0;
+            }
         }
 
         ol,
@@ -149,7 +253,6 @@
             li {
                 position: relative;
                 padding-left: rem(48px);
-                font: 300 #{rem(20px)} / 160% $ff_base;
 
                 span {
                     font-weight: 500;
@@ -213,11 +316,20 @@
         }
 
         overflow: auto;
+        @include media('tablet') {
+            width: 100%;
+        }
     }
 
     &__details {
         max-height: rem(400px);
         display: flex;
         align-items: center;
+        @include media('tablet') {
+            max-width: 100%;
+        }
+        @include media('mobile') {
+            max-height: rem(200px);
+        }
     }
 }

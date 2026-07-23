@@ -6,6 +6,9 @@ body {
     &:not(:has(.header.is-transform)) {
         .sticky-wrapper__box {
             top: rem(90px);
+            @include media('mobile') {
+                top: rem(64px);
+            }
         }
     }
 }
