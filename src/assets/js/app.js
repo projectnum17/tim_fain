@@ -472,6 +472,26 @@ const initVideoPlayer = () => {
     });
 };
 
+const initAnchors = () => {
+    const parent = document.querySelector('.js-anchor-parent');
+    if (!parent) return;
+
+    const childs = parent.querySelectorAll('.js-anchor-child');
+    if (!childs.length) return;
+
+    childs.forEach((child) => {
+        child.addEventListener('click', () => {
+            childs.forEach((child) => child.classList.remove('is-active'));
+            child.classList.add('is-active');
+            child.scrollIntoView({
+                behavior: 'smooth',
+                inline: 'start',
+                block: 'nearest',
+            });
+        });
+    });
+};
+
 document.addEventListener('DOMContentLoaded', () => {
     initAsideMenu();
     initBGParallax();
@@ -530,4 +550,5 @@ document.addEventListener('DOMContentLoaded', () => {
     initLocationTabs();
     initGiftForm();
     initVideoPlayer();
+    initAnchors();
 });

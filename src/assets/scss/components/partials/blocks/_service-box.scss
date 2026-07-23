@@ -11,12 +11,20 @@
                 calc((100% - #{$container_wdth}) / 2 + var(--container_pdd))
             );
             padding-left: rem(24px);
+            @include media('tablet') {
+                margin-left: 0;
+                padding: 0;
+                padding-inline: var(--container_pdd);
+            }
         }
     }
 
     &:nth-child(even) {
         .container {
             flex-direction: row-reverse;
+            @include media('tablet') {
+                flex-direction: column;
+            }
         }
         .service-box__info {
             margin-right: auto;
@@ -25,12 +33,21 @@
                 calc((100% - #{$container_wdth}) / 2 + var(--container_pdd))
             );
             padding-right: rem(24px);
+            @include media('tablet') {
+                margin-right: 0;
+                padding: 0;
+                padding-inline: var(--container_pdd);
+            }
         }
     }
 
     .container {
         padding: 0;
         display: flex;
+        @include media('tablet') {
+            flex-direction: column;
+            gap: rem(24px);
+        }
     }
 
     &__info {
@@ -39,11 +56,20 @@
         justify-content: center;
         padding-block: rem(110px);
         max-width: rem(720px);
+        @include media('tablet') {
+            max-width: 100%;
+        }
     }
 
     &__txts {
         margin-bottom: rem(48px);
         font: 300 #{rem(20px)} / 160% $ff_base;
+        @include media('tablet') {
+            font-size: rem(18px);
+        }
+        @include media('mobile') {
+            font-size: rem(16px);
+        }
         *:last-child {
             margin-bottom: 0;
         }
@@ -53,6 +79,20 @@
             text-transform: uppercase;
             letter-spacing: 5px;
             margin: 0 0 rem(16px) 0;
+            @include media('laptop') {
+                font-size: rem(48px);
+                letter-spacing: 4px;
+            }
+
+            @include media('tablet') {
+                font-size: rem(40px);
+                letter-spacing: 3px;
+            }
+
+            @include media('mobile') {
+                font-size: rem(32px);
+                letter-spacing: 2px;
+            }
         }
 
         h3,
@@ -73,6 +113,12 @@
 
         p {
             font: 300 #{rem(32px)} / 130% $ff_accent;
+            @include media('tablet') {
+                font-size: rem(24px);
+            }
+            @include media('mobile') {
+                font-size: rem(20px);
+            }
         }
 
         a {
@@ -132,11 +178,20 @@
     &__pic,
     &__info {
         width: 50%;
+        @include media('tablet') {
+            width: 100%;
+        }
     }
 
     &__pic {
         aspect-ratio: 960 / 958;
         overflow: hidden;
+        @include media('tablet') {
+            aspect-ratio: 16 / 9;
+        }
+        @include media('mobile') {
+            aspect-ratio: 1;
+        }
 
         img {
             width: 100%;

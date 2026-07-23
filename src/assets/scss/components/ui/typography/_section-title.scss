@@ -17,7 +17,6 @@
     }
     @include media('mobile') {
         font-size: rem(32px);
-        hyphens: auto;
     }
 
     &--main {

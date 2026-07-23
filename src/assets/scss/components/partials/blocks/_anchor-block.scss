@@ -19,13 +19,29 @@ body {
     padding-block: rem(8px);
     background: $c_white;
     @include transitions(0.5s, cubic-bezier(0.768, 0.304, 0.496, 0.884));
+    @include media('mobile') {
+        top: rem(63px);
+    }
 
     .container {
         justify-content: center;
         display: flex;
         width: 100%;
-        align-items: center;
         gap: rem(8px);
+    }
+
+    &__scroll {
+        display: flex;
+        gap: rem(8px);
+        align-items: center;
+        overflow: auto;
+        scrollbar-width: none;
+
+        -ms-overflow-style: none;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
     }
 
     &__item {
@@ -39,11 +55,20 @@ body {
                 width: 100%;
             }
         }
+        &.is-active {
+            &::after {
+                width: 100%;
+            }
+        }
+        @include media('mobile') {
+            padding: rem(5px) rem(16px);
+            font-size: rem(18px);
+        }
 
         &::after {
             content: '';
             position: absolute;
-            bottom: -2px;
+            bottom: 0;
             width: 0;
             height: 1px;
             left: 0;

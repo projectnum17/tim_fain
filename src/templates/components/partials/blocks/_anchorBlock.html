@@ -1,7 +1,9 @@
-<div class="anchor-block">
+<div class="anchor-block js-anchor-parent">
     <div class="container">
-        {{#each anchors}}
-        <a class="anchor-block__item" href="{{href}}">{{label}}</a>
-        {{/each}}
+        <div class="anchor-block__scroll">
+            {{#each anchors}}
+            <a class="anchor-block__item js-anchor-child" href="{{href}}">{{label}}</a>
+            {{/each}}
+        </div>
     </div>
 </div>
