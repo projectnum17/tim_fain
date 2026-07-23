@@ -5,9 +5,25 @@
 .tour {
     padding-block: var(--section_gap);
 
+    .container {
+        @include media('mobile') {
+            padding: 0;
+        }
+    }
+
     .section-subtitle {
         margin-bottom: rem(56px);
         text-align: center;
+        @include media('mobile') {
+            margin-bottom: rem(24px);
+            padding-inline: var(--container_pdd);
+        }
+    }
+
+    .section-subhead {
+        @include media('mobile') {
+            padding-inline: var(--container_pdd);
+        }
     }
 
     &__boxes {
@@ -16,5 +32,27 @@
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
+        @include media('mobile') {
+            padding-inline: var(--container_pdd);
+            gap: rem(12px);
+            margin-bottom: rem(56px);
+            flex-direction: row;
+            flex-wrap: nowrap;
+            justify-content: flex-start;
+            scroll-snap-type: x mandatory;
+            overflow: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            &::-webkit-scrollbar {
+                display: none;
+            }
+            scroll-padding-inline: var(--container_pdd);
+
+            .tour-box {
+                flex-shrink: 0;
+                max-width: rem(320px);
+                scroll-snap-align: start;
+            }
+        }
     }
 }

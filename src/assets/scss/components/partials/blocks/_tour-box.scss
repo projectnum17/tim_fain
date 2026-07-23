@@ -8,6 +8,10 @@
     max-width: rem(440px);
     width: 100%;
     background: $c_white;
+    @include media('mobile') {
+        padding: rem(12px);
+        max-width: 100%;
+    }
 
     &--disabled {
         pointer-events: none;
@@ -56,6 +60,10 @@
         height: 100%;
         position: relative;
         width: 100%;
+        @include media('mobile') {
+            gap: rem(24px);
+        }
+
         &::after {
             content: '';
             position: absolute;
@@ -88,6 +96,10 @@
             font: 300 #{rem(16px)} / 160% $ff_base;
             color: #000;
             background: #f6eee3;
+            @include media('mobile') {
+                min-height: rem(24px);
+                font-size: rem(14px);
+            }
         }
     }
 

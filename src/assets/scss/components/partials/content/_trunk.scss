@@ -1,6 +1,14 @@
 @use '../../../base/var' as *;
 @use '../../../base/mixins' as *;
 @use '../../../base/media' as *;
+body:has(.header.is-transform) {
+    .trunk__preview {
+        top: rem(30px);
+        @include media('mobile') {
+            top: auto;
+        }
+    }
+}
 
 .trunk {
     padding-block: var(--section_gap);
@@ -10,11 +18,17 @@
         align-items: flex-start;
         justify-content: space-between;
         gap: rem(24px);
+        @include media('mobile') {
+            flex-direction: column;
+        }
     }
 
     .section-heading {
         max-width: rem(960px);
         margin-bottom: rem(89px);
+        @include media('mobile') {
+            margin-bottom: rem(24px);
+        }
     }
 
     &__info {
@@ -22,11 +36,20 @@
         align-items: flex-start;
         justify-content: space-between;
         gap: rem(12px);
+        @include media('desktop') {
+            flex-direction: column;
+        }
     }
 
     &__txts {
         max-width: rem(483px);
         font: 300 #{rem(20px)} / 160% $ff_base;
+        @include media('tablet') {
+            font-size: rem(18px);
+        }
+        @include media('mobile') {
+            font-size: rem(16px);
+        }
         h2,
         h3,
         h4,
@@ -34,6 +57,11 @@
         h6 {
             margin: 0 0 rem(50px) 0;
             font: 300 #{rem(32px)} / 130% $ff_accent;
+            @include media('mobile') {
+                font-size: rem(24px);
+                line-height: 120%;
+                margin-bottom: rem(24px);
+            }
         }
 
         a {
@@ -63,6 +91,20 @@
         aspect-ratio: 560 / 787;
         height: 100%;
         overflow: hidden;
+        @include media('desktop') {
+            max-height: 80vh;
+            max-height: 80dvh;
+            position: sticky;
+            top: rem(120px);
+            @include transitions(
+                0.5s,
+                cubic-bezier(0.768, 0.304, 0.496, 0.884)
+            );
+        }
+        @include media('mobile') {
+            position: relative;
+            top: auto;
+        }
     }
 
     img {
