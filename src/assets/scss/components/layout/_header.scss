@@ -98,7 +98,7 @@
         .header__logo {
             transform: translate3d(-50%, calc(-50% - 20px), 0) scale(0.33);
             @include media('mobile') {
-                transform: translate3d(-50%, calc(-50% - 20px), 0) scale(0.26);
+                transform: translate3d(-50%, calc(-50% - 20px), 0) scale(0.5);
             }
             img {
                 &:first-child {
@@ -175,6 +175,9 @@
         max-width: rem(156px);
         width: 100%;
         @include transitions(0.5s, cubic-bezier(0.768, 0.304, 0.496, 0.884));
+        @include media('mobile') {
+            max-width: rem(90px);
+        }
         img {
             backface-visibility: hidden;
             transform: translate3d(-50%, -50%, 0);
