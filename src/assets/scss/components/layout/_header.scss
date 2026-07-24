@@ -96,22 +96,21 @@
         }
 
         .header__logo {
-            top: 50%;
-            max-width: rem(50px);
+            transform: translate3d(-50%, calc(-50% - 20px), 0) scale(0.33);
+            @include media('mobile') {
+                transform: translate3d(-50%, calc(-50% - 20px), 0) scale(0.26);
+            }
             img {
                 &:first-child {
-                    transform: translate(-50%, -80%);
+                    transform: translate3d(-50%, -80%, 0);
                     opacity: 0;
                     visibility: hidden;
                 }
 
                 &:last-child {
                     opacity: 1;
-                    transform: translate(-50%, -50%);
+                    transform: translate3d(-50%, -50%, 0);
                     visibility: visible;
-                    @include media('mobile') {
-                        max-width: rem(40px);
-                    }
                 }
             }
         }
@@ -166,25 +165,24 @@
     }
 
     &__logo {
+        will-change: top, max-width, transform;
+        backface-visibility: hidden;
+        -webkit-font-smoothing: subpixel-antialiased;
+        transform: translate3d(-50%, -50%, 0);
         position: absolute;
         left: 50%;
         top: 100%;
-        transform: translate(-50%, -50%);
-        max-width: var(--logo-size);
+        max-width: rem(156px);
         width: 100%;
         @include transitions(0.5s, cubic-bezier(0.768, 0.304, 0.496, 0.884));
-        @include media('desktop-lg') {
-            top: 70%;
-        }
-        @include media('mobile') {
-            top: 60%;
-        }
         img {
+            aspect-ratio: 1;
+            backface-visibility: hidden;
+            transform: translate3d(-50%, -50%, 0);
             width: 100%;
             position: absolute;
             top: 50%;
             left: 50%;
-            transform: translate(-50%, -50%);
             @include transitions(
                 0.3s,
                 cubic-bezier(0.768, 0.304, 0.496, 0.884)

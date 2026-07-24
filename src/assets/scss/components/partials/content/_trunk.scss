@@ -2,9 +2,13 @@
 @use '../../../base/mixins' as *;
 @use '../../../base/media' as *;
 body:has(.header.is-transform) {
-    .trunk__preview {
-        top: rem(30px);
-        @include media('mobile') {
+    @include media('desktop') {
+        .trunk__preview {
+            top: rem(30px);
+        }
+    }
+    @include media('mobile') {
+        .trunk__preview {
             top: auto;
         }
     }

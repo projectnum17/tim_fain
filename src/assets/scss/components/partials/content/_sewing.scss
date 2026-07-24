@@ -74,6 +74,7 @@
         }
 
         &--md {
+            max-width: rem(475px);
             padding-top: rem(394px);
             @include media('laptop') {
                 padding-top: 0;
@@ -83,6 +84,7 @@
 
     &__info {
         max-width: rem(560px);
+        width: 100%;
         @include media('laptop') {
             max-width: rem(400px);
         }

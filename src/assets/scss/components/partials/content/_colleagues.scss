@@ -78,19 +78,18 @@
     }
 
     &__pics {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        display: flex;
         gap: rem(2px);
+        display: flex;
+        overflow-y: hidden;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        &::-webkit-scrollbar {
+            display: none;
+        }
+        scroll-snap-type: x mandatory;
         @include media('mobile') {
-            display: flex;
-            overflow-y: hidden;
-            overflow-x: auto;
-            scrollbar-width: none;
-            -ms-overflow-style: none;
-            &::-webkit-scrollbar {
-                display: none;
-            }
-            scroll-snap-type: x mandatory;
         }
     }
 
@@ -102,10 +101,11 @@
     &__pic {
         aspect-ratio: 879 / 612;
         height: 100%;
+        scroll-snap-align: start;
+        flex-shrink: 0;
+        max-width: rem(879px);
         @include media('mobile') {
-            scroll-snap-align: start;
             width: rem(320px);
-            flex-shrink: 0;
         }
         img {
             width: 100%;
