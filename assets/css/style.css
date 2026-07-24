@@ -634,7 +634,6 @@ section {
 }
 
 .header__logo img {
-  aspect-ratio: 1;
   backface-visibility: hidden;
   transform: translate3d(-50%, -50%, 0);
   width: 100%;
