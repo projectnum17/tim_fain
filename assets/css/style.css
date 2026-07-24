@@ -1006,7 +1006,7 @@ section {
 .hero {
   padding-block: var(--header_h) 8.75rem;
   min-height: 100vh;
-  min-height: 100dvh;
+  min-height: 100svh;
   display: flex;
   color: #ffffff;
 }
@@ -4995,6 +4995,11 @@ body:has(.header.is-transform) .anchor-block {
   position: absolute;
   width: 2.625rem;
   height: 2.625rem;
+}
+
+.aside-menu__close svg {
+  width: 100%;
+  height: 100%;
 }
 
 .aside-menu__soc {
