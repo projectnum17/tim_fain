@@ -149,7 +149,7 @@
                             </a>
                         </li>
                     </ul>
-                    <a href="javascript: void(0)" class="cta js-meet-trigger">
+                    <a href="javascript: void(0)" class="cta js-meet-trigger" data-modal-title="Записатись на зустріч" data-modal-subtitle="Ми зателефонуємо вам найближчим часом для узгодження дати зустрічі">
                         <span>Записатись</span>
                     </a>
                 </div>
@@ -178,7 +178,7 @@
                             </p>
                         </div>
                         <div class="cta-block">
-                            <a href="javascript: void(0)" class="cta js-meet-trigger">
+                            <a href="javascript: void(0)" class="cta js-meet-trigger" data-modal-title="Записатись на зустріч" data-modal-subtitle="Ми зателефонуємо вам найближчим часом для узгодження дати зустрічі">
                                 <span>Записатись на зустріч</span>
                             </a>
                         </div>
@@ -273,7 +273,7 @@
                                 <div class="space__info">
                                     <h3 class="space__title js-space-title"></h3>
                                     <p class="space__text js-space-text"></p>
-                                    <a href="javascript: void(0)" class="cta js-meet-trigger">
+                                    <a href="javascript: void(0)" class="cta js-loc-trigger" data-modal-title="Записатись на зустріч" data-modal-subtitle="Оберіть локацію і ми зателефонуємо вам найближчим часом для узгодження дати зустрічі">
                                         <span>Обрати локацію</span>
                                     </a>
                                 </div>
@@ -312,7 +312,7 @@
                         Всі лекала створюються з нуля. Ми не підганяємо готові шаблони — ми проектуємо індивідуальну архітектуру, враховуючи кожну особливість вашої постави. Результат — бездоганний силует, який зберігає динаміку рухів та виглядає ідеально навіть після 12-годинного робочого дня.
                     </p>
                     <div class="cta-block">
-                        <a href="javascript: void(0)" class="cta js-meet-trigger">
+                        <a href="javascript: void(0)" class="cta js-meet-trigger" data-modal-title="Записатись на зустріч" data-modal-subtitle="Ми зателефонуємо вам найближчим часом для узгодження дати зустрічі">
                             <span>Записатись на зустріч</span>
                         </a>
                     </div>
@@ -568,7 +568,7 @@
                             Приватна зустріч у просторі Sartoria Fain, де форма, тканина та деталі майбутнього виробу визначаються разом із Майстром.
                         </h3>
                         <div class="cta-block">
-                            <a href="javascript: void(0)" class="cta js-meet-trigger">
+                            <a href="javascript: void(0)" class="cta js-meet-trigger" data-modal-title="Записатись на зустріч" data-modal-subtitle="Ми зателефонуємо вам найближчим часом для узгодження дати зустрічі">
                                 <span>Записатись на зустріч</span>
                             </a>
                         </div>
@@ -842,13 +842,13 @@
                         </div>
                     </div>
                     <div class="cta-block mobile--visible">
-                        <a href="javascript: void(0)" class="cta js-meet-trigger">
+                        <a href="javascript: void(0)" class="cta js-meet-trigger" data-modal-title="Записатись на зустріч" data-modal-subtitle="Ми зателефонуємо вам найближчим часом для узгодження дати зустрічі">
                             <span>Записатись на зустріч</span>
                         </a>
                     </div>
                 </div>
                 <div class="cta-block mobile--hidden">
-                    <a href="javascript: void(0)" class="cta js-meet-trigger">
+                    <a href="javascript: void(0)" class="cta js-meet-trigger" data-modal-title="Записатись на зустріч" data-modal-subtitle="Ми зателефонуємо вам найближчим часом для узгодження дати зустрічі">
                         <span>Записатись на зустріч</span>
                     </a>
                 </div>
@@ -988,13 +988,107 @@
                         </li>
                     </ul>
                     <div class="cta-block">
-                        <a href="javascript: void(0)" class="cta js-meet-trigger">
+                        <a href="javascript: void(0)" class="cta js-meet-trigger" data-modal-title="Записатись на зустріч" data-modal-subtitle="Ми зателефонуємо вам найближчим часом для узгодження дати зустрічі">
                             <span>Записатись</span>
                         </a>
                     </div>
                 </div>
             </div>
         </div>
+
+        <div class="modal js-meet-modal">
+            <div class="modal__box js-modal-box">
+                <div class="modal__logo">
+                    <img src="./assets/images/icons/logo-modal.svg" alt="Logo" />
+                </div>
+                <button type="button" class="modal__close js-modal-close">
+                    <svg>
+                        <use href="./assets/images/icons/svg/sprite.svg#icoClose"></use>
+                    </svg>
+                </button>
+                <div class="flow-box">
+                    <div class="flow-box__head">
+                        <p class="section-subtitle js-modal-title"></p>
+                        <p class="flow-box__subtitle js-modal-subtitle"></p>
+                    </div>
+                    <div class="submit-box">
+                        <form>
+                            <div class="submit-box__fields">
+                                <div class="form-field">
+                                    <label class="form-field__title" for="makeMeetName">Імʼя *</label>
+                                    <input required class="form-field__data" id="makeMeetName" name="makeMeetName" type="text" placeholder="" />
+                                </div>
+
+                                <div class="form-field">
+                                    <label class="form-field__title" for="makeMeetPhone">Номер телефону *</label>
+                                    <input required class="form-field__data" id="makeMeetPhone" name="makeMeetPhone" type="text" placeholder="" />
+                                </div>
+                            </div>
+                            <button type="submit" class="cta">
+                                <span>
+                                    Відправити запит
+                                </span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- locationModal -->
+        <div class="modal js-loc-modal">
+            <div class="modal__box js-modal-box">
+                <div class="modal__logo">
+                    <img src="./assets/images/icons/logo-modal.svg" alt="Logo" />
+                </div>
+                <button type="button" class="modal__close js-modal-close">
+                    <svg>
+                        <use href="./assets/images/icons/svg/sprite.svg#icoClose"></use>
+                    </svg>
+                </button>
+                <div class="flow-box">
+                    <div class="flow-box__head">
+                        <p class="section-subtitle js-modal-title"></p>
+                        <p class="flow-box__subtitle js-modal-subtitle"></p>
+                    </div>
+                    <div class="submit-box">
+                        <form>
+                            <div class="submit-box__radios">
+                                <p class="submit-box__title">Локацію</p>
+                                <div class="form-radio">
+                                    <input class="form-radio__data" id="loc1" name="location" type="radio" placeholder="" />
+                                    <label class="form-radio__title" for="loc1">Михайлівський провулок, 24</label>
+                                </div>
+                                <div class="form-radio">
+                                    <input class="form-radio__data" id="loc2" name="location" type="radio" placeholder="" />
+                                    <label class="form-radio__title" for="loc2">Ириненская,13</label>
+                                </div>
+                            </div>
+                            <div class="submit-box__fields">
+                                <p class="submit-box__title">Контактні данні</p>
+
+                                <div class="form-field">
+                                    <label class="form-field__title" for="makeLocationName">Імʼя *</label>
+                                    <input required class="form-field__data" id="makeLocationName" name="" type="text" placeholder="" />
+                                </div>
+
+                                <div class="form-field">
+                                    <label class="form-field__title" for="makeLocationPhone">Номер телефону *</label>
+                                    <input required class="form-field__data" id="makeLocationPhone" name="" type="text" placeholder="" />
+                                </div>
+
+                            </div>
+                            <button type="submit" class="cta">
+                                <span>
+                                    Відправити запит
+                                </span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
     </body>
 
 </html>

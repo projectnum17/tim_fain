@@ -149,7 +149,7 @@
                             </a>
                         </li>
                     </ul>
-                    <a href="javascript: void(0)" class="cta js-meet-trigger">
+                    <a href="javascript: void(0)" class="cta js-meet-trigger" data-modal-title="Записатись на зустріч" data-modal-subtitle="Ми зателефонуємо вам найближчим часом для узгодження дати зустрічі">
                         <span>Записатись</span>
                     </a>
                 </div>
@@ -217,7 +217,7 @@
                                     <span>(постійно)</span>
                                 </p>
                                 <div class="tour-box__btn">
-                                    <a href="javascript: void(0)" class="cta js-meet-trigger">
+                                    <a href="javascript: void(0)" class="cta js-session-trigger" data-modal-title="Зарезервувати приватну сесію" data-modal-subtitle="Ми зателефонуємо вам найближчим часом для узгодження дати зустрічі">
                                         <span>Зарезервувати приватну сесію</span>
                                     </a>
                                 </div>
@@ -230,7 +230,7 @@
                                 </div>
                                 <p class="section-subtitle">Львів</p>
                                 <div class="tour-box__btn">
-                                    <a href="javascript: void(0)" class="cta js-meet-trigger">
+                                    <a href="javascript: void(0)" class="cta js-session-trigger" data-modal-title="Зарезервувати приватну сесію" data-modal-subtitle="Ми зателефонуємо вам найближчим часом для узгодження дати зустрічі">
                                         <span>Зарезервувати приватну сесію</span>
                                     </a>
                                 </div>
@@ -243,7 +243,7 @@
                                 </div>
                                 <p class="section-subtitle">Одеса</p>
                                 <div class="tour-box__btn">
-                                    <a href="javascript: void(0)" class="cta js-meet-trigger">
+                                    <a href="javascript: void(0)" class="cta js-session-trigger" data-modal-title="Зарезервувати приватну сесію" data-modal-subtitle="Ми зателефонуємо вам найближчим часом для узгодження дати зустрічі">
                                         <span>Зарезервувати приватну сесію</span>
                                     </a>
                                 </div>
@@ -256,7 +256,7 @@
                                 </div>
                                 <p class="section-subtitle">Берлін</p>
                                 <div class="tour-box__btn">
-                                    <a href="javascript: void(0)" class="cta js-meet-trigger">
+                                    <a href="javascript: void(0)" class="cta js-session-trigger" data-modal-title="Зарезервувати приватну сесію" data-modal-subtitle="Ми зателефонуємо вам найближчим часом для узгодження дати зустрічі">
                                         <span>Зарезервувати приватну сесію</span>
                                     </a>
                                 </div>
@@ -269,7 +269,7 @@
                                 </div>
                                 <p class="section-subtitle">Відень</p>
                                 <div class="tour-box__btn">
-                                    <a href="javascript: void(0)" class="cta js-meet-trigger">
+                                    <a href="javascript: void(0)" class="cta js-session-trigger" data-modal-title="Зарезервувати приватну сесію" data-modal-subtitle="Ми зателефонуємо вам найближчим часом для узгодження дати зустрічі">
                                         <span>Зарезервувати приватну сесію</span>
                                     </a>
                                 </div>
@@ -282,7 +282,7 @@
                             Вашого міста немає в списку? Залиште запит, і як тільки ми наберемо 5 клієнтів у вашому регіоні, Тимофій призначить дату візиту
                         </h3>
                         <div class="cta-block">
-                            <a href="javascript: void(0)" class="cta js-meet-trigger">
+                            <a href="javascript: void(0)" class="cta js-contact-trigger" data-modal-title="Залишити запит" data-modal-subtitle="Ми зателефонуємо вам найближчим часом для узгодження дати зустрічі">
                                 <span>Залишити запит</span>
                             </a>
                         </div>
@@ -448,13 +448,13 @@
                         </div>
                     </div>
                     <div class="cta-block mobile--visible">
-                        <a href="javascript: void(0)" class="cta js-meet-trigger">
+                        <a href="javascript: void(0)" class="cta js-meet-trigger" data-modal-title="Записатись на зустріч" data-modal-subtitle="Ми зателефонуємо вам найближчим часом для узгодження дати зустрічі">
                             <span>Записатись на зустріч</span>
                         </a>
                     </div>
                 </div>
                 <div class="cta-block mobile--hidden">
-                    <a href="javascript: void(0)" class="cta js-meet-trigger">
+                    <a href="javascript: void(0)" class="cta js-meet-trigger" data-modal-title="Записатись на зустріч" data-modal-subtitle="Ми зателефонуємо вам найближчим часом для узгодження дати зустрічі">
                         <span>Записатись на зустріч</span>
                     </a>
                 </div>
@@ -594,13 +594,154 @@
                         </li>
                     </ul>
                     <div class="cta-block">
-                        <a href="javascript: void(0)" class="cta js-meet-trigger">
+                        <a href="javascript: void(0)" class="cta js-meet-trigger" data-modal-title="Записатись на зустріч" data-modal-subtitle="Ми зателефонуємо вам найближчим часом для узгодження дати зустрічі">
                             <span>Записатись</span>
                         </a>
                     </div>
                 </div>
             </div>
         </div>
+
+        <div class="modal js-meet-modal">
+            <div class="modal__box js-modal-box">
+                <div class="modal__logo">
+                    <img src="./assets/images/icons/logo-modal.svg" alt="Logo" />
+                </div>
+                <button type="button" class="modal__close js-modal-close">
+                    <svg>
+                        <use href="./assets/images/icons/svg/sprite.svg#icoClose"></use>
+                    </svg>
+                </button>
+                <div class="flow-box">
+                    <div class="flow-box__head">
+                        <p class="section-subtitle js-modal-title"></p>
+                        <p class="flow-box__subtitle js-modal-subtitle"></p>
+                    </div>
+                    <div class="submit-box">
+                        <form>
+                            <div class="submit-box__fields">
+                                <div class="form-field">
+                                    <label class="form-field__title" for="makeMeetName">Імʼя *</label>
+                                    <input required class="form-field__data" id="makeMeetName" name="makeMeetName" type="text" placeholder="" />
+                                </div>
+
+                                <div class="form-field">
+                                    <label class="form-field__title" for="makeMeetPhone">Номер телефону *</label>
+                                    <input required class="form-field__data" id="makeMeetPhone" name="makeMeetPhone" type="text" placeholder="" />
+                                </div>
+                            </div>
+                            <button type="submit" class="cta">
+                                <span>
+                                    Відправити запит
+                                </span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- contactsModal -->
+        <div class="modal js-contact-modal">
+            <div class="modal__box js-modal-box">
+                <div class="modal__logo">
+                    <img src="./assets/images/icons/logo-modal.svg" alt="Logo" />
+                </div>
+                <button type="button" class="modal__close js-modal-close">
+                    <svg>
+                        <use href="./assets/images/icons/svg/sprite.svg#icoClose"></use>
+                    </svg>
+                </button>
+                <div class="flow-box">
+                    <div class="flow-box__head">
+                        <p class="section-subtitle js-modal-title"></p>
+                        <p class="flow-box__subtitle js-modal-subtitle"></p>
+                    </div>
+                    <div class="submit-box">
+                        <form>
+                            <div class="submit-box__fields">
+
+                                <div class="form-field">
+                                    <label class="form-field__title" for="connectName">Імʼя *</label>
+                                    <input required class="form-field__data" id="connectName" name="" type="text" placeholder="" />
+                                </div>
+
+                                <div class="form-field">
+                                    <label class="form-field__title" for="connectPhone">Номер телефону *</label>
+                                    <input required class="form-field__data" id="connectPhone" name="" type="text" placeholder="" />
+                                </div>
+
+                                <div class="form-field">
+                                    <label class="form-field__title" for="connectEmail">Електрона пошта *</label>
+                                    <input required class="form-field__data" id="connectEmail" name="" type="email" placeholder="" />
+                                </div>
+                                <div class="form-field">
+                                    <label class="form-field__title" for="connectMessage">Ваше повідомлення *</label>
+                                    <textarea class="form-field__data" name="connectMessage" id="connectMessage" placeholder=""></textarea>
+                                </div>
+
+                            </div>
+                            <button type="submit" class="cta">
+                                <span>
+                                    Відправити
+                                </span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- sessionModal -->
+        <div class="modal js-session-modal">
+            <div class="modal__box js-modal-box">
+                <div class="modal__logo">
+                    <img src="./assets/images/icons/logo-modal.svg" alt="Logo" />
+                </div>
+                <button type="button" class="modal__close js-modal-close">
+                    <svg>
+                        <use href="./assets/images/icons/svg/sprite.svg#icoClose"></use>
+                    </svg>
+                </button>
+                <div class="flow-box">
+                    <div class="flow-box__head">
+                        <p class="section-subtitle js-modal-title"></p>
+                        <p class="flow-box__subtitle js-modal-subtitle"></p>
+                    </div>
+                    <div class="submit-box">
+                        <form>
+                            <div class="submit-box__fields">
+
+                                <div class="form-field">
+                                    <label class="form-field__title" for="sessionName">Імʼя *</label>
+                                    <input required class="form-field__data" id="sessionName" name="" type="text" placeholder="" />
+                                </div>
+
+                                <div class="form-field">
+                                    <label class="form-field__title" for="sessionPhone">Номер телефону *</label>
+                                    <input required class="form-field__data" id="sessionPhone" name="" type="text" placeholder="" />
+                                </div>
+
+                                <div class="form-field">
+                                    <label class="form-field__title" for="sessionEmail">Електрона пошта *</label>
+                                    <input required class="form-field__data" id="sessionEmail" name="" type="email" placeholder="" />
+                                </div>
+                                <div class="form-field">
+                                    <label class="form-field__title" for="sessionMessage">Ваше повідомлення *</label>
+                                    <textarea class="form-field__data" name="sessionMessage" id="sessionMessage" placeholder=""></textarea>
+                                </div>
+                            </div>
+                            <button type="submit" class="cta">
+                                <span>
+                                    Відправити
+                                </span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
     </body>
 
 </html>
