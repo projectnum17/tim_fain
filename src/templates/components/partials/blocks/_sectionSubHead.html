@@ -7,7 +7,12 @@
     }}
     {{#unless (eq ctaBlock false)}}
 
-        {{> _ctaBlock text=linkText}}
+        {{> _ctaBlock
+            text = linkText
+            additClasses = additClasses
+            dataTitleAttr = dataTitleAttr
+            dataSubTitleAttr = dataSubTitleAttr
+        }}
 
     {{/unless}}
 </div>

@@ -36,7 +36,12 @@
                     <div class="space__info">
                         <h3 class="space__title js-space-title"></h3>
                         <p class="space__text js-space-text"></p>
-                        {{> _cta text = 'Обрати локацію'}}
+                        {{> _cta
+                            text = 'Обрати локацію'
+                            additClasses = 'js-loc-trigger'
+                            dataTitleAttr = 'Записатись на зустріч'
+                            dataSubTitleAttr = 'Оберіть локацію і ми зателефонуємо вам найближчим часом для узгодження дати зустрічі'
+                        }}
                     </div>
                     <button type="button" class="nav-btn nav-btn--next js-nav-next">
                         <div class="nav-btn__arrow">

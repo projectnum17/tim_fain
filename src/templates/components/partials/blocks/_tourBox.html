@@ -5,7 +5,12 @@
         </div>
         <p class="section-subtitle">{{{ location }}}</p>
         <div class="tour-box__btn">
-            {{> _cta text = 'Зарезервувати приватну сесію'}}
+            {{> _cta
+                text = 'Зарезервувати приватну сесію'
+                additClasses = 'js-session-trigger'
+                dataTitleAttr = 'Зарезервувати приватну сесію'
+                dataSubTitleAttr = 'Ми зателефонуємо вам найближчим часом для узгодження дати зустрічі'
+            }}
         </div>
     </div>
 </div>

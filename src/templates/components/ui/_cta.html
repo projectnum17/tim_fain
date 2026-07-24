@@ -1,1 +1,8 @@
-<a href="javascript: void(0)" class="cta js-meet-trigger"><span>{{ text }}</span></a>
+<a
+    href="javascript: void(0)"
+    class="cta{{#if additClasses}} {{additClasses}}{{/if}}"
+    data-modal-title = "{{ dataTitleAttr }}"
+    data-modal-subtitle = "{{ dataSubTitleAttr }}"
+>
+    <span>{{ text }}</span>
+</a>

@@ -163,4 +163,15 @@
             padding-inline: rem(24px);
         }
     }
+
+    .modal {
+        text-align: left;
+        color: $c_dark;
+
+        .submit-box {
+            display: flex;
+            flex-direction: column;
+            gap: rem(56px);
+        }
+    }
 }

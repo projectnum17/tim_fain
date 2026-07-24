@@ -14,7 +14,144 @@
         {{> body}}
     </main>
     {{> _footer}}
+
     {{> _asideMenu}}
+
+    {{#> _appModals modifier="js-meet-modal" }}
+        {{> _formField
+            id="makeMeetName"
+            name="makeMeetName"
+            label="Імʼя *"
+            type="text"
+        }}
+
+        {{> _formField
+            id="makeMeetPhone"
+            name="makeMeetPhone"
+            label="Номер телефону *"
+            type="text"
+        }}
+    {{/_appModals}}
+
+    {{#if locationModal}}
+    <!-- locationModal -->
+        {{#> _appModals
+            modifier="js-loc-modal"
+            fieldsSubtitle = 'Контактні данні'
+            radios=(
+                array
+                    (hash id="loc1" name="location" value="1" label="Михайлівський провулок, 24")
+                    (hash id="loc2" name="location" value="2" label="Ириненская,13")
+            )
+        }}
+
+            {{> _formField
+                id="makeLocationName"
+                label="Імʼя *"
+                type="text"
+            }}
+
+            {{> _formField
+                id="makeLocationPhone"
+                label="Номер телефону *"
+                type="text"
+            }}
+
+        {{/_appModals}}
+    {{/if}}
+
+    {{#if contactsModal}}
+    <!-- contactsModal -->
+        {{#> _appModals
+            modifier="js-contact-modal"
+            buttonText = 'Відправити'
+        }}
+
+            {{> _formField
+                id="connectName"
+                label="Імʼя *"
+                type="text"
+            }}
+
+            {{> _formField
+                id="connectPhone"
+                label="Номер телефону *"
+                type="text"
+            }}
+
+            {{> _formField
+                id="connectEmail"
+                label="Електрона пошта *"
+                type="email"
+            }}
+            {{> _formMessage
+                id="connectMessage"
+                label="Ваше повідомлення *"
+            }}
+
+        {{/_appModals}}
+    {{/if}}
+
+    {{#if sessionModal}}
+    <!-- sessionModal -->
+        {{#> _appModals
+            modifier="js-session-modal"
+            buttonText = 'Відправити'
+        }}
+
+            {{> _formField
+                id="sessionName"
+                label="Імʼя *"
+                type="text"
+            }}
+
+            {{> _formField
+                id="sessionPhone"
+                label="Номер телефону *"
+                type="text"
+            }}
+
+            {{> _formField
+                id="sessionEmail"
+                label="Електрона пошта *"
+                type="email"
+            }}
+            {{> _formMessage
+                id="sessionMessage"
+                label="Ваше повідомлення *"
+            }}
+        {{/_appModals}}
+    {{/if}}
+
+    {{#if pricesModal}}
+        <!-- pricesModal -->
+        {{> _pricesModalLG}}
+        {{> _pricesModalSM}}
+        {{#> _appModals
+            modifier="js-connect-sub-modal"
+            buttonText = 'Відправити'
+        }}
+            {{> _formField
+                id="connectName"
+                label="Імʼя *"
+                type="text"
+            }}
+            {{> _formField
+                id="connectPhone"
+                label="Номер телефону *"
+                type="text"
+            }}
+            {{> _formField
+                id="connectEmail"
+                label="Електрона пошта *"
+                type="email"
+            }}
+            {{> _formMessage
+                id="connectMessage"
+                label="Ваше повідомлення *"
+            }}
+        {{/_appModals}}
+    {{/if}}
 </body>
 
 </html>

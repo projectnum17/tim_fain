@@ -1,0 +1,57 @@
+@use '../../../base/var' as *;
+@use '../../../base/mixins' as *;
+@use '../../../base/media' as *;
+
+.price-list {
+    overflow: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+    display: flex;
+    flex-direction: column;
+    gap: rem(40px);
+
+    &__title {
+        margin-bottom: rem(8px);
+        font: 400 #{rem(20px)} / 100% $ff_accent;
+        text-transform: uppercase;
+        @include media('mobile') {
+            font-size: rem(18px);
+        }
+    }
+
+    &__items {
+        display: flex;
+        flex-direction: column;
+        gap: rem(8px);
+
+        li {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: rem(8px);
+            padding-bottom: rem(8px);
+            border-bottom: 1px solid #e6e6e6;
+
+            p {
+                font: 300 #{rem(16px)} / 160% $ff_base;
+                margin: 0;
+                color: #696f7c;
+                @include media('mobile') {
+                    font-size: rem(14px);
+                }
+            }
+
+            span {
+                font: 400 #{rem(16px)} / 120% $ff_base;
+                text-transform: uppercase;
+                @include media('mobile') {
+                    font-size: rem(14px);
+                }
+            }
+        }
+    }
+}

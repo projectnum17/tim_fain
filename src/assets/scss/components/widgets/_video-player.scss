@@ -9,6 +9,7 @@
     height: 100%;
     overflow: hidden;
     position: relative;
+    @include transitions(0.5s, cubic-bezier(0.768, 0.304, 0.496, 0.884));
 
     video {
         width: 100%;

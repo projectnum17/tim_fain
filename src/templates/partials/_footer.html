@@ -65,9 +65,21 @@
                     </a>
                 </div>
             </div>
-            {{> _ctaBlock text = 'Записатись на зустріч' additClasses = 'mobile--visible'}}
+            {{> _ctaBlock
+                text = 'Записатись на зустріч'
+                additClassesBlock = 'mobile--visible'
+                additClasses = 'js-meet-trigger'
+                dataTitleAttr = 'Записатись на зустріч'
+                dataSubTitleAttr = 'Ми зателефонуємо вам найближчим часом для узгодження дати зустрічі'
+            }}
         </div>
-        {{> _ctaBlock text = 'Записатись на зустріч' additClasses = 'mobile--hidden'}}
+        {{> _ctaBlock
+            text = 'Записатись на зустріч'
+            additClassesBlock = 'mobile--hidden'
+            additClasses = 'js-meet-trigger'
+            dataTitleAttr = 'Записатись на зустріч'
+            dataSubTitleAttr = 'Ми зателефонуємо вам найближчим часом для узгодження дати зустрічі'
+        }}
         <div class="footer__legals">
             <div class="footer__copy">
                 <p>© 2026 Sartoria Fain Bespoke gentlemen garments</p>

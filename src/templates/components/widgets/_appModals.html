@@ -1,0 +1,50 @@
+<div class="modal {{ modifier }}">
+    <div class="modal__box js-modal-box">
+        <div class="modal__logo">
+            <img src="./assets/images/icons/logo-modal.svg" alt="Logo" />
+        </div>
+        <button type="button" class="modal__close js-modal-close">
+            <svg>
+                <use href="./assets/images/icons/svg/sprite.svg#icoClose"></use>
+            </svg>
+        </button>
+        <div class="flow-box">
+            <div class="flow-box__head">
+                <p class="section-subtitle js-modal-title"></p>
+                <p class="flow-box__subtitle js-modal-subtitle"></p>
+            </div>
+            <div class="submit-box">
+                <form>
+                    {{#if radios}}
+                        <div class="submit-box__radios">
+                            <p class="submit-box__title">Локацію</p>
+                            {{#each radios}}
+                                {{> _formRadio
+                                    id = id
+                                    name = name
+                                    value = value
+                                    label = label
+                                }}
+                            {{/each}}
+                        </div>
+                    {{/if}}
+                    <div class="submit-box__fields">
+                        {{#if fieldsSubtitle}}
+                            <p class="submit-box__title">{{ fieldsSubtitle }}</p>
+                        {{/if}}
+                        {{> @partial-block}}
+                    </div>
+                    <button type="submit" class="cta">
+                        <span>
+                            {{#if buttonText}}
+                                {{ buttonText }}
+                            {{else}}
+                                Відправити запит
+                            {{/if}}
+                        </span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

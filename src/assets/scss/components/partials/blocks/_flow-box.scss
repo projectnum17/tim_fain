@@ -1,0 +1,53 @@
+@use '../../../base/var' as *;
+@use '../../../base/mixins' as *;
+@use '../../../base/media' as *;
+
+.flow-box {
+    display: flex;
+    flex-direction: column;
+    gap: rem(56px);
+    padding: rem(90px) rem(80px) rem(80px) rem(80px);
+    margin-top: auto;
+    @include media('mobile') {
+        padding: rem(24px);
+        gap: rem(40px);
+    }
+
+    &__head {
+        display: flex;
+        flex-direction: column;
+        gap: rem(9px);
+    }
+
+    &__subtitle {
+        font: 300 #{rem(16px)} / 160% $ff_base;
+        color: #696f7c;
+        @include media('mobile') {
+            font-size: rem(14px);
+        }
+    }
+
+    &__foot {
+        padding-top: rem(24px);
+        margin-top: auto;
+        .cta {
+            width: 100%;
+        }
+    }
+
+    &--prices {
+        overflow: hidden;
+        gap: 0;
+        height: 100%;
+        margin-top: 0;
+        .section-subtitle {
+            margin-bottom: rem(19px);
+        }
+    }
+
+    .section-subtitle {
+        @include media('mobile') {
+            max-width: 90%;
+        }
+    }
+}

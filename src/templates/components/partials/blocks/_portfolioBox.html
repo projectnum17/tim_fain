@@ -44,7 +44,12 @@
             </li>
             {{/each}}
         </ul>
-        {{> _ctaBlock text = 'Записатись на зустріч'}}
+        {{> _ctaBlock
+            text = 'Записатись на зустріч'
+            additClasses = 'js-meet-trigger'
+            dataTitleAttr = 'Записатись на зустріч'
+            dataSubTitleAttr = 'Ми зателефонуємо вам найближчим часом для узгодження дати зустрічі'
+        }}
         <div class="portfolio-box__preview laptop--hidden">
             <img
                 loading="lazy"

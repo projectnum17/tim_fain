@@ -8,58 +8,70 @@
         <form>
             <div class="gift-box__options">
                 <div class="gift-box__check">
-                    <input
-                        class="gift-box__option"
-                        type="checkbox"
-                        name="giftBoxOption"
-                        id="gitf_option_1"
-                        value="1"
-                    />
-                    <label class="gift-box__label" for="gitf_option_1"
-                        >костюм</label
-                    >
+                    <input class="gift-box__option" type="checkbox" name="giftBoxOption" id="gitf_option_1" value="1" />
+                    <label class="gift-box__label" for="gitf_option_1">костюм</label>
                 </div>
                 <div class="gift-box__check">
-                    <input
-                        class="gift-box__option"
-                        type="checkbox"
-                        name="giftBoxOption"
-                        id="gitf_option_2"
-                        value="2"
-                    />
-                    <label class="gift-box__label" for="gitf_option_2"
-                        >Брюки</label
-                    >
+                    <input class="gift-box__option" type="checkbox" name="giftBoxOption" id="gitf_option_2" value="2" />
+                    <label class="gift-box__label" for="gitf_option_2">Брюки</label>
                 </div>
                 <div class="gift-box__check">
-                    <input
-                        class="gift-box__option"
-                        type="checkbox"
-                        name="giftBoxOption"
-                        id="gitf_option_3"
-                        value="3"
-                    />
-                    <label class="gift-box__label" for="gitf_option_3"
-                        >Сорочка</label
-                    >
+                    <input class="gift-box__option" type="checkbox" name="giftBoxOption" id="gitf_option_3" value="3" />
+                    <label class="gift-box__label" for="gitf_option_3">Сорочка</label>
                 </div>
                 <div class="gift-box__check">
-                    <input
-                        class="gift-box__option"
-                        type="checkbox"
-                        name="giftBoxOption"
-                        id="gitf_option_4"
-                        value="4"
-                    />
-                    <label class="gift-box__label" for="gitf_option_4"
-                        >Пальто</label
-                    >
+                    <input class="gift-box__option" type="checkbox" name="giftBoxOption" id="gitf_option_4" value="4" />
+                    <label class="gift-box__label" for="gitf_option_4">Пальто</label>
                 </div>
             </div>
             <div class="cta-block">
                 <button type="button" class="cta js-gift-submit">
                     <span>оформити</span>
                 </button>
+            </div>
+            <div class="modal js-gift-modal">
+                <div class="modal__box js-modal-box">
+                    <div class="modal__logo">
+                        <img src="./assets/images/icons/logo-modal.svg" alt="Logo">
+                    </div>
+                    <button type="button" class="modal__close js-modal-close">
+                        <svg>
+                            <use href="./assets/images/icons/svg/sprite.svg#icoClose"></use>
+                        </svg>
+                    </button>
+                    <div class="flow-box">
+                        <div class="flow-box__head">
+                            <p class="section-subtitle js-modal-title">GIFTЗаписатись на зустріч</p>
+                            <p class="flow-box__subtitle js-modal-subtitle">
+                                Ми зателефонуємо вам найближчим часом для узгодження дати зустрічі
+                            </p>
+                        </div>
+                        <div class="submit-box">
+                            <form>
+                                <div class="submit-box__fields">
+                                    <div class="form-field">
+                                        <label class="form-field__title" for="giftName">Імʼя *</label>
+                                        <input required="" class="form-field__data" id="giftName"
+                                            name="giftName" type="text" placeholder="">
+                                    </div>
+
+                                    <div class="form-field">
+                                        <label class="form-field__title" for="giftPhone">
+                                            Номер телефону *
+                                        </label>
+                                        <input required="" class="form-field__data" id="giftPhone"
+                                            name="giftPhone" type="text" placeholder="">
+                                    </div>
+                                </div>
+                                <button type="submit" class="cta">
+                                    <span>
+                                        Відправити запит
+                                    </span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
             </div>
         </form>
     </div>

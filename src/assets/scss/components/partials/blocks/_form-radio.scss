@@ -1,0 +1,63 @@
+@use '../../../base/var' as *;
+@use '../../../base/mixins' as *;
+@use '../../../base/media' as *;
+
+.form-radio {
+    position: relative;
+    &:not(:last-of-type) {
+        margin-bottom: rem(16px);
+    }
+
+    .form-radio__data:checked + .form-radio__title::after {
+        opacity: 1;
+        visibility: visible;
+        border: 6px solid $c_dark;
+    }
+
+    &__data {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    &__title {
+        display: inline-flex;
+        align-items: center;
+        gap: rem(25px);
+        font: 300 #{rem(16px)} / 160% $ff_base;
+        @include media('mobile') {
+            font-size: rem(14px);
+            line-height: 130%;
+        }
+
+        &::before {
+            content: '';
+            border-radius: 50%;
+            margin-top: rem(1px);
+            width: rem(20px);
+            height: rem(20px);
+            flex-shrink: 0;
+            border: 1px solid $c_dark;
+        }
+
+        &::after {
+            content: '';
+            opacity: 0;
+            visibility: hidden;
+            position: absolute;
+            top: 48%;
+            transform: translateY(-50%);
+            left: 0;
+            border-radius: 50%;
+            border: 0px solid $c_dark;
+            width: rem(20px);
+            height: rem(20px);
+            @include transitions(
+                0.5s,
+                cubic-bezier(0.768, 0.304, 0.496, 0.884)
+            );
+        }
+    }
+}

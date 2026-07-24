@@ -2,6 +2,16 @@
 @use '../../../base/mixins' as *;
 @use '../../../base/media' as *;
 
+body:has(.gift-box .modal.is-show) {
+    .header {
+        transform: translateY(-100%);
+    }
+
+    .video-player {
+        opacity: 0;
+    }
+}
+
 .gift {
     min-height: rem(590px);
     position: relative;

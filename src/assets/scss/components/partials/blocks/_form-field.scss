@@ -1,0 +1,84 @@
+@use '../../../base/var' as *;
+@use '../../../base/mixins' as *;
+@use '../../../base/media' as *;
+
+.form-field {
+    position: relative;
+
+    &:has(.form-field__data:focus),
+    &:has(.form-field__data:not(:placeholder-shown)) {
+        .form-field__title {
+            top: 0;
+            font-size: rem(14px);
+            border-radius: rem(2px);
+            color: #78808d;
+            background: #fff;
+        }
+    }
+
+    &:has(textarea) {
+        .form-field__title {
+            top: rem(30px);
+        }
+    }
+
+    textarea {
+        height: rem(188px);
+        resize: none;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        &::-webkit-scrollbar {
+            display: none;
+        }
+    }
+
+    &__data {
+        width: 100%;
+        font: 300 #{rem(16px)} / 160% $ff_base;
+        border: none;
+        padding: 0;
+        outline: none;
+        padding: rem(12px) rem(16px);
+        border-bottom: 1px solid #414b5db2;
+        background: transparent;
+        @include transitions(0.3s, cubic-bezier(0.768, 0.304, 0.496, 0.884));
+        @include media('mobile') {
+            font-size: rem(14px);
+        }
+        @include hover {
+            border-color: $c_dark;
+        }
+
+        &:not(:placeholder-shown) {
+            border-color: $c_gold;
+            caret-color: $c_gold;
+        }
+        &:focus,
+        &:active {
+            border-color: $c_gold;
+
+            &::placeholder {
+                opacity: 1;
+            }
+        }
+        &::placeholder {
+            color: inherit;
+            opacity: 0;
+        }
+    }
+
+    &__title {
+        font: 300 #{rem(16px)} / 160% $ff_base;
+        pointer-events: none;
+        padding-inline: rem(3px);
+        z-index: 1;
+        position: absolute;
+        left: rem(13px);
+        top: 50%;
+        transform: translateY(-50%);
+        @include transitions(0.3s, cubic-bezier(0.768, 0.304, 0.496, 0.884));
+        @include media('mobile') {
+            font-size: rem(14px);
+        }
+    }
+}

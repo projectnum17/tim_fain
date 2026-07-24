@@ -176,7 +176,7 @@ const initGiftForm = () => {
         option.addEventListener('change', () => {
             const hasChecked = [...giftOptions].some((item) => item.checked);
 
-            giftSubmit.classList.toggle('js-meet-trigger', hasChecked);
+            giftSubmit.classList.toggle('js-gift-trigger', hasChecked);
         });
     });
 };
@@ -492,6 +492,72 @@ const initAnchors = () => {
     });
 };
 
+const initModals = ({ modal, triggers }) => {
+    const modalSelector = document.querySelector(modal);
+    if (!modalSelector) return;
+
+    const modalTitle = modalSelector.querySelector('.js-modal-title');
+    const modalSubtitle = modalSelector.querySelector('.js-modal-subtitle');
+    const form = modalSelector.querySelector('form');
+    const modalBox = modalSelector.querySelector('.js-modal-box');
+    const modalClose = modalSelector.querySelector('.js-modal-close');
+
+    if (!modalBox || !modalClose) return;
+
+    const openState = () => {
+        document.body.style.overflow = 'hidden';
+        modalSelector.classList.add('is-show');
+    };
+
+    const closeState = () => {
+        document.body.style.overflow = '';
+        modalSelector.classList.remove('is-show');
+
+        if (form) {
+            setTimeout(() => {
+                form.reset();
+            }, 300);
+        }
+    };
+
+    document.addEventListener('click', (e) => {
+        const trigger = e.target.closest(triggers);
+
+        if (!trigger) return;
+
+        e.preventDefault();
+
+        const { modalTitle: title, modalSubtitle: subtitle } = trigger.dataset;
+
+        if (title && modalTitle) {
+            modalTitle.textContent = title;
+        }
+
+        if (subtitle && modalSubtitle) {
+            modalSubtitle.textContent = subtitle;
+        }
+
+        openState();
+    });
+
+    modalClose.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+
+        closeState();
+    });
+
+    modalSelector.addEventListener('click', (e) => {
+        if (e.target === modalSelector) {
+            closeState();
+        }
+    });
+
+    modalBox.addEventListener('click', (e) => {
+        e.stopPropagation();
+    });
+};
+
 document.addEventListener('DOMContentLoaded', () => {
     initAsideMenu();
     initBGParallax();
@@ -551,4 +617,36 @@ document.addEventListener('DOMContentLoaded', () => {
     initGiftForm();
     initVideoPlayer();
     initAnchors();
+    initModals({
+        modal: '.js-meet-modal',
+        triggers: '.js-meet-trigger',
+    });
+    initModals({
+        modal: '.js-loc-modal',
+        triggers: '.js-loc-trigger',
+    });
+    initModals({
+        modal: '.js-contact-modal',
+        triggers: '.js-contact-trigger',
+    });
+    initModals({
+        modal: '.js-session-modal',
+        triggers: '.js-session-trigger',
+    });
+    initModals({
+        modal: '.js-clear-modal',
+        triggers: '.js-clear-trigger',
+    });
+    initModals({
+        modal: '.js-repair-modal',
+        triggers: '.js-repair-trigger',
+    });
+    initModals({
+        modal: '.js-gift-modal',
+        triggers: '.js-gift-trigger',
+    });
+    initModals({
+        modal: '.js-connect-sub-modal',
+        triggers: '.js-connect-sub-trigger',
+    });
 });

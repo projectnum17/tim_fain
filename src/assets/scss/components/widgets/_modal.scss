@@ -1,0 +1,76 @@
+@use '../../base/var' as *;
+@use '../../base/mixins' as *;
+@use '../../base/media' as *;
+
+.modal {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    z-index: 100;
+    opacity: 0;
+    visibility: hidden;
+    background: rgba(0, 0, 0, 0.5);
+    @include transitions(0.5s, cubic-bezier(0.768, 0.304, 0.496, 0.884));
+
+    &.is-show {
+        opacity: 1;
+        visibility: visible;
+        .modal__box {
+            transform: translate(0);
+        }
+    }
+
+    &__box {
+        overflow: auto;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+        position: relative;
+        margin-left: auto;
+        max-width: rem(524px);
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        background: $c_white;
+        transform: translateX(100%);
+        @include transitions(0.5s, cubic-bezier(0.768, 0.304, 0.496, 0.884));
+    }
+
+    &__logo {
+        pointer-events: none;
+        position: absolute;
+        max-width: rem(355px);
+        transform: translateX(-40%);
+        top: rem(76px);
+        img {
+            width: 100%;
+            height: auto;
+        }
+        @include media('mobile') {
+            max-width: rem(213px);
+            top: rem(60px);
+        }
+    }
+
+    &__close {
+        position: absolute;
+        width: rem(56px);
+        top: rem(28px);
+        right: rem(80px);
+        height: rem(56px);
+        color: $c_dark;
+        @include media('mobile') {
+            width: rem(32px);
+            height: rem(32px);
+            right: rem(16px);
+            top: rem(16px);
+        }
+    }
+}

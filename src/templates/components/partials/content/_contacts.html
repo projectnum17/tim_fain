@@ -1,9 +1,9 @@
 <section class="contacts">
     <div class="container">
         {{> _titleBuilder
-        tagWrapper = 'h1'
-        className = 'section-title section-title--main'
-        label = 'Контакти'
+            tagWrapper = 'h1'
+            className = 'section-title section-title--main'
+            label = 'Контакти'
         }}
         <div class="contacts__content">
             <div class="contacts__info">
@@ -61,7 +61,12 @@
                         </li>
                     </ul>
                 </div>
-                {{> _cta text = 'Напишіть нам'}}
+                {{> _cta
+                    text = 'Напишіть нам'
+                    additClasses = 'js-contact-trigger'
+                    dataTitleAttr = 'Напишіть нам'
+                    dataSubTitleAttr = 'Ми зателефонуємо ва найближчим часом для узгодження дати зустрічі'
+                }}
             </div>
             <div class="contacts__shops">
                 <div class="contacts__shop js-loc-target">
