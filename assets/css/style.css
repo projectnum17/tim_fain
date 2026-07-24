@@ -6717,7 +6717,11 @@ body:not(:has(.header.is-transform)) .sticky-wrapper__box {
   }
 
   .header.is-mutate .header__logo {
-    transform: translate3d(-50%, calc(-50% - 20px), 0) scale(0.26);
+    transform: translate3d(-50%, calc(-50% - 20px), 0) scale(0.5);
+  }
+
+  .header__logo {
+    max-width: 5.625rem;
   }
 
   .header__phone span {
