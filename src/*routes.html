@@ -7,13 +7,29 @@
     <title>Document</title>
 </head>
 
-<body>
+<style>
+    .header,
+    .footer {
+        display: none;
+    }
+</style>
+
+<body
+    style="background: linear-gradient(111.09deg, #262a33 0%, #252d2f 24.78%, #2a292f 48.62%, #282b32 73.4%, #24292e 97.25%);">
+    <div class="logo" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 80%;
+    height: 80%; display: flex; align-items: center; justify-content: center; opacity: .1; z-index: -1;">
+        <img style="width: 100%; height: 100%;" src="./assets/images/icons/logo-header.svg" alt="Logo">
+    </div>
     <div style="
     display: flex;
     flex-direction: column;
+    align-items: center;
+    font-size: 24px;
     gap: 20px;
     padding-block: 200px;
-    padding-inline: 100px;">
+    padding-inline: 100px;
+    text-align: center;
+    color: #fff;">
         <a target="_blank" href="index.html">Home Page</a>
         <a target="_blank" href="blog.html">Blog Page</a>
         <a target="_blank" href="article.html">Article Page</a>
